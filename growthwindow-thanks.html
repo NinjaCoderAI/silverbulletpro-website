@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="gw-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="gw-icon-32.png">
+<link rel="apple-touch-icon" href="gw-apple-touch-icon.png">
+<title>Thank you · Growth Window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+:root{--paper:#FFFFFF;--bg:#F4F6FA;--ink:#0B1A33;--muted:#4D5A70;--line:#DCE2EC;--navy:#0D2041;--gold:#FFC629;--gold-ink:#0D2041;--on-navy:#FFFFFF;--on-navy-muted:#B6C2D8;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12203A;--bg:#0A1528;--ink:#EEF2F8;--muted:#A5B1C6;--line:#24365A;--navy:#0E2246;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12203A;--bg:#0A1528;--ink:#EEF2F8;--muted:#A5B1C6;--line:#24365A;--navy:#0E2246;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.rule{height:9px;background:linear-gradient(var(--gold) 0 2px,transparent 2px 6px,var(--gold) 6px 9px)}
+header{background:var(--navy);color:var(--on-navy);padding-bottom:56px}
+.brand{display:inline-block;font-family:var(--display);font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase;text-decoration:none;padding-block:22px}
+.brand span{color:var(--gold)}
+h1{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(48px,9vw,84px);margin:18px 0 18px}
+h1 span{color:var(--gold)}
+.lede{font-size:19px;color:var(--on-navy-muted);max-width:34em;margin:0}
+.lede strong{color:var(--on-navy)}
+main{padding-block:44px 64px}
+h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:34px;line-height:1;margin:0 0 18px}
+.next{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.next li{background:var(--paper);border-left:4px solid var(--gold);padding:18px 20px}
+.next b{display:block;font-size:18px}
+.next p{margin:4px 0 10px;color:var(--muted);font-size:16px}
+.next a{font-weight:800;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fine{font-size:14px;color:var(--muted);margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="rule"></div>
+  <div class="wrap">
+    <a class="brand" href="growthwindow">Growth <span>Window</span></a>
+    <h1 id="h">Thank you. <span>It's on its way.</span></h1>
+    <p class="lede" id="lede">Your Growth Window report is being prepared and will arrive by email within minutes.</p>
+  </div>
+</header>
+<main class="wrap">
+  <h2>What happens next</h2>
+  <ul class="next">
+    <li id="n-inbox"><b>Check your inbox</b><p>It usually arrives within a few minutes. Nothing after 15 minutes? Check your spam or promotions folder, or reply to your Stripe receipt and we'll sort it.</p></li>
+    <li id="n-remeasure"><b>Measure again in 4 to 6 months</b><p>One measurement shows where your child is. Two show how fast they're growing and whether the growth spurt has started. Put a reminder in your phone now.</p><a href="growthwindow-remeasure">About the Re-measure report</a></li>
+    <li id="n-gift"><b>Know another football parent who'd want this?</b><p>Give a Silver report as a gift. They get a gift card with a code and add the measurements whenever they're ready.</p><a href="growthwindow#pricing" id="gift-link">Give a Growth Window gift</a></li>
+    <li><b>Follow along on Instagram</b><p>Short videos on growth spurts, growing pains and what academies look for.</p><a href="https://www.instagram.com/growthwindowsports/" rel="noopener">@growthwindowsports</a></li>
+  </ul>
+  <p class="fine">Questions about your order? Just reply to the email your report comes with. Growth Window reports are statistical estimates for educational use and are not medical advice.</p>
+</main>
+<script>
+(function () {
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
+  var tier = (q.get('t') || 'silver').toLowerCase(), market = q.get('m') === 'us' ? 'us' : 'uk', sport = q.get('s') === 'basketball' ? 'basketball' : 'football';
+  var sid = q.get('sid') || '';
+  if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sid)) sid = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var US = market === 'us';
+
+  /* Words for each kind of order */
+  if (tier === 'later') {
+    $('h').innerHTML = 'Thank you. <span>Add the measurements when you\'re ready.</span>';
+    $('lede').innerHTML = 'Check your inbox for a link to add your child\'s measurements. <strong>Your report arrives within minutes of entering them.</strong>';
+  } else if (tier === 'gift') {
+    $('h').innerHTML = 'Thank you. <span>Your gift card is on its way.</span>';
+    $('lede').textContent = 'The gift card, with its redemption code and instructions, is on its way to your inbox, ready to print or forward.';
+    $('n-gift').hidden = true;
+  } else if (tier === 'remeasure') {
+    $('lede').textContent = 'Your Re-measure report is being prepared and will arrive by email within minutes: growth speed, where they are in growing, and a plan for the next few months.';
+    $('n-remeasure').querySelector('b').textContent = 'Keep measuring';
+    $('n-remeasure').querySelector('p').textContent = 'Your report gives the date to measure again. Each new measurement shows whether growth is speeding up, peaking or slowing down.';
+  } else if (tier === 'basic') {
+    $('lede').textContent = 'Your one-page Growth Window report is being prepared and will arrive by email within minutes.';
+  } else {
+    $('lede').textContent = 'Your 9-page Silver report is being prepared and will arrive by email within minutes, with a page for the coach and a plan for this month.';
+  }
+  if (US) {
+    $('n-remeasure').hidden = tier !== 'remeasure';
+    $('gift-link').href = sport === 'basketball' ? 'growthwindowbasketball#pricing' : 'growthwindowus#pricing';
+    $('n-gift').querySelector('b').textContent = 'Know another ' + (sport === 'basketball' ? 'basketball' : 'soccer') + ' parent who\'d want this?';
+  }
+
+  /* Meta Pixel: one Purchase per order, with the real amount paid where we can get it */
+  var PIXEL = '1146818871328119';
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL);
+  fbq('track', 'PageView');
+
+  var LIST = { basic: 29, silver: 99, gift: 99, later: 99, remeasure: 19 };
+  var key = 'gwPurchase:' + (sid || tier + ':' + new Date().toDateString());
+  var seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
+  if (seen) return;
+  function fire(value, currency) {
+    if (!(value > 0)) return; /* a £0 order (gift code redeemed) is not a new sale */
+    var params = { value: Math.round(value * 100) / 100, currency: currency, content_name: 'Growth Window ' + tier, content_category: 'Growth Window', content_type: 'product', content_ids: [tier] };
+    if (sid) fbq('track', 'Purchase', params, { eventID: sid }); else fbq('track', 'Purchase', params);
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+  }
+  var fallback = function () { fire(LIST[tier] || 99, US ? 'USD' : 'GBP'); };
+  if (!sid) return fallback();
+  var done = false, timer = setTimeout(function () { if (!done) { done = true; fallback(); } }, 4000);
+  fetch('https://silver-bullet-ai-production.up.railway.app/api/gw/order/' + encodeURIComponent(sid))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (done) return; done = true; clearTimeout(timer);
+      if (d && d.ok) { if (d.paid) fire(d.amount, d.currency); }
+      else fallback();
+    })
+    .catch(function () { if (!done) { done = true; clearTimeout(timer); fallback(); } });
+})();
+</script>
+</body>
+</html>
