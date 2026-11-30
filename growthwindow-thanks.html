@@ -110,7 +110,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
     try { localStorage.setItem(key, '1'); } catch (e) {}
   }
   var fallback = function () { fire(LIST[tier] || 99, US ? 'USD' : 'GBP'); };
-  if (!sid) return fallback();
+  if (!sid) return; /* only a real Stripe redirect (with its session id) counts as a sale */
   var done = false, timer = setTimeout(function () { if (!done) { done = true; fallback(); } }, 4000);
   fetch('https://silver-bullet-ai-production.up.railway.app/api/gw/order/' + encodeURIComponent(sid))
     .then(function (r) { return r.ok ? r.json() : null; })
