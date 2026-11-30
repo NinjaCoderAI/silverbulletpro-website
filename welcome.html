@@ -98,17 +98,34 @@ details[open]{padding-bottom:6px}
     <div class="card">
       <h2>Step 1: forward your missed calls</h2>
       <p class="sub">This is the bit that switches INSTANT on. Dial each code from the phone you want covered, then press call. Takes about two minutes, once.</p>
+      <div class="field"><label for="network">Your mobile network</label>
+        <select id="network"><option value="">Choose your network</option><option>EE</option><option>O2</option><option>Vodafone</option><option>Three</option><option>Sky Mobile</option><option>Tesco Mobile</option><option>giffgaff</option><option>Other</option></select></div>
+      <p class="fine" id="netHint">Pick your network for tips. The codes below are the standard ones and work on most UK networks.</p>
       <div class="code"><div><span class="l">When you do not answer</span><code id="c61"></code></div><button class="btn btn-sm" type="button" data-copy-id="c61">Copy</button></div>
       <div class="code"><div><span class="l">When your phone is off or has no signal</span><code id="c62"></code></div><button class="btn btn-sm" type="button" data-copy-id="c62">Copy</button></div>
       <div class="code"><div><span class="l">When you are on another call</span><code id="c67"></code></div><button class="btn btn-sm" type="button" data-copy-id="c67">Copy</button></div>
       <p class="fine">These work on most UK networks. Some EE handsets need this set in the phone's own call settings (or by dialling 150) instead. To undo any of them later, dial ##61#, ##62# or ##67#.</p>
+      <details class="fine" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Not working? Quick fixes</summary>
+        <ol class="steps" style="margin-top:8px"><li>Dial the codes from the phone you want covered, press call, and wait for the confirmation message on screen.</li><li>If your voicemail answers before the divert kicks in, calls never reach INSTANT. Switch voicemail off with your network, or shorten the ring time.</li><li>Still no text after a test call? Email <a id="helpLink" href="mailto:hello@silverbulletpro.com">hello@silverbulletpro.com</a> with your network name and we will sort it.</li></ol></details>
       <h3 style="font-size:1.1rem;margin:18px 0 6px">Then test it</h3>
       <ol class="steps"><li>Ring your mobile from another phone.</li><li>Let it go unanswered.</li><li>Within about a minute, that phone gets a text from your business.</li></ol>
       <div class="pill" id="testPill" role="status" aria-live="polite"><i></i><span id="testText">Waiting for your first missed call. This ticks green by itself.</span></div>
     </div>
 
+    <div class="card" id="formCard">
+      <h2>Step 2: catch website enquiries too <span class="fine" style="font-weight:500">(optional, 2 minutes)</span></h2>
+      <p class="sub">Anyone who fills in a form gets an instant text from your business, and you get an alert straight away. Pick whichever suits you.</p>
+      <h3 style="font-size:1.05rem;margin:14px 0 6px">Easiest: share this link</h3>
+      <p class="fine" style="margin-top:0">Put it on your Facebook page, Google profile or website as "Request a callback".</p>
+      <div class="code"><div><span class="l">Your enquiry link</span><code id="formLink" style="word-break:break-all"></code></div><button class="btn btn-sm" type="button" data-copy-id="formLink">Copy</button></div>
+      <h3 style="font-size:1.05rem;margin:14px 0 6px">Or paste a form into your own site</h3>
+      <p class="fine" style="margin-top:0">Add it as a custom HTML or embed block on Wix, Squarespace, WordPress and similar.</p>
+      <div class="code"><div><span class="l">Form code</span><code id="formSnippet" style="white-space:pre-wrap;word-break:break-all;font-size:.78rem"></code></div><button class="btn btn-sm" type="button" data-copy-id="formSnippet">Copy</button></div>
+      <div class="pill" id="formPill" role="status" aria-live="polite"><i></i><span id="formText">Waiting for your first web enquiry. This ticks green by itself.</span></div>
+    </div>
+
     <div class="card" id="detailsCard">
-      <h2>Step 2: finish your details <span class="fine" style="font-weight:500">(about a minute)</span></h2>
+      <h2>Step 3: finish your details <span class="fine" style="font-weight:500">(about a minute)</span></h2>
       <p class="sub">Everything here is optional apart from checking your alert mobile. Sensible defaults are filled in.</p>
       <p class="err" id="saveErr" role="alert"></p>
       <div class="field"><label for="alertPhone">Mobile for hot-lead alerts</label><input id="alertPhone" type="tel" autocomplete="tel" placeholder="07700 900123"></div>
@@ -156,7 +173,7 @@ details[open]{padding-bottom:6px}
   var $ = function(id){ return document.getElementById(id); };
   var show = function(id){ $(id).classList.remove('hide'); };
   var hide = function(id){ $(id).classList.add('hide'); };
-  var info = null, testTimer = null;
+  var info = null, testTimer = null, testDone = false, formDone = false;
 
   function problem(title, msg){
     hide('loading'); hide('ready');
@@ -205,6 +222,16 @@ details[open]{padding-bottom:6px}
     $('c61').textContent = '**61*' + n + '#';
     $('c62').textContent = '**62*' + n + '#';
     $('c67').textContent = '**67*' + n + '#';
+    if(d.form_key){
+      var root = API.replace('/onboarding','/leads');
+      $('formLink').textContent = 'https://silverbulletpro.com/enquire.html?b=' + d.business_id + '&f=' + d.form_key;
+      $('formSnippet').textContent = '<form action="' + root + '/form" method="post">\n' +
+        '<input type="hidden" name="b" value="' + d.business_id + '">\n<input type="hidden" name="f" value="' + d.form_key + '">\n' +
+        '<input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none">\n' +
+        '<input name="name" placeholder="Your name" required>\n<input name="phone" type="tel" placeholder="Mobile number" required>\n' +
+        '<textarea name="message" placeholder="What do you need?"></textarea>\n<button type="submit">Request a callback</button>\n</form>';
+    } else { hide('formCard'); }
+    formState(d.first_form_sent);
     if(d.alert_phone) $('alertPhone').value = d.alert_phone;
     if(d.whatsapp) $('whatsapp').value = d.whatsapp;
     if(d.alert_email) $('alertEmail').value = d.alert_email;
@@ -215,19 +242,40 @@ details[open]{padding-bottom:6px}
     if(d.profile_done){ show('doneCard'); $('doneMsg').textContent = 'Your details are saved. You can change them below any time.'; }
     if(d.dashboard_url){ $('dashLink').href = d.dashboard_url; show('dashWrap'); }
     testState(d.first_text_sent);
-    if(!d.first_text_sent) testTimer = setInterval(checkTest, 5000);
+    if(!(d.first_text_sent && d.first_form_sent)) testTimer = setInterval(checkTest, 5000);
     history.replaceState(null, '', 'welcome?b=' + encodeURIComponent(bid) + '&k=' + encodeURIComponent(key));
   }
 
+  var NET_HINTS = {
+    'Three': "Three's divert codes can be unreliable. If you see an error, or the test below does not turn green, open 'Not working?' and email us.",
+    'EE': 'Dial each code and wait for the confirmation message. If a code is refused, check your phone\'s own call settings for "when unanswered".',
+    'O2': 'Dial each code and wait for the confirmation message. Short ring times work best on O2.',
+    'Vodafone': 'Dial each code and wait for the confirmation message. Vodafone also lets you set how long it rings first.',
+    'Sky Mobile': 'Dial each code and wait for the confirmation message.',
+    'Tesco Mobile': 'Dial each code and wait for the confirmation message.',
+    'giffgaff': 'Dial each code and wait for the confirmation message.',
+    'Other': 'Dial each code and wait for the confirmation message. If it fails, open Not working? below.'
+  };
+  document.addEventListener('change', function(e){
+    if(e.target.id !== 'network') return;
+    var v = e.target.value;
+    $('netHint').textContent = v ? NET_HINTS[v] : 'Pick your network for tips. The codes below are the standard ones and work on most UK networks.';
+    $('helpLink').href = 'mailto:hello@silverbulletpro.com?subject=' + encodeURIComponent('INSTANT forwarding help' + (v ? ' (' + v + ')' : '')) +
+      '&body=' + encodeURIComponent('Network: ' + (v || '') + '\nMy INSTANT number: ' + (info && info.number || ''));
+  });
+  function stopIfDone(){ if(testDone && formDone && testTimer){ clearInterval(testTimer); testTimer = null; } }
+  function formState(done){
+    if(done){ formDone = true; $('formPill').className = 'pill ok'; $('formText').textContent = 'Working. A web enquiry just got its instant text.'; stopIfDone(); }
+  }
   function testState(done){
     var p = $('testPill');
     if(done){
-      p.className = 'pill ok'; $('testText').textContent = 'Working. A missed call just got its text back, so forwarding is live.';
-      if(testTimer){ clearInterval(testTimer); testTimer = null; }
+      testDone = true; p.className = 'pill ok'; $('testText').textContent = 'Working. A missed call just got its text back, so forwarding is live.';
+      stopIfDone();
     }
   }
   function checkTest(){
-    get(infoUrl()).then(function(r){ if(r.status === 200 && r.data.ready) testState(r.data.first_text_sent); }).catch(function(){});
+    get(infoUrl()).then(function(r){ if(r.status === 200 && r.data.ready){ testState(r.data.first_text_sent); formState(r.data.first_form_sent); } }).catch(function(){});
   }
 
   /* copy buttons */
