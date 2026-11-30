@@ -413,6 +413,7 @@ footer strong{color:var(--on-navy)}
         <li>A 12-month measurement plan: when to measure again and how to work out growth speed</li>
       </ul>
       <p class="bf-note js-bf" hidden>Black Friday: £40 off, ends midnight tonight</p>
+      <p class="bf-note js-xmas" hidden>Christmas offer: buy Silver before Christmas and get a free Re-measure report in the spring (worth £19), to see how fast they're growing.</p>
       <a class="btn js-later" href="#order">Buy now, measure later</a>
       <a class="alt-link js-choose" data-tier="silver" href="#order">I have the measurements now &rarr;</a>
     </div>
@@ -448,6 +449,7 @@ footer strong{color:var(--on-navy)}
       <p class="ofine">One child per order. You'll pay securely on Stripe and receive the PDF by email within minutes. You'll need a tape measure, scales and both biological parents' heights.</p>
       <div class="have-code" id="have-code" hidden><strong>Your report code <span id="code-shown"></span> is ready.</strong> Fill in the measurements, keep Silver selected, and the code is applied at checkout so the total shows £0.</div>
       <div class="later" id="later-box"><p class="ofine" style="margin:0"><strong style="color:#fff">No tape measure to hand?</strong> Buy Silver now and add the measurements later. We'll email you a link straight away, and the report arrives minutes after you enter them.</p><a class="btn js-later" href="#order">Buy now, measure later</a></div>
+      <p class="ofine js-xmas" hidden><strong style="color:#fff">Christmas offer:</strong> buy Silver before Christmas and your report email includes a free Re-measure (worth £19) for when you measure again in the spring.</p>
       <p class="ofine">Buying as a Christmas present and don't have the measurements? <a class="js-gift" href="#pricing" style="color:var(--gold)">Buy a gift card instead</a>.</p>
     </div>
     <div class="fcard">
@@ -545,6 +547,8 @@ $('setup').hidden = configured;
 document.querySelectorAll('.js-p-basic, .js-from').forEach(e => e.textContent = CONFIG.PRICES.basic);
 document.querySelectorAll('.js-p-silver').forEach(e => e.textContent = CONFIG.PRICES.silver);
 document.querySelectorAll('.js-gift').forEach(a => { if (okLink(CONFIG.GIFT_LINK)) a.href = CONFIG.GIFT_LINK; });
+/* Christmas offer copy shows from 1 December until the end of 24 December */
+document.querySelectorAll('.js-xmas').forEach(e => e.hidden = !(Date.now() >= Date.parse('2026-12-01T00:00:00Z') && Date.now() < Date.parse('2026-12-25T00:00:00Z')));
 document.querySelectorAll('.js-later').forEach(a => { if (okLink(CONFIG.LATER_LINK)) a.href = CONFIG.LATER_LINK + (Date.now() < Date.parse('2026-12-01T00:00:00Z') ? '?prefilled_promo_code=40OFF' : ''); });
 /* Arriving from the 'measure later' email: ?code=GW-XXXX-XXXX is applied at checkout */
 const PROMO = (() => { try { const c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase(); return /^GW-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c) ? c : ''; } catch (e) { return ''; } })();

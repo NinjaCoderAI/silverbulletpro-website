@@ -106,6 +106,7 @@ a{color:inherit}
 .ograd .eyebrow{color:var(--gold)}
 .price{font-family:var(--display);font-style:italic;font-weight:900;font-size:120px;line-height:.85;color:var(--gold)}
 .ofine{font-size:15px;color:var(--on-navy-muted)}
+.have-code{background:var(--gold);color:var(--gold-ink);padding:14px 18px;font-size:15px;line-height:1.5}
 .where{border:2px dashed var(--gold);padding:16px 18px;font-size:15px;color:var(--on-navy-muted)}
 .where strong{color:var(--on-navy)}
 .fcard{background:var(--paper);color:var(--ink);padding:28px;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);display:flex;flex-direction:column;gap:24px}
@@ -240,6 +241,7 @@ footer strong{color:var(--on-navy)}
       <h2>Measure again</h2>
       <div class="price js-price">£19</div>
       <p class="ofine">One child per order. You'll pay securely on Stripe and receive the 5-page PDF by email within minutes.</p>
+      <div class="have-code" id="have-code" hidden><strong>Your free Re-measure code <span id="code-shown"></span> is ready.</strong> Fill in the measurements and the code is applied at checkout, so the total shows £0.</div>
       <div class="where"><strong>Where's the earlier measurement?</strong> If you had a Growth Window report, the height, weight and date are on its first summary page. Any earlier measurement you trust works too, such as one from a club or school check, as long as you know the date. It needs to be at least 3 months ago; 6 months or more gives the clearest answer.</div>
     </div>
     <div class="fcard">
@@ -329,6 +331,9 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const okLink = u => /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(u || '') && !/REPLACE_ME/.test(u);
 const configured = okLink(CONFIG.REMEASURE_LINK);
+/* Arriving from a Silver report email: ?code=SPRING-REMEASURE is applied at checkout */
+const PROMO = (() => { try { const c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase(); return /^[A-Z0-9-]{4,30}$/.test(c) ? c : ''; } catch (e) { return ''; } })();
+if (PROMO) { $('have-code').hidden = false; $('code-shown').textContent = PROMO; }
 $('setup').hidden = configured;
 document.querySelectorAll('.js-price').forEach(e => e.textContent = CONFIG.PRICE);
 document.querySelectorAll('.js-email').forEach(e => e.textContent = CONFIG.CONTACT_EMAIL);
@@ -420,7 +425,7 @@ function update(){
     const b = document.createElement('b'); b.textContent = (imperial ? (v / 2.54).toFixed(1) + ' inches' : v.toFixed(1) + ' cm') + ' a year';
     pv.append('Growth speed from these numbers: ', b, '. Your report shows what that means, the likely range' + (days < 182 ? ' (wide, as the measurements are under 6 months apart)' : '') + ', and what to do next.');
   } else pv.hidden = true;
-  if (!errs.length && configured) { const u = new URL(CONFIG.REMEASURE_LINK); u.searchParams.set('client_reference_id', code); pay.href = u.toString(); }
+  if (!errs.length && configured) { const u = new URL(CONFIG.REMEASURE_LINK); u.searchParams.set('client_reference_id', code); if (PROMO) u.searchParams.set('prefilled_promo_code', PROMO); pay.href = u.toString(); }
   else pay.removeAttribute('href');
   if (!tried) { $('err').textContent = ''; return; }
   errs.forEach(e => e.ids.forEach(id => $(id) && $(id).setAttribute('aria-invalid', 'true')));
