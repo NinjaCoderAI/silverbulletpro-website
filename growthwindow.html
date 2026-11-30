@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="gw-apple-touch-icon.png">
 <title>Growth Window</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="The growth and maturation check academies use, for players outside an academy: predicted adult height and where your child is in the growth spurt.">
+<meta name="description" content="The growth and maturation check academies use, for academy and grassroots players: predicted adult height and where your child is in the growth spurt. Measured at home in 5 minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&family=Mulish:wght@400;500;600;700;800&display=swap">
@@ -61,7 +61,8 @@ a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:22px}
 .brand{font-family:var(--display);font-style:italic;font-weight:900;font-size:28px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .brand span{color:var(--gold)}
-.top .btn{font-size:18px;padding:9px 18px}
+.top .btn{font-size:18px;padding:9px 18px;white-space:nowrap}
+@media (max-width:420px){.top .btn{font-size:15px;padding:8px 12px}.brand{font-size:22px}}
 .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding-block:20px 72px}
 .hgrid>*{min-width:0}
 .hcopy{display:flex;flex-direction:column;gap:22px}
@@ -253,6 +254,35 @@ footer strong{color:var(--on-navy)}
 .later .btn{font-size:20px;align-self:flex-start}
 .have-code{background:var(--gold);color:var(--gold-ink);padding:14px 18px;font-size:15px;line-height:1.5}
 .later-link{display:inline-block;margin-top:12px;font-weight:800;color:var(--gold)}
+
+/* Reviews */
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;margin:22px -16px 0;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 86%;scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px}
+.rev .stars{color:#E3A600;font-size:18px;letter-spacing:2px;line-height:1}
+.rev h4{margin:0;font:800 italic 24px/1.05 var(--display);text-transform:uppercase;color:var(--ink)}
+.rev p{margin:0;font-size:15.5px}
+.rev cite{font-style:normal;font-weight:800;font-size:14px;color:var(--muted);margin-top:auto}
+.revs-sec{padding-block:44px}
+@media (min-width:760px){.revs{overflow:visible;margin:22px 0 0;padding:4px 0 10px}.rev{flex:1}}
+/* Black Friday price + buttons */
+.was{font-size:.45em;text-decoration:line-through;opacity:.6;margin-right:8px;font-weight:700}
+.bf-note{font-weight:800;font-size:14px;color:var(--gold);margin-top:-6px}
+.alt-link{font-weight:700;font-size:15px;color:inherit;opacity:.85}
+/* Sticky mobile bar */
+.gw-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.25);display:none;transition:transform .25s}
+.gw-sticky .btn{width:100%;font-size:21px;padding:12px}
+.gw-sticky.hide{transform:translateY(110%)}
+@media (max-width:760px){.gw-sticky{display:block}body{padding-bottom:76px}}
+/* Slide-up */
+.gw-sheet{position:fixed;left:50%;bottom:16px;z-index:60;width:min(520px,calc(100% - 24px));transform:translate(-50%,140%);background:var(--navy);color:#fff;padding:22px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.4);transition:transform .35s ease;border-top:4px solid var(--gold)}
+.gw-sheet.open{transform:translate(-50%,0)}
+.gw-sheet h3{color:#fff;font-size:30px;padding-right:30px}
+.gw-sheet p{margin:8px 0 14px;font-size:15.5px}
+.gw-sheet .cd{font-family:var(--display);font-weight:800;font-style:italic;color:var(--gold);font-size:22px}
+.gw-sheet .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1;padding:6px}
+.gw-sheet .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.gw-sheet,.gw-sticky{transition:none}}
 </style>
 <script src="/gw-topbar.js" data-region="uk" defer></script>
 <script src="/gw-pixel.js" data-pixel="1146818871328119" defer></script>
@@ -273,7 +303,7 @@ footer strong{color:var(--on-navy)}
   </div>
   <div class="wrap hgrid">
     <div class="hcopy">
-      <p class="eyebrow">For players outside an academy</p>
+      <p class="eyebrow">Academy or grassroots · see where they really are</p>
       <h1>Is your player an <em>early, on-time or late developer?</em></h1>
       <p class="lede">Find out where your young footballer is in their physical development, how much growing they have left, and what it means for the next 12 months of their football. Measured at home in 5 minutes.</p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
@@ -303,13 +333,17 @@ footer strong{color:var(--on-navy)}
 </header>
 
 <main>
+<section class="revs-sec"><div class="wrap">
+  <p class="eyebrow">What parents say</p>
+  <div class="revs"><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old</cite></article><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player</cite></article></div>
+</div></section>
+
 <section class="on-paper"><div class="wrap">
   <p class="eyebrow">Why it matters</p>
   <h2 style="margin-top:10px">Age groups compare <em>birthdays</em>, not bodies</h2>
   <div class="bigs">
     <div><div class="n">5–6 yrs</div><p>The gap in physical development that can exist between players in the same age group. A 14-year-old early developer can be the size of a typical 16-year-old.</p></div>
-    <div><div class="n">Age 14</div><p>By 14, no late-maturing players were left in the Club Academy Scotland system. Late developers end up outside academies, and that's where this report helps most.</p></div>
-    <div><div class="n">85–96%</div><p>The share of adult height reached during the growth spurt. Premier League and Scottish academies use bands like these to group players by maturity.</p></div>
+    <div><div class="n">Age 14</div><p>By 14, no late-maturing players were left in the Club Academy Scotland system. Size today decides a lot, so knowing your child's real stage matters, in an academy or not.</p></div>
   </div>
   <p class="src">Sources: Scottish FA, Club Academy Scotland: A Clubs Guide to Bio-banding; Premier League, Bio-banding festival at Lilleshall (April 2016). Growth Window is not affiliated with or endorsed by the Scottish FA, the Premier League or any club.</p>
 </div></section>
@@ -376,10 +410,12 @@ footer strong{color:var(--on-navy)}
         <li>A one-page summary to hand to the coach</li>
         <li>A 12-month measurement plan: when to measure again and how to work out growth speed</li>
       </ul>
-      <a class="btn js-choose" data-tier="silver" href="#order">Choose Silver</a>
-      <a class="later-link js-later" href="#order">Or buy now, measure later &rarr;</a>
+      <p class="bf-note js-bf" hidden>Black Friday: £40 off, ends midnight tonight</p>
+      <a class="btn js-later" href="#order">Buy now, measure later</a>
+      <a class="alt-link js-choose" data-tier="silver" href="#order">I have the measurements now &rarr;</a>
     </div>
   </div>
+  <div class="revs"><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old</cite></article><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player</cite></article></div>
   <p class="gift-line"><strong>Buying for someone else?</strong> Give Silver as a gift. You get a printable gift card with a code straight away, and the parent adds the measurements when they redeem it. <a class="js-gift" href="#pricing">Buy a gift card · <span class="js-p-silver">£99</span></a></p>
 </div></section>
 
@@ -468,7 +504,7 @@ footer strong{color:var(--on-navy)}
   <p class="eyebrow">Questions</p>
   <h2 style="margin:10px 0 18px">Straight <em>answers</em></h2>
   <details><summary>How accurate is it?</summary><p>The report uses the Khamis-Roche method, published in the journal Pediatrics in 1994. The Premier League has used it to bio-band academy players aged 12 to 15, and it is used in Scottish academy screening. The Scottish FA's guide to bio-banding quotes a median error of about 2.2 cm for boys. In the original study, 9 in 10 predictions landed within 5.3 cm of actual adult height for boys and 4.3 cm for girls. Treat it as a well-founded estimate, not a promise. Careful measurements make the biggest difference.</p></details>
-  <details><summary>Don't academies already do this?</summary><p>Yes. Scottish academies screen growth and maturation and use it to place players in age groups. That's exactly why this report exists: players outside an academy, including many late developers, never get one, and their parents never see the numbers.</p></details>
+  <details><summary>Don't academies already do this?</summary><p>Many do. Scottish and Premier League academies screen growth and maturation, but parents rarely get the numbers or an explanation. If your child is in an academy, this gives you your own copy and a second opinion to talk through with the coach. If they're not, it's the same type of check most grassroots players never get.</p></details>
   <details><summary>Will it tell me if my child will make it?</summary><p>No. Height and maturity are one part of the picture, and plenty of top players were late developers. The report helps you understand why your child might look ahead of or behind teammates right now, and what is likely to change.</p></details>
   <details><summary>Is this medical advice?</summary><p>No. It is an educational estimate. If your child has ongoing pain, very fast or very slow growth, or a medical condition affecting growth, speak to your GP.</p></details>
   <details><summary>How often should I re-measure?</summary><p>Every three to four months during the growth years. How fast your child is growing tells you more than any single measurement.</p></details>
@@ -710,5 +746,44 @@ $('pay').setAttribute('tabindex', '0');
 update();
 </script>
 
+
+<div class="gw-sticky" id="gw-sticky"><a class="btn" href="#pricing" id="gw-sticky-btn">Get the report · from £29</a></div>
+<div class="gw-sheet" id="gw-sheet" role="dialog" aria-labelledby="gw-sheet-h" aria-hidden="true">
+  <button class="x" id="gw-sheet-x" aria-label="Close">&times;</button>
+  <h3 id="gw-sheet-h">Black Friday ends at midnight</h3>
+  <p>The full 8-page Silver report is <strong>£59 instead of £99</strong> until midnight tonight. Buy now and add the measurements whenever you're ready.</p>
+  <div class="cd" id="gw-sheet-cd"></div>
+  <a class="btn js-later" href="#order" style="margin-top:12px">Get Silver for £59</a>
+</div>
+<script>
+(function(){
+  var END=Date.parse('2026-12-01T00:00:00Z'), bf=function(){return Date.now()<END};
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+  /* Black Friday prices on the Silver card and order form */
+  if(bf()){
+    document.querySelectorAll('.tier.best .js-p-silver').forEach(function(e){e.innerHTML='<span class="was">£99</span>£59'});
+    document.querySelectorAll('.js-bf').forEach(function(e){e.hidden=false});
+    var fix=function(){var silver=document.getElementById('t-silver');if(silver&&silver.checked){['o-price','pay-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='£59'})}};
+    fix();['t-basic','t-silver'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){setTimeout(fix,0)})});
+    document.querySelectorAll('.js-choose').forEach(function(a){a.addEventListener('click',function(){setTimeout(fix,0)})});
+  }
+  /* Sticky bar: hidden while pricing or order is on screen */
+  var bar=document.getElementById('gw-sticky'), btn=document.getElementById('gw-sticky-btn');
+  btn.textContent=bf()?'Get the report · £59 today':'Get the report · from £29';
+  if('IntersectionObserver' in window){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});bar.classList.toggle('hide',!!(vis.pricing||vis.order))},{threshold:0.15});['pricing','order'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+  /* Slide-up: Black Friday only, once per visit, at half-way scroll or when leaving */
+  var sheet=document.getElementById('gw-sheet'),cd=document.getElementById('gw-sheet-cd'),shown=false,t;
+  function tick(){var ms=END-Date.now();if(ms<=0){close();return}var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);cd.textContent='Ends in '+h+'h '+m+'m '+s+'s'}
+  function open(){if(shown||!bf()||ss('gwSheet'))return;shown=true;ss('gwSheet','1');tick();t=setInterval(tick,1000);sheet.classList.add('open');sheet.setAttribute('aria-hidden','false')}
+  function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');clearInterval(t)}
+  var src=document.querySelector('.tier .js-later');if(src)sheet.querySelector('.js-later').href=src.href;
+  document.getElementById('gw-sheet-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  if(bf()){
+    window.addEventListener('scroll',function(){var d=document.documentElement;if((scrollY+innerHeight)/d.scrollHeight>0.5)open()},{passive:true});
+    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
+  }
+})();
+</script>
 </body>
 </html>
