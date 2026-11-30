@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="gw-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="gw-icon-32.png">
+<link rel="apple-touch-icon" href="gw-apple-touch-icon.png">
+<title>Growth Window Re-measure</title>
+<meta name="description" content="Measure your child again and find out how fast they're growing: whether the growth spurt has started, peaked or is slowing, an updated adult height prediction, and a plan for the next few months.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&family=Mulish:wght@400;500;600;700;800&display=swap">
+<style>
+/* Same matchday-programme system as growthwindow.html. The signature element here is the speed gauge, the same one parents see on page 1 of the report. */
+:root{
+  --paper:#FFFFFF; --bg:#F4F6FA; --ink:#0B1A33; --muted:#4D5A70; --line:#DCE2EC;
+  --navy:#0D2041; --navy-2:#16305C; --gold:#FFC629; --gold-ink:#0D2041; --soft:#EEF2F8; --steady:#DDE5F1; --pale:#FFE7A3;
+  --on-navy:#FFFFFF; --on-navy-muted:#B6C2D8;
+  --warn-bg:#FFF4D2; --warn-ink:#5B4300; --err:#B3261E;
+  --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12203A; --bg:#0A1528; --ink:#EEF2F8; --muted:#A5B1C6; --line:#24365A;
+  --navy:#0E2246; --navy-2:#1A3463; --soft:#1B2C4C; --steady:#24395F; --pale:#5A4A12;
+  --warn-bg:#3A2F0B; --warn-ink:#FCE7A6; --err:#FF8A80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12203A; --bg:#0A1528; --ink:#EEF2F8; --muted:#A5B1C6; --line:#24365A;
+  --navy:#0E2246; --navy-2:#1A3463; --soft:#1B2C4C; --steady:#24395F; --pale:#5A4A12;
+  --warn-bg:#3A2F0B; --warn-ink:#FCE7A6; --err:#FF8A80; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:800;line-height:.95;text-transform:uppercase;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,6vw,80px);overflow-wrap:anywhere}
+h2{font-size:clamp(38px,5.2vw,60px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rule{height:9px;background:linear-gradient(var(--gold) 0 2px,transparent 2px 6px,var(--gold) 6px 9px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:var(--gold-ink);font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;padding:14px 28px;border:0;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.setup{background:var(--warn-bg);color:var(--warn-ink);font-size:14px;padding-block:10px}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:var(--on-navy);overflow:hidden;isolation:isolate}
+.hero .stripes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero .stripes svg{position:absolute;right:-40px;top:0;height:100%;width:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:22px}
+.brand{font-family:var(--display);font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+.brand span{color:var(--gold)}
+.top .btn{font-size:18px;padding:9px 18px;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:24px 76px}
+.hgrid>*{min-width:0}
+.hcopy{display:flex;flex-direction:column;gap:22px}
+.hcopy .eyebrow{color:var(--gold)}
+.hcopy h1 span{color:var(--gold)}
+.lede{font-size:19px;color:var(--on-navy-muted);max-width:32em}
+.meta{font-size:14px;color:var(--on-navy-muted)}
+
+/* the speed card: a replica of page 1 of the report */
+.speed{background:var(--paper);color:var(--ink);padding:26px 24px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.speed .who{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.speed .num{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.speed .num b{font-family:var(--display);font-style:italic;font-weight:900;font-size:96px;line-height:.82;color:var(--navy);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .speed .num b{color:var(--on-navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .speed .num b{color:var(--on-navy)}}
+.speed .num i{font-family:var(--display);font-weight:800;font-size:22px;line-height:1;text-transform:uppercase;padding-bottom:6px}
+.speed .phase{display:inline-block;margin-top:14px;background:var(--gold);color:var(--gold-ink);font-family:var(--display);font-style:italic;font-weight:800;font-size:19px;text-transform:uppercase;padding:3px 12px}
+.speed .range{font-size:13px;color:var(--muted);margin-top:6px}
+.gauge{position:relative;margin:34px 0 8px}
+.gauge .bar{display:grid;grid-template-columns:4fr 2fr 2fr 4fr;height:30px;font-size:11.5px;font-weight:800}
+.gauge .bar span{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:0 2px}
+.z1{background:var(--soft);color:var(--muted)}.z2{background:var(--steady)}.z3{background:var(--pale)}.z4{background:var(--gold);color:var(--gold-ink)}
+.gauge .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.gauge .mark{position:absolute;top:-16px;left:var(--x,70%);width:0;height:0;border:8px solid transparent;border-top:12px solid var(--ink);transform:translateX(-8px);transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.gauge .ci{position:absolute;top:-22px;left:var(--l,57%);width:var(--w,26%);height:6px;border:2px solid var(--ink);border-top:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.speed .cap{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* pages */
+.on-paper{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:36px}
+.grid2>div{border-top:3px solid var(--navy);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme="dark"] .grid2>div{border-top-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .grid2>div{border-top-color:var(--gold)}}
+.grid2 p{color:var(--muted);font-size:16px}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.phases span{font-family:var(--display);font-style:italic;font-weight:800;font-size:17px;text-transform:uppercase;padding:4px 12px;background:var(--soft)}
+.phases span.hot{background:var(--gold);color:var(--gold-ink)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.split>*{min-width:0}
+.three{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.three li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);padding:14px 16px}
+.three li b{font-family:var(--display);font-style:italic;font-weight:900;font-size:30px;line-height:1;color:var(--gold);flex:none;min-width:1.2em}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* order */
+.order{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden;isolation:isolate}
+.ograd{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.ograd>*{min-width:0}
+.ograd .eyebrow{color:var(--gold)}
+.price{font-family:var(--display);font-style:italic;font-weight:900;font-size:120px;line-height:.85;color:var(--gold)}
+.ofine{font-size:15px;color:var(--on-navy-muted)}
+.where{border:2px dashed var(--gold);padding:16px 18px;font-size:15px;color:var(--on-navy-muted)}
+.where strong{color:var(--on-navy)}
+.fcard{background:var(--paper);color:var(--ink);padding:28px;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);display:flex;flex-direction:column;gap:24px}
+form{display:flex;flex-direction:column;gap:24px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+legend{font-family:var(--display);font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase;padding:0;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row>*{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.hint{font-weight:500;font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-weight:600;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:0;padding:12px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input:focus,select:focus{border-bottom-color:var(--gold);outline:none;box-shadow:0 2px 0 var(--gold)}
+.pair{display:flex;gap:8px}.pair label{flex:1}
+.seg{display:inline-flex;border:2px solid var(--ink);align-self:flex-start}
+.seg button{font:inherit;font-size:14px;font-weight:800;background:transparent;color:var(--ink);border:0;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.yn{display:flex;gap:10px}
+.yn label{flex-direction:row;align-items:center;gap:8px;border:2px solid var(--line);padding:10px 14px;cursor:pointer;font-size:15px}
+.yn label:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.yn input,.check input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:14px}
+.check input{margin-top:2px}
+.errors{color:var(--err);font-size:14px;font-weight:600;min-height:1.2em}
+.errors ul{margin:4px 0 0;padding-left:18px}
+#f [aria-invalid="true"]{border-color:var(--err);border-bottom-color:var(--err);background:color-mix(in srgb,var(--err) 8%,var(--bg))}
+#f input[type=checkbox][aria-invalid="true"],#f input[type=radio][aria-invalid="true"]{outline:2px solid var(--err);outline-offset:2px}
+.preview{background:var(--bg);border-left:4px solid var(--gold);padding:12px 14px;font-size:14px}
+.preview b{font-family:var(--display);font-style:italic;font-size:22px}
+.fcard .btn{background:var(--navy);color:var(--on-navy)}
+:root[data-theme="dark"] .fcard .btn{background:var(--gold);color:var(--gold-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fcard .btn{background:var(--gold);color:var(--gold-ink)}}
+.fine{font-size:13px;color:var(--muted)}
+
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.1;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:30px;line-height:.8}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:44em}
+footer{background:var(--navy);color:var(--on-navy-muted);font-size:13px;padding-block:36px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer strong{color:var(--on-navy)}
+
+@media (max-width:900px){
+  .hero .stripes{display:none}
+  .hgrid,.split,.ograd{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid2,.row{grid-template-columns:1fr}
+  .price{font-size:96px}
+  .speed .num b{font-size:80px}
+  .gauge .bar{font-size:10px}
+  section{padding-block:56px}
+  .top .btn{font-size:15px;padding:8px 12px}.brand{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="setup" id="setup" hidden><div class="wrap">Setup needed: paste the Re-measure Stripe payment link into the CONFIG block at the bottom of this file. Until then the order button stays switched off.</div></div>
+
+<header class="hero">
+  <div class="stripes" aria-hidden="true">
+    <svg viewBox="0 0 400 900" preserveAspectRatio="xMaxYMid slice"><path d="M330 -10 L190 700 Q180 750 130 750 L-400 750" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/><path d="M300 -10 L162 690" fill="none" stroke="#FFC629" stroke-width="3" opacity=".6"/></svg>
+  </div>
+  <div class="rule"></div>
+  <div class="wrap top">
+    <a class="brand" href="growthwindow">Growth <span>Window</span></a>
+    <a class="btn" href="#order">Measure again</a>
+  </div>
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <p class="eyebrow">Growth Window Re-measure</p>
+      <h1>Has the growth spurt <span>started?</span></h1>
+      <p class="lede">One measurement shows where your child is. Two show where they're heading. Add today's height to an earlier one and we'll work out how fast they're growing, whether the spurt is starting, peaking or slowing, and what to do over the next few months.</p>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <a class="btn" href="#order">Get the Re-measure · <span class="js-price">£19</span></a>
+        <span class="meta">5-page report by email in minutes · 14-day refund</span>
+      </div>
+    </div>
+    <div class="speed" role="img" aria-label="Example from a Re-measure report: a boy aged 12 growing 10 centimetres a year, which is growth-spurt speed.">
+      <div class="who"><span>Example · Sam, age 12</span><span>6 months apart</span></div>
+      <div class="num"><b id="spd">10.0</b><i>cm<br>a year</i></div>
+      <span class="phase">Growth-spurt speed</span>
+      <p class="range">Likely between 7.7 and 12.4 cm a year</p>
+      <div class="gauge" id="gauge">
+        <span class="ci"></span><span class="mark"></span>
+        <div class="bar"><span class="z1">Slow</span><span class="z2">Steady</span><span class="z3">Speeding up</span><span class="z4">Spurt speed</span></div>
+        <div class="ticks"><span>0</span><span>4</span><span>6</span><span>8</span><span>12 cm</span></div>
+      </div>
+      <p class="cap">The same gauge is on page 1 of every Re-measure report. <a href="growth-window-sample-remeasure.pdf" target="_blank" rel="noopener" style="font-weight:800">See Sam's full sample report (PDF)</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="on-paper"><div class="wrap">
+  <p class="eyebrow">What you get</p>
+  <h2 style="margin-top:10px">The number academies watch</h2>
+  <p style="max-width:40em;margin-top:16px;color:var(--muted)">Academies don't just measure players once. They measure them again and watch how fast they grow, because growth speed is the clearest sign of the growth spurt. Now you can do the same at home.</p>
+  <div class="grid2">
+    <div><h3>Growth speed</h3><p>How many centimetres a year your child is growing, with an honest range, because home measurements are never perfect.</p></div>
+    <div><h3>Where they are in growing</h3><p>Steady, speeding up, at spurt speed, slowing down or nearly done. Each one comes with what it means for their sport.</p></div>
+    <div><h3>An updated prediction</h3><p>Predicted adult height and how much growing is left, side by side with last time, plus a chart of where growth is likely to go next.</p></div>
+    <div><h3>A plan, not just numbers</h3><p>Three or four things to do before the next measurement, an updated page for the coach, and sleep, food and training-load advice for this stage.</p></div>
+  </div>
+  <div class="phases" aria-label="The growth phases the report can show">
+    <span>Steady growth</span><span>Spurt getting close</span><span class="hot">Speeding up</span><span class="hot">Growth-spurt speed</span><span>In the growth window</span><span>Slowing down</span><span>Nearly fully grown</span>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <p class="eyebrow">Why it matters</p>
+    <h2 style="margin-top:10px">Two of three</h2>
+  </div>
+  <div>
+    <p>Scottish academy guidance suggests easing training load when a player shows two of these three signs. Your first report covered one of them. The Re-measure covers the rest.</p>
+    <ul class="three">
+      <li><b>1</b><span><strong>About 86% to 94% of adult height.</strong> In your first report, and updated in this one.</span></li>
+      <li><b>2</b><span><strong>Growing faster than about 8 cm a year.</strong> Only two measurements can show this.</span></li>
+      <li><b>3</b><span><strong>Pain around a joint, such as knees or heels.</strong> We ask you, and it goes on the coach's page.</span></li>
+    </ul>
+    <p class="note">Players who are managed well through the spurt come out of it fit, confident and ready to kick on. Knowing when it's happening is how you manage it well.</p>
+  </div>
+</div></section>
+
+<section class="order" id="order">
+  <div class="wrap ograd">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="eyebrow">Order</p>
+      <h2>Measure again</h2>
+      <div class="price js-price">£19</div>
+      <p class="ofine">One child per order. You'll pay securely on Stripe and receive the 5-page PDF by email within minutes.</p>
+      <div class="where"><strong>Where's the earlier measurement?</strong> If you had a Growth Window report, the height, weight and date are on its first summary page. Any earlier measurement you trust works too, such as one from a club or school check, as long as you know the date. It needs to be at least 3 months ago; 6 months or more gives the clearest answer.</div>
+    </div>
+    <div class="fcard">
+      <form id="f" novalidate>
+        <fieldset>
+          <legend>Units</legend>
+          <div class="seg" role="group" aria-label="Units">
+            <button type="button" id="u-metric" aria-pressed="true">cm and kg</button>
+            <button type="button" id="u-imp" aria-pressed="false">feet and stones</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Earlier measurement</legend>
+          <div class="row">
+            <label for="pd">Date measured<input id="pd" type="date"></label>
+            <div class="metric"><label for="ph">Height then <span class="hint">cm</span><input id="ph" type="number" inputmode="decimal" step="0.1" placeholder="145.0"></label></div>
+            <div class="imperial pair" hidden><label for="ph-ft">Height then ft<input id="ph-ft" type="number" inputmode="numeric" placeholder="4"></label><label for="ph-in">in<input id="ph-in" type="number" inputmode="decimal" step="0.25" placeholder="9"></label></div>
+          </div>
+          <div class="row">
+            <div class="metric"><label for="pw">Weight then <span class="hint">kg, optional</span><input id="pw" type="number" inputmode="decimal" step="0.1" placeholder="38.0"></label></div>
+            <div class="imperial pair" hidden><label for="pw-st">Weight then st<input id="pw-st" type="number" inputmode="numeric" placeholder="6"></label><label for="pw-lb">lb<input id="pw-lb" type="number" inputmode="decimal" step="0.5" placeholder="0"></label></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Today</legend>
+          <div class="row">
+            <label for="sex">Sex<select id="sex"><option value="">Choose</option><option value="M">Boy</option><option value="F">Girl</option></select></label>
+            <label for="dob">Date of birth<input id="dob" type="date"></label>
+          </div>
+          <div class="row">
+            <div class="metric"><label for="h">Height today <span class="hint">cm, no shoes</span><input id="h" type="number" inputmode="decimal" step="0.1" placeholder="150.0"></label></div>
+            <div class="imperial pair" hidden><label for="h-ft">Height ft<input id="h-ft" type="number" inputmode="numeric" placeholder="4"></label><label for="h-in">in<input id="h-in" type="number" inputmode="decimal" step="0.25" placeholder="11"></label></div>
+            <div class="metric"><label for="w">Weight today <span class="hint">kg</span><input id="w" type="number" inputmode="decimal" step="0.1" placeholder="40.0"></label></div>
+            <div class="imperial pair" hidden><label for="w-st">Weight st<input id="w-st" type="number" inputmode="numeric" placeholder="6"></label><label for="w-lb">lb<input id="w-lb" type="number" inputmode="decimal" step="0.5" placeholder="4"></label></div>
+          </div>
+          <div role="radiogroup" aria-labelledby="pain-q" style="display:flex;flex-direction:column;gap:6px">
+            <span id="pain-q" style="font-weight:700;font-size:14px">In the last month, has your child had pain around a knee, heel or other joint after sport?</span>
+            <span class="yn"><label for="pain-y"><input type="radio" name="pain" id="pain-y" value="1">Yes</label><label for="pain-n"><input type="radio" name="pain" id="pain-n" value="0">No</label></span>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Biological parents</legend>
+          <div class="row">
+            <div class="metric"><label for="fh">Father's height <span class="hint">cm</span><input id="fh" type="number" inputmode="decimal" step="0.5" placeholder="182"></label></div>
+            <div class="imperial pair" hidden><label for="fh-ft">Father ft<input id="fh-ft" type="number" inputmode="numeric" placeholder="6"></label><label for="fh-in">in<input id="fh-in" type="number" inputmode="decimal" step="0.25" placeholder="0"></label></div>
+            <div class="metric"><label for="mh">Mother's height <span class="hint">cm</span><input id="mh" type="number" inputmode="decimal" step="0.5" placeholder="167.5"></label></div>
+            <div class="imperial pair" hidden><label for="mh-ft">Mother ft<input id="mh-ft" type="number" inputmode="numeric" placeholder="5"></label><label for="mh-in">in<input id="mh-in" type="number" inputmode="decimal" step="0.25" placeholder="6"></label></div>
+          </div>
+        </fieldset>
+        <div class="preview" id="preview" hidden aria-live="polite"></div>
+        <label class="check" for="sure" id="sure-wrap" hidden><input id="sure" type="checkbox"><span id="sure-text">I've re-measured and these numbers are correct.</span></label>
+        <label class="check" for="ok"><input id="ok" type="checkbox"><span>I'm the child's parent or guardian. I understand the report is a statistical estimate, not a medical assessment, and I've read the privacy note below.</span></label>
+        <p class="errors" id="err" role="alert"></p>
+        <a class="btn" id="pay" role="link" tabindex="0">Continue to payment · <span class="js-price">£19</span></a>
+        <p class="fine">On the payment page you'll add your email and your child's first name. We never ask for a surname.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="on-paper"><div class="wrap">
+  <p class="eyebrow">Questions</p>
+  <h2 style="margin:10px 0 18px">Straight answers</h2>
+  <details><summary>Do I need to have bought a report before?</summary><p>No. Any earlier measurement you trust works, as long as you know roughly when it was taken. If you had a Growth Window report, use the height, weight and date from it.</p></details>
+  <details><summary>How far apart should the measurements be?</summary><p>At least 3 months, ideally 6. Home measurements can each be out by about half a centimetre, and over a short gap that makes a big difference to the speed. The report shows an honest range so you can see how sure the answer is.</p></details>
+  <details><summary>How is growth speed worked out?</summary><p>The change in height divided by the time between the two measurements, in centimetres a year. The growth phase combines that speed with % of predicted adult height (Khamis-Roche method), using published thresholds such as about 8 cm a year for growth-spurt speed. No AI is involved in any number.</p></details>
+  <details><summary>Is this medical advice?</summary><p>No. It is an educational estimate. If growth looks unusually slow or unusually fast, the report says so plainly and suggests mentioning it to your GP. If your child has ongoing pain or a condition affecting growth, speak to your GP.</p></details>
+  <details><summary>What if I'm not happy?</summary><p>Reply to the email within 14 days and we'll refund you in full.</p></details>
+  <details id="privacy"><summary>Privacy note</summary><p>We collect your email address, your child's first name, sex, age, both measurements and both parents' heights, only to produce and send this report. Payment is handled by Stripe; we never see your card details. We don't share your data or use it for marketing. We delete your child's measurements 30 days after sending, and you can ask us to delete them sooner at any time. Email <span class="js-email"></span>.</p></details>
+</div></section>
+</main>
+
+<div class="rule"></div>
+<footer><div class="wrap">
+  <span><strong>Growth Window</strong> · <span class="js-email"></span> · <a href="growthwindow">The first Growth Window report</a></span>
+  <span>Growth Window reports are statistical estimates for educational use and are not medical advice. Growth Window is not affiliated with or endorsed by the Scottish FA, the Premier League or any club.</span>
+</div></footer>
+
+<script>
+/* ===== CONFIG ===== */
+const CONFIG = {
+  REMEASURE_LINK: "https://buy.stripe.com/REPLACE_ME",  // Re-measure Payment Link (metadata: brand=growth_window, tier=remeasure, market=uk)
+  PRICE: "£19",
+  CONTACT_EMAIL: "david@silverbulletpro.com"
+};
+/* ================== */
+const $ = id => document.getElementById(id);
+const okLink = u => /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(u || '') && !/REPLACE_ME/.test(u);
+const configured = okLink(CONFIG.REMEASURE_LINK);
+$('setup').hidden = configured;
+document.querySelectorAll('.js-price').forEach(e => e.textContent = CONFIG.PRICE);
+document.querySelectorAll('.js-email').forEach(e => e.textContent = CONFIG.CONTACT_EMAIL);
+
+/* Hero gauge: one entrance, the marker travels to 10 cm a year (scale 0-12) */
+(function(){
+  const g = $('gauge'); if (!g) return;
+  g.style.setProperty('--x', '0%'); g.style.setProperty('--l', '0%');
+  requestAnimationFrame(() => requestAnimationFrame(() => { g.style.setProperty('--x', (10/12*100)+'%'); g.style.setProperty('--l', (7.7/12*100)+'%'); g.style.setProperty('--w', ((12-7.7)/12*100)+'%'); }));
+})();
+
+let imperial = false;
+function setUnits(imp){
+  imperial = imp;
+  $('u-metric').setAttribute('aria-pressed', String(!imp)); $('u-imp').setAttribute('aria-pressed', String(imp));
+  document.querySelectorAll('.metric').forEach(e => e.hidden = imp);
+  document.querySelectorAll('.imperial').forEach(e => e.hidden = !imp);
+  update();
+}
+$('u-metric').onclick = () => setUnits(false);
+$('u-imp').onclick = () => setUnits(true);
+
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
+const ftin = (ft, inch) => { const f = num(ft), i = num(inch); if (isNaN(f) && isNaN(i)) return NaN; return ((f||0)*12 + (i||0)) * 2.54; };
+const stlb = (st, lb) => { const s = num(st), l = num(lb); if (isNaN(s) && isNaN(l)) return NaN; return ((s||0)*14 + (l||0)) * 0.45359237; };
+const day = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? null : d; };
+function ageMonths(dob){
+  const d = day(dob), now = new Date(); if (!d) return NaN;
+  let m = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+  if (now.getDate() < d.getDate()) m -= 1;
+  return m;
+}
+
+function read(){
+  const errs = [], add = (msg, ids) => errs.push({ msg, ids });
+  const sex = $('sex').value, months = ageMonths($('dob').value);
+  const pd = day($('pd').value), today = new Date(); today.setHours(12, 0, 0, 0);
+  const days = pd ? Math.round((today - pd) / 864e5) : NaN;
+  const H = imperial ? ['h-ft','h-in'] : ['h'], Wt = imperial ? ['w-st','w-lb'] : ['w'], PH = imperial ? ['ph-ft','ph-in'] : ['ph'], PW = imperial ? ['pw-st','pw-lb'] : ['pw'];
+  const FH = imperial ? ['fh-ft','fh-in'] : ['fh'], MH = imperial ? ['mh-ft','mh-in'] : ['mh'];
+  const h = imperial ? ftin('h-ft','h-in') : num('h'), w = imperial ? stlb('w-st','w-lb') : num('w');
+  const ph = imperial ? ftin('ph-ft','ph-in') : num('ph'), pw = imperial ? stlb('pw-st','pw-lb') : num('pw');
+  const fh = imperial ? ftin('fh-ft','fh-in') : num('fh'), mh = imperial ? ftin('mh-ft','mh-in') : num('mh');
+  const pain = document.querySelector('input[name=pain]:checked');
+  if (!pd) add('Add the date of the earlier measurement.', ['pd']);
+  else if (days < 90) add('The earlier measurement needs to be at least 3 months ago, so the growth speed means something.', ['pd']);
+  else if (days > 730) add('The earlier measurement needs to be within the last 2 years.', ['pd']);
+  if (isNaN(ph)) add('Add the earlier height.', PH);
+  else if (ph < 85 || ph > 210) add('Check the earlier height. It should be between 85 and 210 cm.', PH);
+  if (!isNaN(pw) && (pw < 10 || pw > 140)) add('Check the earlier weight, or leave it blank.', PW);
+  if (!sex) add('Choose boy or girl.', ['sex']);
+  if (isNaN(months)) add('Add a date of birth.', ['dob']);
+  else if (months < 48 || months > 210) add('The method works for ages 4 to 17½. Check the date of birth.', ['dob']);
+  else if (pd && months - days / 30.44 < 42) add('The earlier measurement needs to be from age 3½ or older.', ['pd']);
+  if (isNaN(h)) add("Add today's height.", H);
+  else if (h < 90 || h > 210) add("Check today's height. It should be between 90 and 210 cm.", H);
+  if (isNaN(w)) add("Add today's weight.", Wt);
+  else if (w < 12 || w > 140) add("Check today's weight. It should be between 12 and 140 kg.", Wt);
+  if (!pain) add('Answer the question about pain.', ['pain-y','pain-n']);
+  if (isNaN(fh)) add("Add the father's height.", FH);
+  else if (fh < 140 || fh > 220) add("Check the father's height. It should be between 140 and 220 cm.", FH);
+  if (isNaN(mh)) add("Add the mother's height.", MH);
+  else if (mh < 135 || mh > 210) add("Check the mother's height. It should be between 135 and 210 cm.", MH);
+  let v = NaN; const unusual = [];
+  if (!isNaN(h) && !isNaN(ph) && days >= 90 && days <= 730) {
+    v = (h - ph) / (days / 365.25);
+    if (h - ph < -1.5) add(`Today's height is lower than the earlier one by ${(ph - h).toFixed(1)} cm. Please check both.`, [...H, ...PH]);
+    else if (v > 18) add(`That would be ${v.toFixed(1)} cm a year, which isn't possible. Please check both heights.`, [...H, ...PH]);
+    else if (v > 13 || v < 1) unusual.push(`That works out at ${v.toFixed(1)} cm a year, which is unusual.`);
+  }
+  if (!isNaN(h) && !isNaN(w)) { const bmi = w / Math.pow(h / 100, 2); if (bmi < 10 || bmi > 45) add("Today's weight doesn't look possible for that height. Please check both.", [...H, ...Wt]); }
+  $('sure-wrap').hidden = !unusual.length;
+  if (unusual.length) { $('sure-text').textContent = unusual.join(' ') + " I've checked both measurements and they're correct."; if (!$('sure').checked) add('Please double-check both heights, then tick the box to confirm.', [...H, ...PH, 'sure']); }
+  if (!$('ok').checked) add('Tick the box to confirm you are the parent or guardian.', ['ok']);
+  const r10 = x => Math.round(x * 10);
+  const code = ['GW2', sex, months, r10(h), r10(w), r10(fh), r10(mh), r10(ph), isNaN(pw) ? 0 : r10(pw), days, pain ? pain.value : 0].join('-');
+  return { errs, code, v, days };
+}
+
+let tried = false;
+function update(){
+  const { errs, code, v, days } = read(), pay = $('pay');
+  document.querySelectorAll('#f [aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  // A taste of the answer before paying: the speed only. Phase, prediction and plan are in the report.
+  const pv = $('preview');
+  if (isFinite(v) && v >= 0 && v <= 18) {
+    pv.hidden = false;
+    pv.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = (imperial ? (v / 2.54).toFixed(1) + ' inches' : v.toFixed(1) + ' cm') + ' a year';
+    pv.append('Growth speed from these numbers: ', b, '. Your report shows what that means, the likely range' + (days < 182 ? ' (wide, as the measurements are under 6 months apart)' : '') + ', and what to do next.');
+  } else pv.hidden = true;
+  if (!errs.length && configured) { const u = new URL(CONFIG.REMEASURE_LINK); u.searchParams.set('client_reference_id', code); pay.href = u.toString(); }
+  else pay.removeAttribute('href');
+  if (!tried) { $('err').textContent = ''; return; }
+  errs.forEach(e => e.ids.forEach(id => $(id) && $(id).setAttribute('aria-invalid', 'true')));
+  const msgs = errs.map(e => e.msg);
+  if (!configured) msgs.push('Ordering opens once the payment link is set up.');
+  $('err').innerHTML = msgs.length ? '<strong>Before you continue:</strong><ul>' + msgs.map(() => '<li></li>').join('') + '</ul>' : '';
+  $('err').querySelectorAll('li').forEach((li, i) => li.textContent = msgs[i]);
+}
+$('f').addEventListener('input', update);
+$('f').addEventListener('change', update);
+$('f').addEventListener('submit', e => e.preventDefault());
+$('pay').addEventListener('click', e => {
+  if (!$('pay').getAttribute('href')) { e.preventDefault(); tried = true; update(); const first = document.querySelector('#f [aria-invalid="true"]'); if (first) first.focus(); }
+});
+$('pay').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('pay').getAttribute('href')) $('pay').click(); });
+update();
+</script>
+</body>
+</html>

@@ -366,7 +366,7 @@ footer strong{color:var(--on-navy)}
       <span class="badge">Most complete</span>
       <h3>Silver</h3>
       <div class="amt"><span class="js-p-silver">$99</span><small>one report</small></div>
-      <p class="sum">An 8-page season report with a page for the coach and a 12-month measurement plan.</p>
+      <p class="sum">An 9-page season report with a page for the coach and a 12-month measurement plan.</p>
       <ul>
         <li>Everything in Basic</li>
         <li>Growth explained: where your player sits and why it matters</li>
@@ -416,7 +416,7 @@ footer strong{color:var(--on-navy)}
           <legend>Your report</legend>
           <div class="pick">
             <label for="t-basic"><input type="radio" name="tier" id="t-basic" value="basic"><span><b>Basic · <span class="js-p-basic" style="display:inline;font-size:inherit;color:inherit">$29</span></b><span>One-page snapshot</span></span></label>
-            <label for="t-silver"><input type="radio" name="tier" id="t-silver" value="silver" checked><span><b>Silver · <span class="js-p-silver" style="display:inline;font-size:inherit;color:inherit">$99</span></b><span>8-page season report</span></span></label>
+            <label for="t-silver"><input type="radio" name="tier" id="t-silver" value="silver" checked><span><b>Silver · <span class="js-p-silver" style="display:inline;font-size:inherit;color:inherit">$99</span></b><span>9-page season report</span></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -513,7 +513,7 @@ if (PROMO) { $('have-code').hidden = false; $('code-shown').textContent = PROMO;
 /* Tier choice: the pricing cards and the form's radio buttons stay in sync */
 const DESC = {
   basic: 'Basic: the one-page growth snapshot.',
-  silver: 'Silver: the 8-page season report, a page for the coach, and a 12-month measurement plan.'
+  silver: 'Silver: the 9-page season report, a page for the coach, and a 12-month measurement plan.'
 };
 const tier = () => ($('t-basic').checked ? 'basic' : 'silver');
 function showTier(){
