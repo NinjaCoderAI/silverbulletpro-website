@@ -283,6 +283,13 @@ footer strong{color:var(--on-navy)}
 .gw-sheet .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1;padding:6px}
 .gw-sheet .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.gw-sheet,.gw-sticky{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gw-email form{display:block;margin:6px 0 0}
+.gw-email input[type=email]{display:block;box-sizing:border-box;width:100%;height:52px;flex:none;font:inherit;font-size:17px;padding:0 14px;border:0;border-bottom:3px solid var(--gold);background:#fff;color:#0B1A33;border-radius:0}
+.gw-email form .btn{display:flex;width:100%;height:auto;margin-top:10px;font-size:22px;padding:12px 20px}
+.gw-email .small{font-size:12.5px;color:var(--on-navy-muted);margin:10px 0 0}
+.gw-email .code{font-family:var(--display);font-style:italic;font-weight:900;font-size:44px;color:var(--gold);letter-spacing:.04em;line-height:1;margin:6px 0 4px}
+.gw-email .err{color:#FFB4A9;font-size:14px;margin:8px 0 0}
 </style>
 <script src="/gw-topbar.js" data-region="uk" defer></script>
 <script src="/gw-pixel.js" data-pixel="1146818871328119" defer></script>
@@ -421,6 +428,7 @@ footer strong{color:var(--on-navy)}
   <div class="revs"><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old</cite></article><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player</cite></article></div>
   <p class="gift-line"><strong>Already had a report?</strong> Measure again and find out how fast they're growing, whether the spurt has started, and what to do next. <a href="growthwindow-remeasure">Get the Re-measure · £19</a></p>
   <p class="gift-line"><strong>Buying for someone else?</strong> Give Silver as a gift. You get a printable gift card with a code straight away, and the parent adds the measurements when they redeem it. <a class="js-gift" href="#pricing">Buy a gift card · <span class="js-p-silver">£99</span></a></p>
+  <p class="gift-line"><strong>Clubs and academies:</strong> want growth and maturation screening for a whole squad or age group, with a summary for coaches and a report for every parent? <a href="mailto:david@silverbulletpro.com?subject=Growth%20Window%20for%20our%20club">Email us about squad screening</a></p>
 </div></section>
 
 <div class="rule"></div>
@@ -449,6 +457,7 @@ footer strong{color:var(--on-navy)}
       <p class="ofine">One child per order. You'll pay securely on Stripe and receive the PDF by email within minutes. You'll need a tape measure, scales and both biological parents' heights.</p>
       <div class="have-code" id="have-code" hidden><strong>Your report code <span id="code-shown"></span> is ready.</strong> Fill in the measurements, keep Silver selected, and the code is applied at checkout so the total shows £0.</div>
       <div class="later" id="later-box"><p class="ofine" style="margin:0"><strong style="color:#fff">No tape measure to hand?</strong> Buy Silver now and add the measurements later. We'll email you a link straight away, and the report arrives minutes after you enter them.</p><a class="btn js-later" href="#order">Buy now, measure later</a></div>
+      <p class="ofine js-x10" hidden><strong style="color:#fff">Your extra 10% off (EXTRA10) is applied at checkout.</strong></p>
       <p class="ofine js-xmas" hidden><strong style="color:#fff">Christmas offer:</strong> buy Silver before Christmas and your report email includes a free Re-measure (worth £19) for when you measure again in the spring.</p>
       <p class="ofine">Buying as a Christmas present and don't have the measurements? <a class="js-gift" href="#pricing" style="color:var(--gold)">Buy a gift card instead</a>.</p>
     </div>
@@ -514,7 +523,7 @@ footer strong{color:var(--on-navy)}
   <details><summary>Is this medical advice?</summary><p>No. It is an educational estimate. If your child has ongoing pain, very fast or very slow growth, or a medical condition affecting growth, speak to your GP.</p></details>
   <details><summary>How often should I re-measure?</summary><p>Every four to six months during the growth years. How fast your child is growing tells you more than any single measurement. When you measure again, a <a href="growthwindow-remeasure">£19 Re-measure report</a> works out growth speed, shows whether the spurt has started, peaked or is slowing, updates the prediction and gives you a plan for the next few months.</p></details>
   <details><summary>What if I'm not happy?</summary><p>If the report isn't what you expected, reply to the email within 14 days and we'll refund you in full.</p></details>
-  <details id="privacy"><summary>Privacy note</summary><p>We collect your email address, your child's first name, sex, age, height and weight, and both parents' heights, only to produce and send this report. Payment is handled by Stripe; we never see your card details. We store your order securely in the UK to send your report. We don't share your data or use it for marketing. We delete your child's measurements 30 days after sending. You can ask us to delete them sooner at any time. To ask about or delete your data, email <span class="js-email"></span>.</p></details>
+  <details id="privacy"><summary>Privacy note</summary><p>We collect your email address, your child's first name, sex, age, height and weight, and both parents' heights, only to produce and send this report. Payment is handled by Stripe; we never see your card details. We store your order securely in the UK to send your report. We don't share your data. If you sign up for the 10% off code, we use your email address only to send the code and a few short Growth Window emails, and you can unsubscribe with one click. We delete your child's measurements 30 days after sending. You can ask us to delete them sooner at any time. To ask about or delete your data, email <span class="js-email"></span>.</p></details>
 </div></section>
 </main>
 
@@ -541,6 +550,14 @@ const CONFIG = {
 /* ========================================= */
 
 const $ = id => document.getElementById(id);
+/* Email sign-up 10% off: set by the pop-up, or by ?offer=EXTRA10 in our emails */
+function gwExtra(){ try { return localStorage.getItem('gwExtra10') === '1'; } catch (e) { return false; } }
+try { if ((new URLSearchParams(location.search).get('offer') || '').toUpperCase() === 'EXTRA10') localStorage.setItem('gwExtra10', '1'); } catch (e) {}
+function gwApplyExtra(){
+  if (!gwExtra()) return;
+  document.querySelectorAll('.js-x10').forEach(e => e.hidden = false);
+  document.querySelectorAll('a.js-later, a.js-gift').forEach(a => { try { const u = new URL(a.href); if (/buy\.stripe\.com/.test(u.host) && !u.searchParams.get('prefilled_promo_code')) { u.searchParams.set('prefilled_promo_code', 'EXTRA10'); a.href = u.toString(); } } catch (e) {} });
+}
 const okLink = u => /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(u || '') && !/REPLACE_ME/.test(u);
 const configured = okLink(CONFIG.STRIPE_LINKS.basic) && okLink(CONFIG.STRIPE_LINKS.silver);
 $('setup').hidden = configured;
@@ -726,6 +743,7 @@ function update(){
     u.searchParams.set('client_reference_id', code);
     if (PROMO && tier() === 'silver') u.searchParams.set('prefilled_promo_code', PROMO);
     else if (tier() === 'silver' && Date.now() < Date.parse('2026-12-01T00:00:00Z')) u.searchParams.set('prefilled_promo_code', '40OFF'); /* Black Friday: code pre-applied */
+    else if (gwExtra()) u.searchParams.set('prefilled_promo_code', 'EXTRA10'); /* email sign-up: 10% off */
     pay.href = u.toString();
   } else {
     pay.removeAttribute('href');
@@ -762,6 +780,26 @@ update();
   <div class="cd" id="gw-sheet-cd"></div>
   <a class="btn js-later" href="#order" style="margin-top:12px">Get Silver for £59</a>
 </div>
+<div class="gw-sheet gw-email" id="gw-email" role="dialog" aria-labelledby="gw-email-h" aria-hidden="true">
+  <button class="x" id="gw-email-x" aria-label="Close">&times;</button>
+  <div id="gw-email-ask">
+    <h3 id="gw-email-h">Get an extra 10% off</h3>
+    <p>Add your email and we'll send your 10% off code, a full sample report, and 3 short emails on spotting the growth spurt.</p>
+    <form id="gw-email-f" novalidate>
+      <label for="gw-email-in" class="sr">Email address</label>
+      <input id="gw-email-in" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit" id="gw-email-b">Email me my code</button>
+    </form>
+    <p class="err" id="gw-email-err" role="alert" hidden></p>
+    <p class="small" id="gw-email-consent">By signing up you agree to get the code and growth emails from Growth Window. One-click unsubscribe in every email. We never share your email.</p>
+  </div>
+  <div id="gw-email-done" hidden>
+    <h3>Your code is ready</h3>
+    <div class="code">EXTRA10</div>
+    <p>It's applied automatically when you continue to payment, and we've emailed it to you too.</p>
+    <a class="btn" href="#pricing" id="gw-email-go">Choose my report</a>
+  </div>
+</div>
 <script>
 (function(){
   var END=Date.parse('2026-12-01T00:00:00Z'), bf=function(){return Date.now()<END};
@@ -790,6 +828,44 @@ update();
     window.addEventListener('scroll',function(){var d=document.documentElement;if((scrollY+innerHeight)/d.scrollHeight>0.5)open()},{passive:true});
     document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
   }
+})();
+</script>
+<script>
+(function(){
+  var sheet=document.getElementById('gw-email'); if(!sheet) return;
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+  var hasGiftCode=/[?&]code=GW-/i.test(location.search), shown=false;
+  gwApplyExtra(); if (typeof update==='function') update();
+  function open(){
+    if(shown||gwExtra()||hasGiftCode||ss('gwEmail'))return;
+    var a=document.activeElement; if(a&&a.closest&&a.closest('#f'))return; /* not while filling in the order form */
+    var bf=document.getElementById('gw-sheet'); if(bf&&bf.classList.contains('open'))return;
+    shown=true;ss('gwEmail','1');sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
+  }
+  function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true')}
+  document.getElementById('gw-email-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.getElementById('gw-email-go').addEventListener('click',close);
+  window.addEventListener('scroll',function(){var d=document.documentElement;if((scrollY+innerHeight)/d.scrollHeight>0.45)open()},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
+  setTimeout(open,20000);
+  var f=document.getElementById('gw-email-f'),inp=document.getElementById('gw-email-in'),b=document.getElementById('gw-email-b'),err=document.getElementById('gw-email-err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true;
+    var email=(inp.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please check your email address.';err.hidden=false;inp.focus();return}
+    b.disabled=true;b.textContent='Sending…';
+    var done=function(){
+      try{localStorage.setItem('gwExtra10','1')}catch(e){}
+      gwApplyExtra(); if(typeof update==='function') update();
+      document.getElementById('gw-email-ask').hidden=true; document.getElementById('gw-email-done').hidden=false;
+      if(window.fbq) fbq('track','Lead',{content_name:'extra10'});
+    };
+    fetch('https://silver-bullet-ai-production.up.railway.app/api/gw/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,consent:document.getElementById('gw-email-consent').textContent,page:'growthwindow',market:'uk'})})
+      .then(function(r){ if(r.status===400) return r.json().then(function(d){throw new Error(d.error||'Please check your email address.')}); done(); })
+      .catch(function(e){ if(/check your email/i.test(e.message)){err.textContent=e.message;err.hidden=false;b.disabled=false;b.textContent='Email me my code'} else done(); });
+  });
 })();
 </script>
 </body>
