@@ -22,6 +22,15 @@
   --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;margin:22px -16px 0;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 86%;scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px}
+.rev .stars{color:#E3A600;font-size:18px;letter-spacing:2px;line-height:1}
+.rev h4{margin:0;font:800 italic 24px/1.05 var(--display);text-transform:uppercase;color:var(--ink)}
+.rev p{margin:0;font-size:15.5px}
+.rev cite{font-style:normal;font-weight:800;font-size:14px;color:var(--muted);margin-top:auto}
+.revs-sec{padding-block:44px}
+@media (min-width:760px){.revs{overflow:visible;margin:22px 0 0;padding:4px 0 10px}.rev{flex:1}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12203A; --bg:#0A1528; --ink:#EEF2F8; --muted:#A5B1C6; --line:#24365A;
   --navy:#0E2246; --navy-2:#1A3463; --gold:#FFC629; --gold-ink:#0D2041;
@@ -318,6 +327,11 @@ footer strong{color:var(--on-navy)}
 </header>
 
 <main>
+<section class="revs-sec"><div class="wrap">
+  <p class="eyebrow">What parents say</p>
+  <div class="revs"><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old soccer player, Scotland</cite></article><article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player, Scotland</cite></article></div>
+</div></section>
+
 <section class="on-paper"><div class="wrap">
   <p class="eyebrow">Why it matters</p>
   <h2 style="margin-top:10px">Age groups compare <em>birthdays</em>, not bodies</h2>
@@ -333,14 +347,15 @@ footer strong{color:var(--on-navy)}
 
 <section><div class="wrap split">
   <div>
-    <p class="eyebrow">What you'll know</p>
-    <h2 style="margin-top:10px">What this means for <em>the next 12 months</em></h2>
+    <p class="eyebrow">What you'll know, and what you can do</p>
+    <h2 style="margin-top:10px">Know where they are. <em>Know what to do next.</em></h2>
     <ul class="list">
-      <li><span><strong>Where they are now</strong>: how their physical development compares with what's typical for their age. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
-      <li><span><strong>Early, on time or late</strong>: whether they're maturing earlier or later than most children their age, measured against official growth charts. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
-      <li><span><strong>How much growing is left</strong>: predicted adult height and growth still to come, with an honest range. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
-      <li><span><strong>What it means for their soccer</strong>: why age alone doesn't tell the whole story, what to watch for during the growth spurt, and a page to share with the coach. <span class="hint" style="white-space:nowrap">· Silver</span></span></li>
-      <li><span><strong>What to measure and when</strong>: a 12-month measurement plan with the dates to measure again and how to work out growth speed. <span class="hint" style="white-space:nowrap">· Silver</span></span></li>
+      <li><span><strong>Where they really are</strong>: whether they're ahead of, level with or behind teammates physically, and why that isn't the same as being ahead or behind in talent. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
+      <li><span><strong>Early, on time or late, and what that means</strong>: measured against official growth charts. Late developers often catch up and overtake, and the report shows how much catching up is still to come. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
+      <li><span><strong>How tall they're likely to be</strong>: predicted adult height and how much growing is left, with an honest range, so you know whether today's size gap is likely to close. <span class="hint" style="white-space:nowrap">· Basic and Silver</span></span></li>
+      <li><span><strong>What to do about it this season</strong>: a development focus for their stage in soccer, what to watch for in the growth spurt (sore knees and heels, a clumsy spell), and a page to hand the coach. <span class="hint" style="white-space:nowrap">· Silver</span></span></li>
+      <li><span><strong>Helping them grow well</strong>: the things you control, namely sleep, food and training load, with a simple plan for this month. <span class="hint" style="white-space:nowrap">· Silver</span></span></li>
+      <li><span><strong>When to measure again</strong>: a 12-month plan with the dates to measure again and how to work out growth speed. <span class="hint" style="white-space:nowrap">· Silver</span></span></li>
     </ul>
     <p class="hint" style="margin-top:14px">An educational estimate. It doesn't predict selection or talent, diagnose anything, or replace your pediatrician.</p>
   </div>
@@ -387,6 +402,7 @@ footer strong{color:var(--on-navy)}
         <li>Growth explained: where your player sits and why it matters</li>
         <li>Development focus: physical, technical, tactical and mental</li>
         <li>Training load and growing pains: what to watch, when to see a pediatrician</li>
+        <li>Helping them grow well: sleep, food and training load, with a plan for this month</li>
         <li>A one-page summary to hand to the coach</li>
         <li>A 12-month measurement plan: when to measure again and how to work out growth speed</li>
       </ul>
@@ -486,7 +502,7 @@ footer strong{color:var(--on-navy)}
   <details><summary>Don't academies already do this?</summary><p>Some do. Many professional academies measure growth and maturation regularly. Most club, travel and rec players never get assessed, and their parents never see the numbers. That's why this report exists.</p></details>
   <details><summary>Will it tell me if my child will make it?</summary><p>No. Height and maturity are one part of the picture, and plenty of top players were late developers. The report helps you understand why your child might look ahead of or behind teammates right now, and what is likely to change.</p></details>
   <details><summary>Is this medical advice?</summary><p>No. It is an educational estimate. If your child has ongoing pain, very fast or very slow growth, or a medical condition affecting growth, speak to your pediatrician.</p></details>
-  <details><summary>How often should I re-measure?</summary><p>Every three to four months during the growth years. How fast your child is growing tells you more than any single measurement.</p></details>
+  <details><summary>How often should I re-measure?</summary><p>Every four to six months during the growth years. How fast your child is growing tells you more than any single measurement.</p></details>
   <details><summary>What if I'm not happy?</summary><p>If the report isn't what you expected, reply to the email within 14 days and we'll refund you in full.</p></details>
   <details id="privacy"><summary>Privacy note</summary><p>We collect your email address, your child's first name, sex, age, height and weight, and both parents' heights, only to produce and send this report. Payment is handled by Stripe; we never see your card details. We store your order securely in the UK to send your report. We don't share your data. If you sign up for the 10% off code, we use your email address only to send the code and a few short Growth Window emails, and you can unsubscribe with one click. We delete your child's measurements 30 days after sending. You can ask us to delete them sooner at any time. To ask about or delete your data, email <span class="js-email"></span>.</p></details>
 </div></section>
