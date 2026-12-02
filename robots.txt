@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /sweepqualify
 Disallow: /wp-admin/
+Disallow: /rr-9be41308c95f/
+Disallow: /restreformed-thanks
 
 User-agent: GPTBot
 Allow: /

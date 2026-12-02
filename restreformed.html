@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rest Restored – The 30-Day Sleep Reset for Women 40+</title>
+<meta name="description" content="A gentle 30-day plan for women over 40: fall asleep sooner, handle the 3am wake-up and calm night sweats. One small action a day. Instant PDF download.">
+<meta property="og:title" content="Rest Restored – The 30-Day Sleep Reset for Women 40+">
+<meta property="og:description" content="One small action a day for 30 days. Built on cognitive behavioural approaches to insomnia and NHS menopause guidance.">
+<meta property="og:image" content="https://silverbulletpro.com/rr-media/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23283A63'/%3E%3Cpath d='M20 7a9 9 0 1 0 5 16A10 10 0 0 1 20 7z' fill='%23E8E5DC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Palette taken from the Rest Restored guide: slate-indigo night sky, lavender wash, linen cream, sage and warm wood accents. */
+:root{
+  --indigo:#283A63; --indigo-2:#31456D; --slate:#4C5E84; --peri:#7B85AB;
+  --lav:#BBB7D3; --lav-2:#C9BAD9; --lav-wash:#EEEBF5;
+  --linen:#E8E5DC; --paper:#FAF8F4; --white:#FFFFFF;
+  --sage:#9EA571; --sage-ink:#4F5530; --wood:#886B51;
+  --ink:#1F2A44; --muted:#5A6380; --line:#E3DFEA;
+  --on-dark:#F5F3FA; --on-dark-muted:#C9CBE0;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.narrow{max-width:740px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.6vw,4rem)}
+h2{font-size:clamp(1.9rem,3.8vw,2.75rem)}
+h3{font-size:1.4rem}
+h1 em,h2 em{font-style:italic;color:var(--slate)}
+.dark h2 em{color:var(--lav-2)}
+p{margin:0 0 1em}
+section{padding:84px 0}
+.eyebrow{font:600 .76rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--peri);margin-bottom:16px}
+.dark{background:var(--indigo);color:var(--on-dark)}
+.dark p{color:var(--on-dark-muted)}
+.dark .eyebrow{color:var(--lav)}
+.lav{background:var(--lav-wash)}
+
+.bar{background:var(--indigo);color:var(--on-dark);text-align:center;font:500 .9rem/1.4 var(--sans);padding:10px 16px}
+.bar b{color:#fff;letter-spacing:.05em}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--lav-wash) 0%,var(--paper) 100%);padding:60px 0 84px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.lead{font-size:1.16rem;color:var(--muted);max-width:33em;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--indigo);color:#fff;font:600 1.04rem/1 var(--sans);text-decoration:none;padding:19px 32px;border-radius:999px;min-height:56px;border:0;cursor:pointer;box-shadow:0 12px 30px -14px #283A63aa;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--indigo-2);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
+.btn.light{background:var(--linen);color:var(--indigo);box-shadow:none}
+.btn.light:hover{background:#fff}
+.price-line{margin-top:16px;font-size:.95rem;color:var(--muted)}
+.price-line s{opacity:.75}
+.price-line strong{color:var(--ink)}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.93rem;color:var(--muted)}
+.ticks li::before{content:"✓";color:var(--sage);font-weight:700;margin-right:8px}
+.cover{position:relative;max-width:360px;margin-left:auto}
+.cover img{width:100%;border-radius:4px 10px 10px 4px;box-shadow:-16px 30px 60px -24px #283A6399,0 2px 0 #fff inset}
+.cover::before{content:"";position:absolute;inset:-40px -50px;background:radial-gradient(closest-side,#C9BAD9aa,transparent);z-index:-1}
+.cover .tag{position:absolute;top:18px;right:-14px;background:var(--sage);color:#fff;font:600 .72rem/1 var(--sans);letter-spacing:.1em;padding:9px 13px;border-radius:999px}
+.cover-wrap{position:relative;z-index:0}
+
+/* Recognition */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{color:var(--muted);margin:0;font-size:.96rem}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--lav-wash);display:grid;place-items:center;margin-bottom:14px;font-size:1.15rem}
+
+/* Why */
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.stat{font-family:var(--serif);font-size:clamp(3.2rem,7vw,5rem);line-height:1;color:var(--lav-2)}
+.src{font-size:.78rem;color:var(--on-dark-muted);opacity:.8}
+.three{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.three li{background:var(--indigo-2);border-radius:16px;padding:20px 22px}
+.three b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#fff;margin-bottom:4px}
+.three span{color:var(--on-dark-muted);font-size:.96rem}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+.pillar{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pillar img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.pillar .b{padding:20px 22px 24px}
+.pillar .n{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--peri);margin-bottom:8px}
+.pillar h3{margin-bottom:8px}
+.pillar p{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.pillar ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
+.foundation{margin-top:18px;background:var(--linen);border-radius:16px;padding:16px 22px;text-align:center;color:var(--ink);font-size:.98rem}
+.foundation b{font-weight:600}
+
+/* Inside */
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.inside .card b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:6px;color:var(--ink)}
+
+/* Sample day */
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.page{background:var(--white);border-radius:6px;padding:34px 36px;box-shadow:0 30px 60px -36px #283A6366;border:1px solid var(--line);position:relative}
+.page .day{font-family:var(--serif);font-size:1.5rem;margin-bottom:10px}
+.page p{color:var(--ink);font-size:.98rem}
+.page .foot{font-size:.75rem;color:var(--muted);text-align:center;margin:18px 0 0}
+
+/* Steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lav-wash);color:var(--indigo);font:500 1.25rem/1 var(--serif);margin-bottom:14px}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* Fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.fit ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.fit li{margin-bottom:8px}
+.fit .no{background:var(--linen);border-color:transparent}
+
+/* Offer */
+.offer-box{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:40px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;box-shadow:0 30px 70px -44px #283A6366}
+.offer-box img{width:130px;border-radius:3px 8px 8px 3px;box-shadow:-8px 14px 30px -12px #283A6399}
+.big{font-family:var(--serif);font-size:3.4rem;line-height:1}
+.big small{font-size:1.05rem;color:var(--muted);font-family:var(--sans);margin-left:8px}
+.big s{font-size:1.5rem;color:var(--muted);margin-right:10px}
+.code{display:inline-block;margin-top:12px;border:1.5px dashed var(--peri);border-radius:10px;padding:8px 14px;font:600 .9rem/1 var(--sans);letter-spacing:.08em;color:var(--indigo)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:600 1.05rem/1.4 var(--sans);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--peri)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0}
+
+.final{text-align:center;background:linear-gradient(180deg,var(--indigo) 0%,#1E2C4D 100%)}
+.final p{max-width:34em;margin:18px auto 30px}
+footer{background:#1E2C4D;color:var(--on-dark-muted);font-size:.85rem;padding:34px 0 110px}
+footer a{color:var(--on-dark-muted)}
+
+/* Sticky mobile CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:#283A63f2;backdrop-filter:blur(10px);display:none;align-items:center;gap:14px;transform:translateY(110%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{flex:1;padding:16px 18px;font-size:1rem;background:var(--linen);color:var(--indigo);box-shadow:none}
+.sticky .p{color:#fff;font-size:.85rem;line-height:1.25}
+.sticky .p b{display:block;font-size:1.05rem}
+
+/* Sleep tips pop-up */
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#1E2C4D99;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.pop.open{opacity:1;visibility:visible}
+.pop-card{position:relative;width:100%;max-width:440px;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px #000a;transform:translateY(16px);transition:transform .3s ease}
+.pop.open .pop-card{transform:none}
+.pop-art{height:120px;background:url(rr-media/cool.webp) center 40%/cover}
+.pop-body{padding:26px 28px 28px}
+.pop h2{font-size:1.75rem;margin-bottom:8px}
+.pop p{color:var(--muted);font-size:.96rem}
+.pop label{display:block;font:600 .85rem/1.3 var(--sans);margin:14px 0 6px}
+.pop label span{font-weight:400;color:var(--muted)}
+.pop input[type=email],.pop input[type=tel]{width:100%;font:16px/1.3 var(--sans);padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.pop input:focus{outline:none;border-color:var(--peri);box-shadow:0 0 0 3px #BBB7D366}
+.pop .btn{width:100%;margin-top:18px}
+.pop .small{font-size:.76rem;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.pop .err{color:#A3302A;font-size:.88rem;margin:10px 0 0}
+.pop-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fffd;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+@media (max-width:920px){
+  section{padding:62px 0}
+  .hero{padding:36px 0 60px}
+  .hero-grid,.why,.sample{grid-template-columns:1fr;gap:40px}
+  .cover{margin:0 auto;max-width:250px}
+  .grid4,.pillars{grid-template-columns:1fr 1fr}
+  .inside,.steps{grid-template-columns:1fr 1fr}
+  .fit{grid-template-columns:1fr}
+  .offer-box{grid-template-columns:1fr;padding:28px;gap:22px;text-align:center}
+  .offer-box img{margin:0 auto}
+  .sticky{display:flex}
+}
+@media (max-width:560px){
+  .grid4,.pillars,.inside,.steps{grid-template-columns:1fr}
+  .btn{width:100%}
+  .page{padding:26px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">Christmas offer: <b>25% off</b> with code <b>SLEEP25</b>, already applied at checkout</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">The 30-day sleep reset for women 40+</div>
+      <h1>Fall asleep sooner. Sleep through the 3am wake-up. <em>Feel like yourself again.</em></h1>
+      <p class="lead">Rest Restored is a gentle 30-day plan with one small action a day, about 10 to 20 minutes. It works with your changing body instead of against it. It covers the racing mind, the 3am wake-ups and the night sweats.</p>
+      <a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a>
+      <div class="price-line"><s>£59</s> <strong>£44.25 today</strong> with SLEEP25 · instant PDF download</div>
+      <ul class="ticks">
+        <li>Built on CBT for insomnia</li>
+        <li>Follows NHS menopause guidance</li>
+        <li>No apps or gadgets</li>
+      </ul>
+    </div>
+    <div class="cover-wrap">
+      <div class="cover">
+        <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored: The 30-Day Sleep Reset for Women 40+, guide cover" fetchpriority="high">
+        <span class="tag">PDF GUIDE</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Sound familiar?</div>
+    <h2>If you recognise any of these, <em>this was written for you.</em></h2>
+    <div class="grid4">
+      <div class="card"><div class="ic" aria-hidden="true">🌀</div><h3>A racing mind</h3><p>You lie awake replaying today and rehearsing tomorrow.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🕒</div><h3>Awake at 3am</h3><p>You drop off fine, then you're wide awake in the small hours and can't get back to sleep.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🌡️</div><h3>Night sweats</h3><p>Hot flushes wake you several times a night, sometimes soaking the sheets.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">☕</div><h3>Wired, then exhausted</h3><p>You're wide awake at night, foggy all day and getting by on caffeine and naps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap why">
+    <div>
+      <div class="eyebrow">You're not imagining it</div>
+      <div class="stat">1 in 3</div>
+      <p style="margin-top:14px;font-size:1.1rem">After menopause, more than a third of women struggle to stay asleep most nights. Sleep problems become more common at every stage of the menopause transition.</p>
+      <p class="src">Source: CDC National Health Interview Survey, 2015 (NCHS Data Brief 286)</p>
+    </div>
+    <div>
+      <h2 style="margin-bottom:24px">Three things are happening <em>at once</em></h2>
+      <ul class="three">
+        <li><b>Your hormones shift</b><span>Oestrogen helps regulate temperature and mood, and progesterone has a naturally calming effect. As both fall, sleep gets lighter and easier to break.</span></li>
+        <li><b>Your thermostat gets jumpy</b><span>Hot flushes and night sweats can wake you several times a night, often without you remembering why.</span></li>
+        <li><b>Your mind joins in</b><span>Children, parents, work and a changing body all add up. Anxiety keeps you alert at exactly the moment you need to switch off.</span></li>
+      </ul>
+      <p style="margin-top:22px">The good news is that the habits that keep insomnia going can be unlearned, and new ones learned in their place. NICE now recommends cognitive behavioural approaches for menopause-related sleep problems, alongside HRT or instead of it. That's the backbone of this programme.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The Rest Restored framework</div>
+    <h2>Four pillars, four weeks, <em>one solid night's sleep.</em></h2>
+    <p style="color:var(--muted);max-width:44em;margin-top:16px">Each week builds one pillar, and each pillar supports the others. Build all four and your sleep has something solid to rest on.</p>
+    <div class="pillars">
+      <article class="pillar"><img src="rr-media/rhythm.webp" width="800" height="536" alt="Watercolour of a woman walking through a sunlit park in the morning" loading="lazy"><div class="b"><div class="n">Week 1 · Days 1–7</div><h3>Rhythm</h3><p>Reset your body clock, the biggest single lever on sleep. It costs nothing.</p><ul><li>An anchor wake time</li><li>Morning daylight</li><li>A wind-down hour</li></ul></div></article>
+      <article class="pillar"><img src="rr-media/calm.webp" width="800" height="536" alt="Watercolour of a bedside table with a lamp, a book and a cup of tea" loading="lazy"><div class="b"><div class="n">Week 2 · Days 8–14</div><h3>Calm</h3><p>Quieten the racing mind and break the anxiety–insomnia loop.</p><ul><li>A daily worry window</li><li>4-7-8 breathing</li><li>The 20-minute rule</li></ul></div></article>
+      <article class="pillar"><img src="rr-media/cool.webp" width="800" height="536" alt="Watercolour of a cool, airy bedroom with layered bedding" loading="lazy"><div class="b"><div class="n">Week 3 · Days 15–21</div><h3>Cool</h3><p>Deal with hot flushes and night sweats so they stop waking you.</p><ul><li>Bedroom at 16–18°C</li><li>Layers, not one duvet</li><li>A night-sweat kit</li></ul></div></article>
+      <article class="pillar"><img src="rr-media/fuel.webp" width="800" height="536" alt="Watercolour of a woman stretching happily on her bed in the morning light" loading="lazy"><div class="b"><div class="n">Week 4 · Days 22–30</div><h3>Fuel</h3><p>Fine-tune what goes into your body and make the routine stick.</p><ul><li>A caffeine curfew</li><li>Rethinking the nightcap</li><li>Your own sleep prescription</li></ul></div></article>
+    </div>
+    <div class="foundation"><b>Throughout all 30 days:</b> retrain your brain so that bed means sleep, not worrying, scrolling or watching the clock.</div>
+  </div>
+</section>
+
+<section class="lav">
+  <div class="wrap">
+    <div class="eyebrow">What's inside the guide</div>
+    <h2>Everything you need for <em>30 nights</em></h2>
+    <div class="inside">
+      <div class="card"><b>Your Sleep Baseline quiz</b><p>Eight quick questions to score before Day 1 and again on Day 30, so you can see how far you've come.</p></div>
+      <div class="card"><b>30 daily actions</b><p>One short page a day, read in the evening, with one thing to try. About 10 to 20 minutes.</p></div>
+      <div class="card"><b>The Sleep Toolkit</b><p>Tear-out pages with 4-7-8 breathing, breathing through a hot flush, the worry window, a bedroom checklist and your sleep prescription.</p></div>
+      <div class="card"><b>The 30-night tracker</b><p>A 60-second morning log of bedtime, wake-ups, flushes and how you slept. Patterns start to show by the end of Week 1.</p></div>
+      <div class="card"><b>Your bad-night plan</b><p>Bad nights still happen. You'll decide in advance what to do, so one bad night doesn't turn into a bad week.</p></div>
+      <div class="card"><b>When to see your GP</b><p>Which symptoms mean it's time to book an appointment, and what to ask when you're there.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sample">
+    <div>
+      <div class="eyebrow">A look inside</div>
+      <h2>Small, clear steps. <em>No lectures.</em></h2>
+      <p style="color:var(--muted);margin-top:16px">Every day works the same way: a short explanation, one action and the reason it helps. It's written in plain English for women who are already busy looking after everyone else.</p>
+      <p style="color:var(--muted)">Missed a day? Pick up where you left off. Progress beats perfection.</p>
+    </div>
+    <div class="page" aria-label="Sample page from the guide">
+      <div class="eyebrow" style="margin-bottom:10px">Week 2 · Calm</div>
+      <div class="day">Day 11: The 20-minute rule</div>
+      <p>If you've been awake for what feels like 20 minutes (don't check the clock), get up. Go somewhere dim and do something dull, like folding laundry or reading a gentle book. Go back to bed only when you feel sleepy.</p>
+      <p style="margin:0">It feels backwards, but it teaches your brain to connect bed with sleep again.</p>
+      <p class="foot">Rest Restored · Page 7</p>
+    </div>
+  </div>
+</section>
+
+<section class="lav">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Start tonight</h2>
+    <div class="steps">
+      <div class="step"><h3>Take the quiz</h3><p>Score your Sleep Baseline before Day 1 and write it down.</p></div>
+      <div class="step"><h3>One day each evening</h3><p>Read that day's page, ideally before 8pm, and do the action.</p></div>
+      <div class="step"><h3>Track each morning</h3><p>Fill in the tracker. It takes about 60 seconds.</p></div>
+      <div class="step"><h3>Retake on Day 30</h3><p>Score the quiz again and compare it with Day 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Is it right for you?</div>
+    <h2>An honest fit check</h2>
+    <div class="fit">
+      <div class="card"><h3>It's for you if…</h3><ul>
+        <li>You're over 40 and your sleep isn't what it used to be</li>
+        <li>You want a clear daily plan rather than another book to read</li>
+        <li>You'd like to try proven lifestyle approaches, on their own or alongside HRT</li>
+        <li>You want to see your progress in black and white</li>
+      </ul></div>
+      <div class="card no"><h3>It's not for you if…</h3><ul>
+        <li>You need a medical diagnosis or treatment. This guide doesn't replace your GP</li>
+        <li>You're hoping for an overnight fix. Most women notice small changes in week one and steadier sleep by week three</li>
+        <li>You can't spare 10 to 20 minutes an evening</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="lav" id="buy">
+  <div class="wrap">
+    <div class="offer-box">
+      <img src="rr-media/cover.webp" width="700" height="937" alt="" loading="lazy">
+      <div>
+        <div class="eyebrow">Rest Restored · 30-day PDF guide</div>
+        <div class="big"><s>£59</s>£44.25<small>one-off</small></div>
+        <div class="code">CODE SLEEP25 · 25% OFF</div>
+        <p style="margin-top:14px;color:var(--muted)">One payment. Instant download. Yours to keep and come back to whenever you need it.</p>
+      </div>
+      <a class="btn js-buy" href="#">Get Rest Restored <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="eyebrow">Questions</div>
+    <h2 style="margin-bottom:16px">Good to know</h2>
+    <details><summary>How do I get the guide?</summary><p>As soon as your payment goes through, you'll go straight to a page with your download button. It's a PDF you can save to your phone, tablet or laptop, or print the toolkit and tracker pages.</p></details>
+    <details><summary>Is the 25% discount applied automatically?</summary><p>Yes. SLEEP25 is added when you click through to checkout. If you see £59, type SLEEP25 into the promotion code box.</p></details>
+    <details><summary>What's it based on?</summary><p>Evidence-informed habits taken from cognitive behavioural approaches to insomnia (CBT-I) and NHS menopause guidance. NICE recommends cognitive behavioural approaches for menopause-related sleep problems.</p></details>
+    <details><summary>Can I use it if I'm on HRT, or thinking about it?</summary><p>Yes. The guide works alongside HRT or without it. If night sweats are still waking you most nights after Week 3, the guide suggests talking to your GP about treatment options.</p></details>
+    <details><summary>Is this medical advice?</summary><p>No. Rest Restored is a self-help guide. It doesn't diagnose or treat any condition, and the quiz is a personal progress check, not a diagnosis. If your symptoms are severe, read the GP section first and book an appointment.</p></details>
+    <details><summary>Can I buy it as a gift?</summary><p>Yes. Buy it and forward her the PDF. It's a thoughtful gift for a mum, sister or friend who never seems to get a good night's sleep.</p></details>
+    <details><summary>Something's not right with my order</summary><p>Email <a class="js-email-link" href="#"></a> and we'll sort it out.</p></details>
+  </div>
+</section>
+
+<section class="dark final">
+  <div class="wrap">
+    <h2>Tonight could be <em>Day 1.</em></h2>
+    <p>In 30 days you'll have a sleep routine that works with your changing body, not against it.</p>
+    <a class="btn light js-buy" href="#">Start the 30-day reset · £44.25 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Rest Restored</strong> · Oakbank Innovations Ltd · <a class="js-email-link" href="#"></a></p>
+    <p>Rest Restored is a self-help wellbeing guide and is not a substitute for professional medical advice, diagnosis or treatment. Results vary from person to person. Always speak to your GP about persistent sleep problems, night sweats, anxiety or any other health concerns.</p>
+    <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p"><b>£44.25</b><s style="opacity:.7">£59</s> with SLEEP25</div>
+  <a class="btn js-buy" href="#">Get the guide →</a>
+</div>
+
+<!-- Sleep tips pop-up -->
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true">
+  <div class="pop-card">
+    <button class="pop-x" id="pop-x" type="button" aria-label="Close">×</button>
+    <div class="pop-art" aria-hidden="true"></div>
+    <div class="pop-body">
+      <div id="pop-ask">
+        <h2 id="pop-h">Better sleep tips, <em>straight to you</em></h2>
+        <p>Short, practical tips for women over 40, covering the 3am wake-up, night sweats and the racing mind. Free, and you can unsubscribe whenever you like.</p>
+        <form id="pop-f" novalidate>
+          <label for="pop-email">Email address</label>
+          <input id="pop-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          <label for="pop-phone">Mobile number <span>(optional, for tips by text)</span></label>
+          <input id="pop-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07700 900123">
+          <div class="hp" aria-hidden="true"><label>Website <input id="pop-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p class="err" id="pop-err" hidden></p>
+          <button class="btn" id="pop-b" type="submit">Send me sleep tips</button>
+          <p class="small" id="pop-consent">By signing up you agree to receive sleep tips and offers from Rest Restored (Oakbank Innovations Ltd) by email, and by text if you add your mobile. Unsubscribe any time, or reply STOP to texts. We never share your details.</p>
+        </form>
+      </div>
+      <div id="pop-done" hidden>
+        <h2>You're in. <em>Sleep well.</em></h2>
+        <p>Your first tip is on its way. In the meantime, the full 30-day plan is still 25% off with SLEEP25.</p>
+        <a class="btn js-buy" id="pop-go" href="#">See the 30-day reset</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const CONFIG = {
+  STRIPE_LINK: "https://buy.stripe.com/00w14ndA65gO1Bd3zn7ss0n", // Rest Restored £59 Payment Link
+  PROMO: "SLEEP25",                                               // pre-applied at checkout; "" to turn off
+  SUBSCRIBE_URL: "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/rr-subscribe", // saves to rr_subscribers in Supabase
+  PIXEL_ID: "",                                                    // Rest Restored Meta Pixel ID (keep separate from Growth Window)
+  EMAIL: "david@silverbulletpro.com"
+};
+/* ================== */
+(function(){
+  const camp = new URLSearchParams(location.search).get('utm_campaign') || '';
+  let href = CONFIG.STRIPE_LINK;
+  try { const u = new URL(href);
+    if (CONFIG.PROMO) u.searchParams.set('prefilled_promo_code', CONFIG.PROMO);
+    /* Pass the ad campaign through to Stripe so each sale shows which ad it came from */
+    if (camp) u.searchParams.set('client_reference_id', camp.replace(/[^\w-]/g, '').slice(0, 200));
+    href = u.toString(); } catch (e) {}
+  document.querySelectorAll('.js-buy').forEach(a => a.href = href);
+  document.querySelectorAll('.js-email-link').forEach(a => { a.href = 'mailto:' + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; });
+
+  /* Meta Pixel */
+  const track = (...a) => { if (window.fbq) fbq(...a); };
+  if (CONFIG.PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: 'restrestored', currency: 'GBP', value: 44.25 });
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a.js-buy')) track('track', 'InitiateCheckout', { content_name: 'restrestored', currency: 'GBP', value: 44.25 }); }, true);
+
+  /* Sticky CTA on mobile once the hero is out of view */
+  const s = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('buy');
+  if ('IntersectionObserver' in window) {
+    let pastHero = false, atOffer = false;
+    const upd = () => s.classList.toggle('show', pastHero && !atOffer);
+    new IntersectionObserver(e => { pastHero = !e[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(e => { atOffer = e[0].isIntersecting; upd(); }).observe(offer);
+  }
+
+  /* ===== Sleep tips pop-up: shows once per visitor, at 45% scroll, exit intent or after 25s ===== */
+  const pop = document.getElementById('pop'), KEY = 'rrPop';
+  const seen = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const mark = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  let shown = false, lastFocus = null;
+  function open(){
+    if (shown || seen()) return;
+    shown = true; mark('shown'); lastFocus = document.activeElement;
+    pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false');
+    setTimeout(() => document.getElementById('pop-email').focus(), 250);
+  }
+  function close(){ pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.getElementById('pop-x').addEventListener('click', close);
+  pop.addEventListener('click', e => { if (e.target === pop) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('open')) close(); });
+  document.getElementById('pop-go').addEventListener('click', close);
+  window.addEventListener('scroll', () => { const d = document.documentElement; if ((scrollY + innerHeight) / d.scrollHeight > 0.45) open(); }, { passive: true });
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) open(); });
+  setTimeout(open, 25000);
+
+  const f = document.getElementById('pop-f'), em = document.getElementById('pop-email'), ph = document.getElementById('pop-phone'),
+        b = document.getElementById('pop-b'), err = document.getElementById('pop-err');
+  const fail = (msg, el) => { err.textContent = msg; err.hidden = false; if (el) el.focus(); };
+  f.addEventListener('submit', e => {
+    e.preventDefault(); err.hidden = true;
+    const email = em.value.trim(), phone = ph.value.replace(/[^\d+]/g, '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please check your email address.', em);
+    if (phone && (phone.length < 7 || phone.length > 20)) return fail('Please check your mobile number, or leave it blank.', ph);
+    b.disabled = true; b.textContent = 'Sending…';
+    const done = () => {
+      mark('subscribed');
+      document.getElementById('pop-ask').hidden = true; document.getElementById('pop-done').hidden = false;
+      track('track', 'Lead', { content_name: 'sleep-tips' });
+    };
+    fetch(CONFIG.SUBSCRIBE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, phone, sms_consent: !!phone, consent_text: document.getElementById('pop-consent').textContent,
+        page: 'restreformed', utm_campaign: camp, website: document.getElementById('pop-web').value }) })
+      .then(r => r.status === 400 ? r.json().then(d => { throw new Error(d.error || 'Please check your details.'); }) : done())
+      .catch(x => { if (/check your/i.test(x.message)) { fail(x.message); b.disabled = false; b.textContent = 'Send me sleep tips'; } else done(); });
+  });
+})();
+</script>
+</body>
+</html>
