@@ -98,6 +98,9 @@ section{padding:84px 0}
 /* Inside */
 .inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .inside .card b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:6px;color:var(--ink)}
+.inside .card.with-you{grid-column:span 2;background:var(--indigo);border-color:var(--indigo)}
+.inside .card.with-you b{color:#fff}
+.inside .card.with-you p{color:var(--on-dark-muted)}
 
 /* Sample day */
 .sample{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -191,6 +194,7 @@ footer a{color:var(--on-dark-muted)}
 }
 @media (max-width:560px){
   .grid4,.pillars,.inside,.steps{grid-template-columns:1fr}
+  .inside .card.with-you{grid-column:auto}
   .btn{width:100%}
   .page{padding:26px 24px}
 }
@@ -213,6 +217,7 @@ footer a{color:var(--on-dark-muted)}
         <li>Built on CBT for insomnia</li>
         <li>Follows NHS menopause guidance</li>
         <li>No apps or gadgets</li>
+        <li>Check-in emails for 30 days</li>
       </ul>
     </div>
     <div class="cover-wrap">
@@ -287,6 +292,7 @@ footer a{color:var(--on-dark-muted)}
       <div class="card"><b>The 3am card</b><p>A large-print bedside card that tells you exactly what to do when you wake in the night.</p></div>
       <div class="card"><b>"What if…?" and a page for your family</b><p>Answers for the usual stumbling blocks, and a page to show the people you live with so they can help.</p></div>
       <div class="card"><b>When to see your GP</b><p>Which symptoms mean it's time to book an appointment, and what to ask when you're there.</p></div>
+      <div class="card with-you"><b>Plus: check-in emails as you go</b><p>Buy it for yourself and you'll get a short email from me on Days 1, 7, 14, 21 and 30. Each one tells you what's coming next and helps you through the wobbly weeks, so you're not doing it alone.</p></div>
     </div>
   </div>
 </section>
@@ -362,7 +368,7 @@ footer a{color:var(--on-dark-muted)}
         <div class="eyebrow">Rest Restored · 30-day PDF guide</div>
         <div class="big"><s class="js-xmas js-p" data-k="full">£69</s><span class="js-p" data-k="single">£27</span><small>one-off</small></div>
         <div class="code js-xmas">50% OFF FOR CHRISTMAS · UNTIL 24 DEC</div>
-        <p style="margin-top:14px;color:var(--muted)">One payment. Instant download. Yours to keep and come back to whenever you need it.</p>
+        <p style="margin-top:14px;color:var(--muted)">One payment. Instant download, plus check-in emails through your 30 days. Yours to keep and come back to whenever you need it.</p>
       </div>
       <a class="btn js-buy" href="#">Get Rest Restored <span aria-hidden="true">→</span></a>
     </div>
