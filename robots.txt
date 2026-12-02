@@ -4,6 +4,7 @@ Disallow: /sweepqualify
 Disallow: /wp-admin/
 Disallow: /rr-9be41308c95f/
 Disallow: /restreformed-thanks
+Disallow: /restrestored-thanks
 
 User-agent: GPTBot
 Allow: /
