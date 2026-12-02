@@ -57,7 +57,7 @@ section{padding:84px 0}
 .btn.light{background:var(--linen);color:var(--indigo);box-shadow:none}
 .btn.light:hover{background:#fff}
 .price-line{margin-top:16px;font-size:.95rem;color:var(--muted)}
-.price-line s{opacity:.75}
+.price-line s{opacity:.75;margin-right:4px}
 .price-line strong{color:var(--ink)}
 .ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.93rem;color:var(--muted)}
 .ticks li::before{content:"✓";color:var(--sage);font-weight:700;margin-right:8px}
@@ -166,6 +166,17 @@ footer a{color:var(--on-dark-muted)}
 .pop-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fffd;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+
+/* Gift + 2-pack */
+.gift{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.gift img{border-radius:20px;width:100%}
+.pack{margin-top:18px;background:var(--indigo);color:#fff;border-radius:22px;padding:26px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pack .eyebrow{color:var(--lav)}
+.pack h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:#fff}
+.pack p{color:var(--on-dark-muted)!important}
+.pack .btn{white-space:nowrap;flex:none}
+@media (max-width:920px){.gift{grid-template-columns:1fr}.pack{flex-direction:column;align-items:flex-start;padding:24px}}
+[hidden]{display:none!important}
 @media (max-width:920px){
   section{padding:62px 0}
   .hero{padding:36px 0 60px}
@@ -188,7 +199,7 @@ footer a{color:var(--on-dark-muted)}
 </head>
 <body>
 
-<div class="bar">Christmas offer: <b>25% off</b> with code <b>SLEEP25</b>, already applied at checkout</div>
+<div class="bar"><span class="js-xmas"><b>50% off for Christmas:</b> <span class="js-p" data-k="single">£27</span> (was <span class="js-p" data-k="full">£47</span>) until 24 December · An instant gift, no posting needed</span><span class="js-after" hidden>Rest Restored · instant PDF download</span></div>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -197,7 +208,7 @@ footer a{color:var(--on-dark-muted)}
       <h1>Fall asleep sooner. Sleep through the 3am wake-up. <em>Feel like yourself again.</em></h1>
       <p class="lead">Rest Restored is a gentle 30-day plan with one small action a day, about 10 to 20 minutes. It works with your changing body instead of against it. It covers the racing mind, the 3am wake-ups and the night sweats.</p>
       <a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a>
-      <div class="price-line"><s>£59</s> <strong>£44.25 today</strong> with SLEEP25 · instant PDF download</div>
+      <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£27</span></strong> <span class="js-xmas">50% off until 24 December</span> · instant PDF download</div>
       <ul class="ticks">
         <li>Built on CBT for insomnia</li>
         <li>Follows NHS menopause guidance</li>
@@ -264,13 +275,17 @@ footer a{color:var(--on-dark-muted)}
 <section class="lav">
   <div class="wrap">
     <div class="eyebrow">What's inside the guide</div>
-    <h2>Everything you need for <em>30 nights</em></h2>
+    <h2>18 pages. Everything you need for <em>30 nights.</em></h2>
     <div class="inside">
       <div class="card"><b>Your Sleep Baseline quiz</b><p>Eight quick questions to score before Day 1 and again on Day 30, so you can see how far you've come.</p></div>
       <div class="card"><b>30 daily actions</b><p>One short page a day, read in the evening, with one thing to try. About 10 to 20 minutes.</p></div>
-      <div class="card"><b>The Sleep Toolkit</b><p>Tear-out pages with 4-7-8 breathing, breathing through a hot flush, the worry window, a bedroom checklist and your sleep prescription.</p></div>
+      <div class="card"><b>The Sleep Toolkit</b><p>Printable pages with 4-7-8 breathing, breathing through a hot flush, the worry window, a bedroom checklist and your sleep prescription.</p></div>
       <div class="card"><b>The 30-night tracker</b><p>A 60-second morning log of bedtime, wake-ups, flushes and how you slept. Patterns start to show by the end of Week 1.</p></div>
       <div class="card"><b>Your bad-night plan</b><p>Bad nights still happen. You'll decide in advance what to do, so one bad night doesn't turn into a bad week.</p></div>
+      <div class="card"><b>Your sleep window</b><p>The most effective technique in CBT-I, step by step, with a safety check first.</p></div>
+      <div class="card"><b>Sleep after 60</b><p>Night-time toilet trips, waking at 4am, aches, a snoring partner and sleeping tablets.</p></div>
+      <div class="card"><b>The 3am card</b><p>A large-print bedside card that tells you exactly what to do when you wake in the night.</p></div>
+      <div class="card"><b>"What if…?" and a page for your family</b><p>Answers for the usual stumbling blocks, and a page to show the people you live with so they can help.</p></div>
       <div class="card"><b>When to see your GP</b><p>Which symptoms mean it's time to book an appointment, and what to ask when you're there.</p></div>
     </div>
   </div>
@@ -289,7 +304,7 @@ footer a{color:var(--on-dark-muted)}
       <div class="day">Day 11: The 20-minute rule</div>
       <p>If you've been awake for what feels like 20 minutes (don't check the clock), get up. Go somewhere dim and do something dull, like folding laundry or reading a gentle book. Go back to bed only when you feel sleepy.</p>
       <p style="margin:0">It feels backwards, but it teaches your brain to connect bed with sleep again.</p>
-      <p class="foot">Rest Restored · Page 7</p>
+      <p class="foot">Rest Restored · Week 2</p>
     </div>
   </div>
 </section>
@@ -320,10 +335,22 @@ footer a{color:var(--on-dark-muted)}
       </ul></div>
       <div class="card no"><h3>It's not for you if…</h3><ul>
         <li>You need a medical diagnosis or treatment. This guide doesn't replace your GP</li>
-        <li>You're hoping for an overnight fix. Most women notice small changes in week one and steadier sleep by week three</li>
+        <li>You're hoping for an overnight fix. It works one night at a time, over 30 days</li>
         <li>You can't spare 10 to 20 minutes an evening</li>
       </ul></div>
     </div>
+  </div>
+</section>
+
+<section class="js-xmas">
+  <div class="wrap gift">
+    <div>
+      <div class="eyebrow">Christmas gift</div>
+      <h2>Give Mum <em>a good night's sleep.</em></h2>
+      <p style="color:var(--muted);margin-top:16px">If your mum, sister or friend never seems to sleep, this is a gift she'll actually use. It's an instant download with a printable gift card. There's nothing to post, so it arrives in seconds, even on Christmas Eve.</p>
+      <ul class="ticks" style="color:var(--muted)"><li>Printable gift card with a QR code</li><li>No delivery dates to worry about</li><li>She can start the same night</li></ul>
+    </div>
+    <img src="rr-media/fuel.webp" width="800" height="536" alt="Watercolour of a woman stretching happily on her bed in the morning light" loading="lazy">
   </div>
 </section>
 
@@ -333,11 +360,19 @@ footer a{color:var(--on-dark-muted)}
       <img src="rr-media/cover.webp" width="700" height="937" alt="" loading="lazy">
       <div>
         <div class="eyebrow">Rest Restored · 30-day PDF guide</div>
-        <div class="big"><s>£59</s>£44.25<small>one-off</small></div>
-        <div class="code">CODE SLEEP25 · 25% OFF</div>
+        <div class="big"><s class="js-xmas js-p" data-k="full">£69</s><span class="js-p" data-k="single">£27</span><small>one-off</small></div>
+        <div class="code js-xmas">50% OFF FOR CHRISTMAS · UNTIL 24 DEC</div>
         <p style="margin-top:14px;color:var(--muted)">One payment. Instant download. Yours to keep and come back to whenever you need it.</p>
       </div>
       <a class="btn js-buy" href="#">Get Rest Restored <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pack js-xmas">
+      <div>
+        <div class="eyebrow">One for you, one for Mum</div>
+        <h3 style="margin:0 0 6px">Two copies for <span class="js-p" data-k="pack">£37</span></h3>
+        <p style="margin:0;color:var(--muted)">For daughters, sisters and friends. You get the guide plus a printable gift card for the second copy, ready to pop in a Christmas card.</p>
+      </div>
+      <a class="btn light js-buy2" href="#">Get the 2-pack <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -347,11 +382,12 @@ footer a{color:var(--on-dark-muted)}
     <div class="eyebrow">Questions</div>
     <h2 style="margin-bottom:16px">Good to know</h2>
     <details><summary>How do I get the guide?</summary><p>As soon as your payment goes through, you'll go straight to a page with your download button. It's a PDF you can save to your phone, tablet or laptop, or print the toolkit and tracker pages.</p></details>
-    <details><summary>Is the 25% discount applied automatically?</summary><p>Yes. SLEEP25 is added when you click through to checkout. If you see £59, type SLEEP25 into the promotion code box.</p></details>
+    <details><summary>How long is the 50% off on?</summary><p>Until the end of 24 December. From 25 December the guide goes back to its full price of <span class="js-p" data-k="full">£47</span>.</p></details>
     <details><summary>What's it based on?</summary><p>Evidence-informed habits taken from cognitive behavioural approaches to insomnia (CBT-I) and NHS menopause guidance. NICE recommends cognitive behavioural approaches for menopause-related sleep problems.</p></details>
     <details><summary>Can I use it if I'm on HRT, or thinking about it?</summary><p>Yes. The guide works alongside HRT or without it. If night sweats are still waking you most nights after Week 3, the guide suggests talking to your GP about treatment options.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. Rest Restored is a self-help guide. It doesn't diagnose or treat any condition, and the quiz is a personal progress check, not a diagnosis. If your symptoms are severe, read the GP section first and book an appointment.</p></details>
-    <details><summary>Can I buy it as a gift?</summary><p>Yes. Buy it and forward her the PDF. It's a thoughtful gift for a mum, sister or friend who never seems to get a good night's sleep.</p></details>
+    <details><summary>How does buying it as a gift work?</summary><p>Tick "Buying as a gift" at checkout if you like. Straight after payment you'll get the guide and a printable gift card with a QR code she can scan to download it. Print it, pop it in a Christmas card, or just forward her the PDF. There's no posting, so it works right up to Christmas Eve.</p></details>
+    <details><summary>Can I buy one for me and one for Mum?</summary><p>Yes: the 2-pack is <span class="js-p" data-k="pack">£37</span> for two copies, and you get a gift card for the second one.</p></details>
     <details><summary>Something's not right with my order</summary><p>Email <a class="js-email-link" href="#"></a> and we'll sort it out.</p></details>
   </div>
 </section>
@@ -360,7 +396,7 @@ footer a{color:var(--on-dark-muted)}
   <div class="wrap">
     <h2>Tonight could be <em>Day 1.</em></h2>
     <p>In 30 days you'll have a sleep routine that works with your changing body, not against it.</p>
-    <a class="btn light js-buy" href="#">Start the 30-day reset · £44.25 <span aria-hidden="true">→</span></a>
+    <a class="btn light js-buy" href="#">Start the 30-day reset · <span class="js-p" data-k="single">£27</span> <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -373,7 +409,7 @@ footer a{color:var(--on-dark-muted)}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><b>£44.25</b><s style="opacity:.7">£59</s> with SLEEP25</div>
+  <div class="p"><b><span class="js-p" data-k="single">£27</span></b><span class="js-xmas" style="opacity:.8">50% off · was <span class="js-p" data-k="full">£47</span></span></div>
   <a class="btn js-buy" href="#">Get the guide →</a>
 </div>
 
@@ -399,7 +435,7 @@ footer a{color:var(--on-dark-muted)}
       </div>
       <div id="pop-done" hidden>
         <h2>You're in. <em>Sleep well.</em></h2>
-        <p>Your first tip is on its way. In the meantime, the full 30-day plan is still 25% off with SLEEP25.</p>
+        <p>Your first tip is on its way. In the meantime, the full 30-day plan is just <span class="js-p" data-k="single">£27</span>.</p>
         <a class="btn js-buy" id="pop-go" href="#">See the 30-day reset</a>
       </div>
     </div>
@@ -409,22 +445,45 @@ footer a{color:var(--on-dark-muted)}
 <script>
 /* ===== CONFIG ===== */
 const CONFIG = {
-  STRIPE_LINK: "https://buy.stripe.com/00w14ndA65gO1Bd3zn7ss0n", // Rest Restored £59 Payment Link
-  PROMO: "SLEEP25",                                               // pre-applied at checkout; "" to turn off
+  LINKS: {
+    sale: { single: "https://buy.stripe.com/28E8wPbrYfVsdjVgm97ss0t", pack: "https://buy.stripe.com/aFa5kDcw29x4djV5Hv7ss0u" }, // £34.50 / 2-pack £49, until 24 Dec
+    full: { single: "https://buy.stripe.com/cNibJ1brY24Ca7J9XL7ss0v", pack: "" }                                                    // £69 from 25 Dec
+  },
+  PRICES: {
+    sale: { GBP: { single: 34.5, pack: 49, full: 69 }, USD: { single: 39.5, pack: 59, full: 79 } },
+    full: { GBP: { single: 69,   pack: 0,  full: 69 }, USD: { single: 79,   pack: 0,  full: 79 } }
+  },
+  XMAS_ENDS: "2026-12-25T00:00:00Z", /* Christmas price ends at midnight on 24 December (UK time) */
   SUBSCRIBE_URL: "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/rr-subscribe", // saves to rr_subscribers in Supabase
-  PIXEL_ID: "",                                                    // Rest Restored Meta Pixel ID (keep separate from Growth Window)
+  PIXEL_ID: "1853802285937740",                                                 // Rest Restored Meta Pixel ID (keep separate from Growth Window)
   EMAIL: "david@silverbulletpro.com"
 };
 /* ================== */
 (function(){
-  const camp = new URLSearchParams(location.search).get('utm_campaign') || '';
-  let href = CONFIG.STRIPE_LINK;
-  try { const u = new URL(href);
-    if (CONFIG.PROMO) u.searchParams.set('prefilled_promo_code', CONFIG.PROMO);
+  const qs = new URLSearchParams(location.search);
+  const camp = qs.get('utm_campaign') || '';
+
+  /* Currency: US visitors see $. ?cur=usd or ?cur=gbp forces it; otherwise we go by the visitor's time zone. */
+  let usd = false;
+  try { const c = (qs.get('cur') || '').toLowerCase();
+    usd = c ? c === 'usd' : /^America\/(?!Sao_Paulo|Argentina|Bogota|Lima|Santiago|Caracas|Mexico_City)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+  const CUR = usd ? 'USD' : 'GBP', SYM = usd ? '$' : '£';
+
+  /* Which price to show: 50% off until the end of 24 December, then full price */
+  const xmas = Date.now() < Date.parse(CONFIG.XMAS_ENDS);
+  const v = xmas ? 'sale' : 'full';
+  const PR = CONFIG.PRICES[v][CUR];
+  const fmt = n => SYM + (n % 1 ? n.toFixed(2) : n);
+  document.querySelectorAll('.js-p').forEach(el => { el.textContent = fmt(PR[el.dataset.k]); });
+  document.querySelectorAll('.js-xmas').forEach(el => { el.hidden = !xmas; });
+  document.querySelectorAll('.js-after').forEach(el => { el.hidden = xmas; });
+
+  const withRef = (link) => { try { const u = new URL(link);
     /* Pass the ad campaign through to Stripe so each sale shows which ad it came from */
     if (camp) u.searchParams.set('client_reference_id', camp.replace(/[^\w-]/g, '').slice(0, 200));
-    href = u.toString(); } catch (e) {}
-  document.querySelectorAll('.js-buy').forEach(a => a.href = href);
+    return u.toString(); } catch (e) { return link; } };
+  document.querySelectorAll('.js-buy').forEach(a => a.href = withRef(CONFIG.LINKS[v].single));
+  document.querySelectorAll('.js-buy2').forEach(a => { if (CONFIG.LINKS[v].pack) a.href = withRef(CONFIG.LINKS[v].pack); else a.closest('.pack').hidden = true; });
   document.querySelectorAll('.js-email-link').forEach(a => { a.href = 'mailto:' + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; });
 
   /* Meta Pixel */
@@ -432,9 +491,9 @@ const CONFIG = {
   if (CONFIG.PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
-    fbq('track', 'ViewContent', { content_name: 'restrestored', currency: 'GBP', value: 44.25 });
+    fbq('track', 'ViewContent', { content_name: 'restrestored', currency: CUR, value: PR.single, variant: v });
   }
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a.js-buy')) track('track', 'InitiateCheckout', { content_name: 'restrestored', currency: 'GBP', value: 44.25 }); }, true);
+  document.addEventListener('click', e => { const b1 = e.target.closest && e.target.closest('a.js-buy'), b2 = e.target.closest && e.target.closest('a.js-buy2'); if (b1 || b2) track('track', 'InitiateCheckout', { content_name: b2 ? 'restrestored-2pack' : 'restrestored', currency: CUR, value: b2 ? PR.pack : PR.single, variant: v }); }, true);
 
   /* Sticky CTA on mobile once the hero is out of view */
   const s = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('buy');

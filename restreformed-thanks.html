@@ -20,28 +20,39 @@ p{color:var(--muted);margin:0 0 1em}
 .tip{background:#ffffff10;border:1px solid #ffffff1a;border-radius:16px;padding:18px 20px;text-align:left;font-size:.95rem}
 .tip b{color:var(--on)}
 a{color:#C9BAD9}
+.gift{background:#ffffff14;border:1px solid #ffffff26;border-radius:16px;padding:18px 20px;margin:0 0 22px}
+.gift p{margin:0 0 12px;font-size:.95rem}.gift b{color:#fff}
+.btn2{display:inline-block;color:#F5F3FA;border:1.5px solid #C9BAD9;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
 <main class="box">
   <img src="/rr-media/cover.webp" alt="" width="140" style="width:140px;margin:0 auto 26px;border-radius:3px 8px 8px 3px;box-shadow:-8px 16px 34px -12px #000a">
   <h1>Thank you. Day 1 starts tonight.</h1>
-  <p>Your guide is ready. Download it now, then take the Sleep Baseline quiz on page 2 before you start Day 1.</p>
+  <p>Your guide is ready. Download it now, then do the three "Tonight" steps on page 2. Take the Sleep Baseline quiz tomorrow morning.</p>
   <a class="btn" id="dl" href="/rr-9be41308c95f/rest-restored.pdf" download>Download Rest Restored (PDF) ↓</a>
+  <div class="gift" id="gift">
+    <p id="gift-msg"><b>Buying it as a gift?</b> Download the printable gift card. It has a QR code she can scan to get the guide, so you can pop it straight into a Christmas card.</p>
+    <a class="btn2" href="/rr-9be41308c95f/rest-restored-gift-card.pdf" download>Download the gift card (PDF) ↓</a>
+  </div>
   <div class="tip">
     <p><b>On a phone?</b> Open the PDF, tap Share, then choose "Save to Files" on iPhone or "Download" on Android. Your receipt from Stripe is on its way to your inbox.</p>
     <p style="margin:0">Any problems with your download? Email <a href="mailto:david@silverbulletpro.com">david@silverbulletpro.com</a> with the email address you paid with.</p>
   </div>
 </main>
 <script>
-const PIXEL_ID = ""; /* same Rest Restored Pixel ID as restreformed.html */
+if (new URLSearchParams(location.search).get('pack') === '2') document.getElementById('gift-msg').innerHTML = '<b>Your second copy:</b> download the printable gift card below. It has a QR code so she can download her own copy, ready to pop in a Christmas card.';
+const PIXEL_ID = "1853802285937740"; /* same Rest Restored Pixel ID as restreformed.html */
 if (PIXEL_ID) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID); fbq('track', 'PageView');
   /* Fire Purchase once per Stripe checkout session (no double-count on refresh) */
-  const sid = new URLSearchParams(location.search).get('sid') || '';
+  const q = new URLSearchParams(location.search), sid = q.get('sid') || '';
+  const usd = (function(){ try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } })();
+  const PRICES = { sale: { GBP: [34.5, 49], USD: [39.5, 59] }, full: { GBP: [69, 69], USD: [79, 79] } };
+  const v = PRICES[q.get('v')] ? q.get('v') : 'sale', pack = q.get('pack') === '2' ? 1 : 0, cur = usd ? 'USD' : 'GBP';
   let seen = false; try { seen = localStorage.getItem('rr_p_' + sid) === '1'; } catch (e) {}
-  if (sid && !seen) { fbq('track', 'Purchase', { currency: 'GBP', value: 44.25, content_name: 'restrestored' }, { eventID: sid });
+  if (sid && !seen) { fbq('track', 'Purchase', { currency: cur, value: PRICES[v][cur][pack], content_name: pack ? 'restrestored-2pack' : 'restrestored', variant: v }, { eventID: sid });
     try { localStorage.setItem('rr_p_' + sid, '1'); } catch (e) {} }
 }
 </script>
