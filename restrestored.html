@@ -69,6 +69,12 @@ section{padding:84px 0}
 
 /* Recognition */
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.review{margin:0}
+.review .stars{color:var(--sage);letter-spacing:2px;margin-bottom:10px}
+.review blockquote{margin:0 0 14px;font-family:var(--serif);font-size:1.25rem;line-height:1.4;color:var(--ink)}
+.review figcaption{color:var(--muted);font-size:.93rem}
+.reviews-cta{text-align:center;margin-top:28px}
 .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
 .card h3{font-size:1.2rem;margin-bottom:6px}
 .card p{color:var(--muted);margin:0;font-size:.96rem}
@@ -193,7 +199,7 @@ footer a{color:var(--on-dark-muted)}
   .sticky{display:flex}
 }
 @media (max-width:560px){
-  .grid4,.pillars,.inside,.steps{grid-template-columns:1fr}
+  .grid4,.pillars,.inside,.steps,.reviews{grid-template-columns:1fr}
   .inside .card.with-you{grid-column:auto}
   .btn{width:100%}
   .page{padding:26px 24px}
@@ -239,6 +245,19 @@ footer a{color:var(--on-dark-muted)}
       <div class="card"><div class="ic" aria-hidden="true">🌡️</div><h3>Night sweats</h3><p>Hot flushes wake you several times a night, sometimes soaking the sheets.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">☕</div><h3>Wired, then exhausted</h3><p>You're wide awake at night, foggy all day and getting by on caffeine and naps.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="lav">
+  <div class="wrap">
+    <div class="eyebrow">What readers say</div>
+    <h2>Women who've <em>tried it</em></h2>
+    <div class="reviews">
+      <figure class="card review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"I'm on Day 20 and already sleeping much better."</blockquote><figcaption>Mary, 62</figcaption></figure>
+      <figure class="card review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"I have more energy now than I've had in years."</blockquote><figcaption>Jane, 54</figcaption></figure>
+      <figure class="card review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"10 days in and so far so good. Highly recommend."</blockquote><figcaption>Karen, 58</figcaption></figure>
+    </div>
+    <div class="reviews-cta"><a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
