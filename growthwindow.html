@@ -843,7 +843,7 @@ update();
   var hasGiftCode=/[?&]code=GW-/i.test(location.search), shown=false;
   gwApplyExtra(); if (typeof update==='function') update();
   function open(){
-    if(shown||gwExtra()||hasGiftCode||ss('gwEmail')||Date.now()<Date.parse('2026-12-11T00:00:00Z'))return; /* no extra-10% pop-up while Silver is half price */
+    if(shown||gwExtra()||hasGiftCode||ss('gwEmail'))return;
     var a=document.activeElement; if(a&&a.closest&&a.closest('#f'))return; /* not while filling in the order form */
     var bf=document.getElementById('gw-sheet'); if(bf&&bf.classList.contains('open'))return;
     shown=true;ss('gwEmail','1');sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
