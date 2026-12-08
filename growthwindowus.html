@@ -256,6 +256,25 @@ footer strong{color:var(--on-navy)}
 .have-code{background:var(--gold);color:var(--gold-ink);padding:14px 18px;font-size:15px;line-height:1.5}
 .later-link{display:inline-block;margin-top:12px;font-weight:800;color:var(--gold)}
 
+/* Pay-trust line + comparison table */
+.paytrust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--on-navy-muted)}
+.paytrust .g{color:var(--gold);font-weight:800;margin-right:4px}
+.paytrust span.p{border:1px solid rgba(255,255,255,.28);border-radius:6px;padding:3px 8px;color:#fff;font-weight:800;letter-spacing:.01em}
+.paytrust .s{opacity:.85}
+.cmp-wrap{overflow-x:auto;margin-top:26px;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--paper);border:1px solid var(--line)}
+.cmp th,.cmp td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700;color:var(--ink);width:36%}
+.cmp thead th{font:800 italic 19px/1.05 var(--display);text-transform:uppercase;color:var(--ink);background:var(--bg)}
+.cmp thead th.gw{background:var(--navy);color:#fff}
+.cmp td.gw{background:rgba(255,198,41,.14);font-weight:800;color:var(--ink)}
+.cmp .y{color:#1E8E4E;font-weight:900;font-size:19px}
+.cmp .n{color:#B3261E;font-weight:900;font-size:19px}
+.cmp small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp-note{font-size:13px;color:var(--muted);margin-top:12px;max-width:60em}
+@media (max-width:600px){.cmp{min-width:0;table-layout:fixed;font-size:13px}.cmp th,.cmp td{padding:9px 5px}.cmp th:first-child,.cmp td:first-child{width:34%;padding-left:10px}.cmp thead th{font-size:14px;hyphens:auto}.cmp small{font-size:10.5px}.cmp .y,.cmp .n{font-size:17px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Reviews: photo cards */
 .revs-h{margin:6px 0 0;font:800 italic clamp(30px,6vw,46px)/1 var(--display);text-transform:uppercase}
 .revs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -16px 0;padding:4px 16px 14px;scrollbar-width:none}
@@ -353,7 +372,7 @@ gift:'A holiday gift that <em>helps them grow.</em>'};var h=document.getElementB
         <a class="btn js-later" href="#pricing">Buy now, measure later</a>
         <span class="meta">Silver <span class="js-p-silver" style="display:inline;font-size:inherit;color:#fff;font-weight:800">$99</span> · 14-day money-back guarantee</span>
       </div>
-      <p class="cta-sub">Pay in 30 seconds. Measure tonight with a tape measure and scales, and your full Silver report arrives minutes later. <a class="basic-link" href="#basic">Just want the $29 Basic snapshot?</a></p>
+      <p class="cta-sub">Pay in 30 seconds. Measure tonight with a tape measure and scales, and your full Silver report arrives minutes later. <a class="basic-link" href="#basic">Just want the $29 Basic snapshot?</a></p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
       <div class="actions-strip">
         <div><b>Know where they are</b><p>Early, on time or late, and how tall they're likely to be.</p></div>
         <div><b>Know what to do</b><p>A plan for this season: training load, sleep, food and growing pains.</p></div>
@@ -430,6 +449,16 @@ gift:'A holiday gift that <em>helps them grow.</em>'};var h=document.getElementB
   </div>
 </div></section>
 
+<section><div class="wrap">
+  <p class="eyebrow">How it compares</p>
+  <h2 style="margin-top:10px">Why not just use <em>the height formula?</em></h2>
+  <div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Parents'-height formula</th><th scope="col">Bone-age X-ray</th><th scope="col" class="gw">Growth Window Silver</th></tr></thead>
+    <tbody><tr><td>Cost</td><td>Free</td><td>Clinic, via a pediatrician referral</td><td class="gw"><span class="js-p-silver">$99</span></td></tr><tr><td>Uses your child's own measurements</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>Predicted adult height</td><td><span class="y" aria-label="Yes">&#10003;</span><small>rough, about &plusmn;3.3 in</small></td><td><span class="y" aria-label="Yes">&#10003;</span><small>with a specialist</small></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>with an honest range</small></td></tr><tr><td>Shows where they are in the growth spurt</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>estimate</small></td></tr><tr><td>No X-ray, done at home in 5 minutes</td><td><span class="y" aria-label="Yes">&#10003;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A plan for this season</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A one-page summary for the coach</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A 12-month measuring plan</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr></tbody>
+  </table></div>
+  <p class="cmp-note">The parents'-height formula only uses mum's and dad's heights, so it can't tell you when your child will grow. A bone-age X-ray is the most precise measure of maturity and the right route if a doctor is worried about your child's growth. Growth Window is an educational estimate, not a medical test: if you have concerns, speak to your pediatrician.</p>
+</div></section>
+
 <section class="on-paper" id="pricing"><div class="wrap">
   <p class="eyebrow">Choose your report</p>
   <h2 style="margin-top:10px">A snapshot, or <em>the full season</em></h2>
@@ -464,7 +493,7 @@ gift:'A holiday gift that <em>helps them grow.</em>'};var h=document.getElementB
       </ul>
       <p class="bf-note js-bf" hidden>70% off: Silver is $45 until Thursday 10 December (7pm Eastern) (list price $150)</p>
       <a class="btn js-later" href="#order">Buy now, measure later</a>
-      <p class="hint" style="margin:0">Pay now, add the measurements whenever you're ready. We email you a private link straight away.</p>
+      <p class="hint" style="margin:0">Pay now, add the measurements whenever you're ready. We email you a private link straight away.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
     </div>
   </div>
   <div class="revs"><article class="rev"><div class="rev-img"><img src="/gw-media/review-dan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-susan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-neil.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Confidence returned almost overnight”</h4><p>“Great purchase! My son's confidence has returned almost overnight as he now realises he will soon be entering his growth spurt and is estimated to be over 6 foot tall. He is now more determined than ever to be a professional goalkeeper. Thanks!”</p><cite>Neil, dad of an 11-year-old player, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mo.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Turns out my son is an early developer”</h4><p>“Very happy with this and learned a lot. Turns out my son is an early developer and plays as a defender. We now realise he is likely to be around 5 ft 7 when fully grown, so we have spoken to his coach about trialling midfield positions, and this now really excites him. Thanks.”</p><cite>Mo, dad of a 13-year-old center back, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-paul.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Money well spent”</h4><p>“Money well spent! My son has been telling all of his friends about how tall he is predicted to be, and goes to sleep at a set bedtime each night as his growth report said this would help.”</p><cite>Paul, dad of a 7-year-old player, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mary.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“More confident than ever”</h4><p>“Glad we bought this for my grandson as a gift. His mum says he now takes his vitamin D every morning, as the report's NHS advice suggests, and he is more confident than ever with a ball at his feet.”</p><cite>Mary, grandmother of a 12-year-old winger, UK</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article></div><p class="revs-hint">Swipe for more reviews &rarr;</p>
@@ -497,7 +526,7 @@ gift:'A holiday gift that <em>helps them grow.</em>'};var h=document.getElementB
       <p class="ofine" id="o-desc"></p>
       <p class="ofine">One child per order. Pay securely on Stripe now, and we email you a private link straight away. Add the measurements whenever you're ready (you'll need a tape measure, scales and both biological parents' heights), and the report arrives within minutes.</p>
       <div class="have-code" id="have-code" hidden><strong>Your report code <span id="code-shown"></span> is ready.</strong> Fill in the measurements, keep Silver selected, and the code is applied at checkout so the total shows $0.</div>
-      <div class="later" id="later-box"><p class="ofine" style="margin:0"><strong style="color:#fff">Silver: the full season report.</strong> Pay now in 30 seconds and measure tonight. Your report arrives minutes after you enter the measurements.</p><a class="btn js-later" href="#order">Buy now, measure later</a><a class="basic-link js-choose js-showform" data-tier="basic" href="#order" style="color:var(--on-navy-muted)">Or get the $29 Basic snapshot by entering the measurements now</a></div>
+      <div class="later" id="later-box"><p class="ofine" style="margin:0"><strong style="color:#fff">Silver: the full season report.</strong> Pay now in 30 seconds and measure tonight. Your report arrives minutes after you enter the measurements.</p><a class="btn js-later" href="#order">Buy now, measure later</a><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p><a class="basic-link js-choose js-showform" data-tier="basic" href="#order" style="color:var(--on-navy-muted)">Or get the $29 Basic snapshot by entering the measurements now</a></div>
       <p class="ofine js-x10" hidden><strong style="color:#fff">Your extra 10% off (EXTRA10) is applied at checkout.</strong></p>
       <p class="ofine">Buying as a holiday gift and don't have the measurements? <a class="js-gift" href="#pricing" style="color:var(--gold)">Buy a gift card instead</a>.</p>
     </div>
@@ -548,7 +577,7 @@ gift:'A holiday gift that <em>helps them grow.</em>'};var h=document.getElementB
         <label class="check" for="ok"><input id="ok" type="checkbox"><span>I'm the child's parent or guardian. I understand the report is a statistical estimate, not a medical assessment, and I've read the privacy note below.</span></label>
         <p class="errors" id="err" role="alert"></p>
         <a class="btn" id="pay" role="link">Continue to payment · <span id="pay-price">$99</span></a>
-        <p class="fine">On the payment page you'll add your email and your child's first name. We never ask for a surname.</p>
+        <p class="fine">On the payment page you'll add your email and your child's first name. We never ask for a surname.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
       </form>
     </div>
   </div>
