@@ -589,7 +589,7 @@ const CONFIG = {
     const done = () => {
       mark('subscribed');
       document.getElementById('pop-ask').hidden = true; document.getElementById('pop-done').hidden = false;
-      track('track', 'Lead', { content_name: 'sleep-tips' });
+      track('track', 'Lead', { content_name: 'sleep-tips' }, { eventID: 'lead-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) });
     };
     fetch(CONFIG.SUBSCRIBE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, phone, sms_consent: !!phone, consent_text: document.getElementById('pop-consent').textContent,
