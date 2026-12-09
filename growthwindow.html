@@ -490,7 +490,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
         <li>A one-page summary to hand to the coach</li>
         <li>A 12-month measurement plan: when to measure again and how to work out growth speed</li>
       </ul>
-      <p class="bf-note js-bf" hidden>Christmas price: Silver is £27 until midnight on Christmas Eve (normally £99)</p>
+      <p class="bf-note js-bf" hidden>70% off: Silver is £45 until midnight on Christmas Eve (list price £150)</p>
       <p class="bf-note js-xmas" hidden>Christmas offer: buy Silver before Christmas and get a free Re-measure report in the spring (worth £19), to see how fast they're growing.</p>
       <a class="btn js-later" href="#order">Buy now, measure later</a>
       <p class="hint" style="margin:0">Pay now, add the measurements whenever you're ready. We email you a private link straight away.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Klarna</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
@@ -615,8 +615,8 @@ const CONFIG = {
   PRICES: { basic: "£29", silver: "£99" },
   GIFT_LINK: "https://buy.stripe.com/4gMfZh67E4cK0x97PD7ss0c",  // Silver gift card Payment Link
   LATER_LINK: "https://buy.stripe.com/8x2aEXdA69x45Rt4Dr7ss0j",  // Silver: buy now, measure later
-  /* Christmas price links (£27 flat, Growth Window product image, no promo box). Used until midnight 24 Dec. */
-  SALE: { silver: "https://buy.stripe.com/fZu9ATfIeaB8enZ8TH7ss0F", later: "https://buy.stripe.com/dRm9ATfIeeRo1Bdd9X7ss0G", gift: "https://buy.stripe.com/00weVd9jQ24C7ZB2vj7ss0H" },
+  /* 70% off sale links (£45 flat, Growth Window product image, no promo box). Used until midnight 24 Dec. */
+  SALE: { silver: "https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z", later: "https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y", gift: "https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A" },
   CONTACT_EMAIL: "david@silverbulletpro.com",
   BUSINESS_NAME: "Growth Window"
 };
@@ -628,7 +628,7 @@ function gwExtra(){ try { return localStorage.getItem('gwExtra10') === '1'; } ca
 try { if ((new URLSearchParams(location.search).get('offer') || '').toUpperCase() === 'EXTRA10') localStorage.setItem('gwExtra10', '1'); } catch (e) {}
 function gwApplyExtra(){
   if (!gwExtra()) return;
-  if (typeof SALE_ON !== 'undefined' && SALE_ON) return; /* sale links are already £27 and take no codes */
+  if (typeof SALE_ON !== 'undefined' && SALE_ON) return; /* sale links are already £45 and take no codes */
   document.querySelectorAll('.js-x10').forEach(e => e.hidden = false);
   document.querySelectorAll('a.js-later, a.js-gift').forEach(a => { try { const u = new URL(a.href); if (/buy\.stripe\.com/.test(u.host) && !u.searchParams.get('prefilled_promo_code')) { u.searchParams.set('prefilled_promo_code', 'EXTRA10'); a.href = u.toString(); } } catch (e) {} });
 }
@@ -821,7 +821,7 @@ function update(){
     u.searchParams.set('client_reference_id', code);
     if (PROMO && tier() === 'silver') u.searchParams.set('prefilled_promo_code', PROMO);
     else if (tier() === 'silver' && Date.now() < Date.parse('2026-12-01T00:00:00Z')) u.searchParams.set('prefilled_promo_code', '40OFF'); /* Black Friday: code pre-applied */
-    else if (tier() === 'silver' && SALE_ON) { /* sale link is already £27 flat, no code needed */ }
+    else if (tier() === 'silver' && SALE_ON) { /* sale link is already £45 flat, no code needed */ }
     else if (gwExtra()) u.searchParams.set('prefilled_promo_code', 'EXTRA10'); /* email sign-up: 10% off */
     pay.href = u.toString();
   } else {
@@ -854,10 +854,10 @@ update();
 <div class="gw-sticky" id="gw-sticky"><a class="btn" href="#pricing" id="gw-sticky-btn">Get the report · from £29</a></div>
 <div class="gw-sheet" id="gw-sheet" role="dialog" aria-labelledby="gw-sheet-h" aria-hidden="true">
   <button class="x" id="gw-sheet-x" aria-label="Close">&times;</button>
-  <h3 id="gw-sheet-h">Silver is £27 until Christmas</h3>
-  <p>The full 9-page Silver report is <strong>£27 instead of £99</strong> until midnight on Christmas Eve, and Christmas orders get a free spring Re-measure. Buy now and add the measurements whenever you're ready.</p>
+  <h3 id="gw-sheet-h">Silver is 70% off until Christmas</h3>
+  <p>The full 9-page Silver report is <strong>£45 instead of £150</strong> until midnight on Christmas Eve, and Christmas orders still get a free spring Re-measure. Buy now and add the measurements whenever you're ready.</p>
   <div class="cd" id="gw-sheet-cd"></div>
-  <a class="btn js-later" href="#order" style="margin-top:12px">Get Silver for £27</a>
+  <a class="btn js-later" href="#order" style="margin-top:12px">Get Silver for £45</a>
 </div>
 <div class="gw-sheet gw-email" id="gw-email" role="dialog" aria-labelledby="gw-email-h" aria-hidden="true">
   <button class="x" id="gw-email-x" aria-label="Close">&times;</button>
@@ -884,15 +884,15 @@ update();
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
   /* Black Friday prices on the Silver card and order form */
   if(bf()){
-    document.querySelectorAll('.js-p-silver').forEach(function(e){e.innerHTML=e.closest('.tier.best')?'<span class="was">£99</span>£27':'£27 <s style="opacity:.6">£99</s>'});
+    document.querySelectorAll('.js-p-silver').forEach(function(e){e.innerHTML=e.closest('.tier.best')?'<span class="was">£150</span>£45':'£45 <s style="opacity:.6">£150</s>'});
     document.querySelectorAll('.js-bf').forEach(function(e){e.hidden=false});
-    var fix=function(){var silver=document.getElementById('t-silver');if(silver&&silver.checked){['o-price','pay-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='£27'})}};
+    var fix=function(){var silver=document.getElementById('t-silver');if(silver&&silver.checked){['o-price','pay-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='£45'})}};
     fix();['t-basic','t-silver'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){setTimeout(fix,0)})});
     document.querySelectorAll('.js-choose').forEach(function(a){a.addEventListener('click',function(){setTimeout(fix,0)})});
   }
   /* Sticky bar: hidden while pricing or order is on screen */
   var bar=document.getElementById('gw-sticky'), btn=document.getElementById('gw-sticky-btn');
-  btn.textContent=bf()?'Buy now, measure later · £27':'Buy now, measure later · £99';var lsrc=document.querySelector('.tier .js-later');if(lsrc)btn.href=lsrc.href;
+  btn.textContent=bf()?'Buy now, measure later · £45':'Buy now, measure later · £99';var lsrc=document.querySelector('.tier .js-later');if(lsrc)btn.href=lsrc.href;
   if('IntersectionObserver' in window){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});bar.classList.toggle('hide',!!(vis.pricing||vis.order))},{threshold:0.15});['pricing','order'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
   /* Slide-up: Black Friday only, once per visit, at half-way scroll or when leaving */
   var sheet=document.getElementById('gw-sheet'),cd=document.getElementById('gw-sheet-cd'),shown=false,t;
@@ -942,6 +942,73 @@ update();
       .then(function(r){ if(r.status===400) return r.json().then(function(d){throw new Error(d.error||'Please check your email address.')}); done(); })
       .catch(function(e){ if(/check your email/i.test(e.message)){err.textContent=e.message;err.hidden=false;b.disabled=false;b.textContent='Keep me posted'} else done(); });
   });
+})();
+</script>
+
+<!-- Extra 10% off at checkout (TOTAL10, ends 24 Dec) -->
+<style>
+.x15{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(10,14,30,.62);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.x15.open{opacity:1;visibility:visible}
+.x15-on .gw-sticky,.x15-on #sticky{display:none!important}
+.x15-card{position:relative;width:100%;max-width:420px;background:#0E1630;color:#ffffff;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 30px 70px -25px #000c;font-family:inherit}
+.x15-tag{display:inline-block;background:#FFC629;color:#0E1630;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.x15 h2{margin:0 0 8px;font-size:1.7rem;line-height:1.15;color:#ffffff}
+.x15 p{margin:0 0 14px;color:#B9C2DA;font-size:.98rem;line-height:1.5}
+.x15-price{font-size:2.4rem;font-weight:800;margin:6px 0 2px;color:#ffffff}
+.x15-price s{font-size:1.2rem;font-weight:500;opacity:.55;margin-right:8px}
+.x15-save{font-size:.92rem;color:#B9C2DA;margin-bottom:18px}
+.x15-go{display:block;width:100%;border:0;border-radius:999px;padding:17px 20px;font-weight:800;font-size:1.08rem;cursor:pointer;background:#FFC629;color:#0E1630;text-decoration:none}
+.x15-no{display:inline-block;margin-top:14px;background:none;border:0;color:#B9C2DA;text-decoration:underline;font-size:.9rem;cursor:pointer}
+.x15-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:#B9C2DA;font-size:1.6rem;cursor:pointer}
+.x15-fine{font-size:.78rem;color:#B9C2DA;margin:14px 0 0;opacity:.85}
+</style>
+<div class="x15" id="x15" role="dialog" aria-modal="true" aria-labelledby="x15-h" aria-hidden="true">
+  <div class="x15-card">
+    <button class="x15-x" type="button" id="x15-x" aria-label="Close">&times;</button>
+    <span class="x15-tag">Christmas bonus</span>
+    <h2 id="x15-h">Take an extra 10% off</h2>
+    <p>On top of the Christmas price. We'll apply code <b>TOTAL10</b> for you on the next page.</p>
+    <div class="x15-price" id="x15-price"></div>
+    <div class="x15-save" id="x15-save"></div>
+    <a class="x15-go" id="x15-go" href="#">Claim my extra 10% off &rarr;</a>
+    <button class="x15-no" type="button" id="x15-no">No thanks, continue without it</button>
+    <p class="x15-fine">Extra 10% ends at midnight on 24 December. Secure checkout by Stripe.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var END = Date.parse('2026-12-25T00:00:00Z');
+  if (Date.now() >= END) return;
+  var ALLOWED = ["https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z","https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y","https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A"]; /* checkout links TOTAL10 works on, with their price in each currency (pence/cents) */
+  var PRICES = {"https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z":{"GBP":4500},"https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y":{"GBP":4500},"https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A":{"GBP":4500}};
+  var m = document.getElementById('x15'), go = document.getElementById('x15-go'), plain = '', lastFocus = null;
+  function base(h){ try { var u = new URL(h, location.href); return u.host === 'buy.stripe.com' ? 'https://buy.stripe.com' + u.pathname : ''; } catch(e) { return ''; } }
+  function money(p, cur){ var s = cur === 'USD' ? '$' : '\u00a3'; return s + (p % 100 ? (p/100).toFixed(2) : String(p/100)); }
+  function open(href){
+    var b = base(href), price = PRICES[b]; if (!price) return false;
+    var cur = (window.PAGE_CUR === 'USD' && price.USD) ? 'USD' : 'GBP';
+    var full = price[cur], off = Math.round(full * 0.10), now = full - off;
+    document.getElementById('x15-price').innerHTML = '<s>' + money(full, cur) + '</s>' + money(now, cur);
+    document.getElementById('x15-save').textContent = 'You save another ' + money(off, cur);
+    plain = href;
+    var u = new URL(href); u.searchParams.set('prefilled_promo_code', 'TOTAL10'); go.href = u.toString();
+    lastFocus = document.activeElement; document.documentElement.classList.add('x15-on'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); go.focus();
+    try { if (window.fbq) fbq('trackCustom', 'Offer10Shown', { brand: 'growth_window' }); } catch(e) {}
+    return true;
+  }
+  function close(){ document.documentElement.classList.remove('x15-on'); m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.closest('#x15')) return;
+    var h = a.getAttribute('href') || '';
+    if (!/buy\.stripe\.com/.test(h) || /prefilled_promo_code=/.test(h)) return;
+    if (ALLOWED.indexOf(base(h)) < 0) return;
+    if (open(a.href)) { e.preventDefault(); }
+  });
+  document.getElementById('x15-no').addEventListener('click', function(){ if (plain) location.href = plain; });
+  document.getElementById('x15-x').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('open')) close(); });
 })();
 </script>
 </body>

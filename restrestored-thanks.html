@@ -50,7 +50,7 @@ if (PIXEL_ID) {
   /* Fire Purchase once per Stripe checkout session (no double-count on refresh) */
   const q = new URLSearchParams(location.search), sid = q.get('sid') || '';
   const usd = (function(){ try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } })();
-  const PRICES = { sale: { GBP: [27, 49], USD: [34, 59] }, full: { GBP: [69, 69], USD: [79, 79] } };
+  const PRICES = { sale: { GBP: [34.5, 49], USD: [39.5, 59] }, full: { GBP: [69, 69], USD: [79, 79] } };
   const v = PRICES[q.get('v')] ? q.get('v') : 'sale', pack = q.get('pack') === '2' ? 1 : 0, cur = usd ? 'USD' : 'GBP';
   let seen = false; try { seen = localStorage.getItem('rr_p_' + sid) === '1'; } catch (e) {}
   if (sid && !seen) { fbq('track', 'Purchase', { currency: cur, value: PRICES[v][cur][pack], content_name: pack ? 'restrestored-2pack' : 'restrestored', variant: v }, { eventID: sid });
