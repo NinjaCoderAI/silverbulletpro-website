@@ -59,6 +59,12 @@ section{padding:84px 0}
 .price-line{margin-top:16px;font-size:.95rem;color:var(--muted)}
 .price-line s{opacity:.75;margin-right:4px}
 .price-line strong{color:var(--ink)}
+.trust{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.88rem;color:var(--muted)}
+.trust .g{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.pay{display:inline-flex;flex-wrap:wrap;gap:5px}
+.pay span{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 7px;font:600 .7rem/1.2 var(--sans);color:#3d4663;letter-spacing:.01em}
+.dark .trust,.pack .trust{color:var(--on-dark-muted)}.dark .trust .g,.pack .trust .g{color:#fff}
+.dark .pay span,.pack .pay span{background:#ffffff14;border-color:#ffffff33;color:#fff}
 .ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.93rem;color:var(--muted)}
 .ticks li::before{content:"✓";color:var(--sage);font-weight:700;margin-right:8px}
 .cover{position:relative;max-width:360px;margin-left:auto}
@@ -226,6 +232,7 @@ footer a{color:var(--on-dark-muted)}
       <p class="lead">Rest Restored is a gentle 30-day plan with one small action a day, about 10 to 20 minutes. It works with your changing body instead of against it. It covers the racing mind, the 3am wake-ups and the night sweats.</p>
       <a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a>
       <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£27</span></strong> <span class="js-xmas">50% off until 24 December</span> · instant PDF download</div>
+      <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       <ul class="ticks">
         <li>Built on CBT for insomnia</li>
         <li>Follows NHS menopause guidance</li>
@@ -404,7 +411,8 @@ footer a{color:var(--on-dark-muted)}
         <div class="eyebrow">Rest Restored · 30-day PDF guide</div>
         <div class="big"><s class="js-xmas js-p" data-k="full">£69</s><span class="js-p" data-k="single">£27</span><small>one-off</small></div>
         <div class="code js-xmas">50% OFF FOR CHRISTMAS · UNTIL 24 DEC</div>
-        <p style="margin-top:14px;color:var(--muted)">One payment. Instant download, plus check-in emails through your 30 days. Yours to keep and come back to whenever you need it.</p>
+        <p style="margin-top:14px;color:var(--muted)">One payment. Instant download, plus check-in emails through your 30 days. Yours to keep and come back to whenever you need it. If it doesn't help, email us within 30 days for a full refund.</p>
+        <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       </div>
       <a class="btn js-buy" href="#">Get Rest Restored <span aria-hidden="true">→</span></a>
     </div>
@@ -413,6 +421,7 @@ footer a{color:var(--on-dark-muted)}
         <div class="eyebrow">One for you, one for Mum</div>
         <h3 style="margin:0 0 6px">Two copies for <span class="js-p" data-k="pack">£37</span></h3>
         <p style="margin:0;color:var(--muted)">For daughters, sisters and friends. You get the guide plus a printable gift card for the second copy, ready to pop in a Christmas card.</p>
+        <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       </div>
       <a class="btn light js-buy2" href="#">Get the 2-pack <span aria-hidden="true">→</span></a>
     </div>
@@ -428,7 +437,8 @@ footer a{color:var(--on-dark-muted)}
     <details><summary>What's it based on?</summary><p>Evidence-informed habits taken from cognitive behavioural approaches to insomnia (CBT-I) and NHS menopause guidance. NICE recommends cognitive behavioural approaches for menopause-related sleep problems.</p></details>
     <details><summary>Can I use it if I'm on HRT, or thinking about it?</summary><p>Yes. The guide works alongside HRT or without it. If night sweats are still waking you most nights after Week 3, the guide suggests talking to your GP about treatment options.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. Rest Restored is a self-help guide. It doesn't diagnose or treat any condition, and the quiz is a personal progress check, not a diagnosis. If your symptoms are severe, read the GP section first and book an appointment.</p></details>
-    <details><summary>How does buying it as a gift work?</summary><p>Tick "Buying as a gift" at checkout if you like. Straight after payment you'll get the guide and a printable gift card with a QR code she can scan to download it. Print it, pop it in a Christmas card, or just forward her the PDF. There's no posting, so it works right up to Christmas Eve.</p></details>
+    <details><summary>What if it doesn't help?</summary><p>Then you shouldn't pay for it. Email <a class="js-email-link" href="#"></a> within 30 days of buying and we'll refund you in full. No forms, no questions.</p></details>
+    <details><summary>How does buying it as a gift work?</summary><p>Straight after payment you'll get the guide and a printable gift card with a QR code she can scan to download it. Print it, pop it in a Christmas card, or just forward her the PDF. There's no posting, so it works right up to Christmas Eve.</p></details>
     <details><summary>Can I buy one for me and one for Mum?</summary><p>Yes: the 2-pack is <span class="js-p" data-k="pack">£37</span> for two copies, and you get a gift card for the second one.</p></details>
     <details><summary>Something's not right with my order</summary><p>Email <a class="js-email-link" href="#"></a> and we'll sort it out.</p></details>
   </div>
@@ -439,6 +449,7 @@ footer a{color:var(--on-dark-muted)}
     <h2>Tonight could be <em>Day 1.</em></h2>
     <p>In 30 days you'll have a sleep routine that works with your changing body, not against it.</p>
     <a class="btn light js-buy" href="#">Start the 30-day reset · <span class="js-p" data-k="single">£27</span> <span aria-hidden="true">→</span></a>
+    <div class="trust" style="justify-content:center"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
   </div>
 </section>
 
