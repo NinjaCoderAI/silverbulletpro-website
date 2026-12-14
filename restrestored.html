@@ -212,6 +212,10 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
 .look-foot{display:flex;gap:10px;align-items:center;justify-content:center;padding:0 18px 20px}
 .look-foot .btn{max-width:420px}
 .look-on .sticky{display:none!important}
+.cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-stars{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--muted);font:600 .82rem/1.1 var(--sans)}
+.cta-stars .s{color:#E9B949;font-size:1.3rem;letter-spacing:2px;line-height:1}
+.cta-stars:hover .t{text-decoration:underline}
 @media (max-width:920px){
   .hero-text{display:contents}
   .hero .hero-grid{gap:0}
@@ -219,7 +223,9 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
   .hero-grid h1{order:2}
   .hero-grid .cover-wrap{order:3;margin:18px 0 6px}
   .hero-grid .lead{order:4;margin:14px 0 20px}
-  .hero-grid > .hero-text > .btn{order:5}
+  .hero-grid .cta-row{order:5}
+  .cta-row{justify-content:center;gap:10px}
+  .cta-stars{flex-direction:row;align-items:center;gap:8px;font-size:.9rem}
   .hero-grid .price-line{order:6}
   .hero-grid .trust{order:7}
   .hero-grid .ticks{order:8}
@@ -259,7 +265,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
       <div class="eyebrow">The 30-day sleep reset for women 40+</div>
       <h1>Fall asleep sooner. Sleep through the 3am wake-up. <em>Feel like yourself again.</em></h1>
       <p class="lead">A gentle 30-day plan for women 40+: one small step each evening, about 10 to 20 minutes. For the racing mind, the 3am wake-ups and the night sweats.</p>
-      <a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a>
+      <div class="cta-row"><a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a><a class="cta-stars" href="#reviews" aria-label="5-star reviews from readers, see reviews"><span class="s" aria-hidden="true">★★★★★</span><span class="t">5-star reviews</span></a></div>
       <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£34.50</span></strong> <span class="js-xmas">50% off until 24 December</span> · instant Guide download</div>
       <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       <ul class="ticks">
@@ -292,7 +298,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
   </div>
 </section>
 
-<section class="lav">
+<section class="lav" id="reviews">
   <div class="wrap">
     <div class="eyebrow">What readers say</div>
     <h2>Women who've <em>tried it</em></h2>
@@ -633,11 +639,11 @@ const CONFIG = {
 
 
 <div class="look" id="look" role="dialog" aria-modal="true" aria-label="Look inside Rest Restored" aria-hidden="true">
-  <div class="look-top"><span>A look inside: 3 of the 18 pages</span><button class="look-x" type="button" id="look-x" aria-label="Close">&times;</button></div>
+  <div class="look-top"><span>A look inside the guide</span><button class="look-x" type="button" id="look-x" aria-label="Close">&times;</button></div>
   <div class="look-track" id="look-track">
-    <img src="rr-media/look-1.webp" width="845" height="813" alt="Page 2: Welcome, your 30 nights start here, and Tonight: start here" loading="lazy">
-    <img src="rr-media/look-2.webp" width="845" height="879" alt="Page 3: Why sleep changes after 40" loading="lazy">
-    <img src="rr-media/look-3.webp" width="847" height="934" alt="Page 5: Your 30 days at a glance" loading="lazy">
+    <img src="rr-media/look-cover.webp" width="860" height="1168" alt="Front cover: Rest Restored, The 30-Day Sleep Reset for Women 40+" loading="lazy">
+    <img src="rr-media/look-1.webp" width="845" height="813" alt="Page 1: Welcome, your 30 nights start here, and Tonight: start here" loading="lazy">
+    <img src="rr-media/look-8.webp" width="860" height="1182" alt="Page 8: Week 2, Calm, and the 3am spiral" loading="lazy">
   </div>
   <div class="look-foot"><a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">&rarr;</span></a></div>
 </div>
