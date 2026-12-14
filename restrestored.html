@@ -199,6 +199,35 @@ footer a{color:var(--on-dark-muted)}
 .pack .btn{white-space:nowrap;flex:none}
 @media (max-width:920px){.gift{grid-template-columns:1fr}.pack{flex-direction:column;align-items:flex-start;padding:24px}}
 [hidden]{display:none!important}
+/* Look inside + mobile hero */
+button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;font:inherit;width:100%}
+.look-badge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:var(--indigo);font:700 .86rem/1 var(--sans);padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px -8px #0006;white-space:nowrap}
+.look{position:fixed;inset:0;z-index:2147482000;background:rgba(14,20,40,.92);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.look.open{opacity:1;visibility:visible}
+.look-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;font:600 .95rem/1.3 var(--sans)}
+.look-x{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:1.6rem;cursor:pointer}
+.look-track{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 18px;-webkit-overflow-scrolling:touch}
+.look-track{align-items:center}
+.look-track img{scroll-snap-align:center;flex:0 0 auto;width:min(86vw,560px);height:auto;max-height:calc(100vh - 150px);object-fit:contain;border-radius:6px;box-shadow:0 20px 40px -20px #000}
+.look-foot{display:flex;gap:10px;align-items:center;justify-content:center;padding:0 18px 20px}
+.look-foot .btn{max-width:420px}
+.look-on .sticky{display:none!important}
+@media (max-width:920px){
+  .hero-text{display:contents}
+  .hero .hero-grid{gap:0}
+  .hero-grid .eyebrow{order:1}
+  .hero-grid h1{order:2}
+  .hero-grid .cover-wrap{order:3;margin:18px 0 6px}
+  .hero-grid .lead{order:4;margin:14px 0 20px}
+  .hero-grid > .hero-text > .btn{order:5}
+  .hero-grid .price-line{order:6}
+  .hero-grid .trust{order:7}
+  .hero-grid .ticks{order:8}
+  .hero .cover{max-width:190px;margin:0 auto}
+  .hero-grid h1{margin-top:10px}
+  .look-badge{bottom:10px;font-size:.8rem;padding:8px 13px}
+}
+
 @media (max-width:920px){
   section{padding:62px 0}
   .hero{padding:36px 0 60px}
@@ -226,10 +255,10 @@ footer a{color:var(--on-dark-muted)}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-text">
       <div class="eyebrow">The 30-day sleep reset for women 40+</div>
       <h1>Fall asleep sooner. Sleep through the 3am wake-up. <em>Feel like yourself again.</em></h1>
-      <p class="lead">Rest Restored is a gentle 30-day plan with one small action a day, about 10 to 20 minutes. It works with your changing body instead of against it. It covers the racing mind, the 3am wake-ups and the night sweats.</p>
+      <p class="lead">A gentle 30-day plan for women 40+: one small step each evening, about 10 to 20 minutes. For the racing mind, the 3am wake-ups and the night sweats.</p>
       <a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a>
       <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£34.50</span></strong> <span class="js-xmas">50% off until 24 December</span> · instant Guide download</div>
       <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
@@ -241,10 +270,11 @@ footer a{color:var(--on-dark-muted)}
       </ul>
     </div>
     <div class="cover-wrap">
-      <div class="cover">
+      <button class="cover look-open" type="button" aria-label="Look inside the guide: preview 3 pages">
         <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored: The 30-Day Sleep Reset for Women 40+, guide cover" fetchpriority="high">
         <span class="tag">REST RESTORED GUIDE</span>
-      </div>
+        <span class="look-badge">&#128065; Look inside</span>
+      </button>
     </div>
   </div>
 </header>
@@ -601,7 +631,29 @@ const CONFIG = {
 })();
 </script>
 
-<!-- Extra 10% off at checkout (TOTAL10, ends 24 Dec) -->
+
+<div class="look" id="look" role="dialog" aria-modal="true" aria-label="Look inside Rest Restored" aria-hidden="true">
+  <div class="look-top"><span>A look inside: 3 of the 18 pages</span><button class="look-x" type="button" id="look-x" aria-label="Close">&times;</button></div>
+  <div class="look-track" id="look-track">
+    <img src="rr-media/look-1.webp" width="845" height="813" alt="Page 2: Welcome, your 30 nights start here, and Tonight: start here" loading="lazy">
+    <img src="rr-media/look-2.webp" width="845" height="879" alt="Page 3: Why sleep changes after 40" loading="lazy">
+    <img src="rr-media/look-3.webp" width="847" height="934" alt="Page 5: Your 30 days at a glance" loading="lazy">
+  </div>
+  <div class="look-foot"><a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">&rarr;</span></a></div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('look'); if(!m) return; var last=null;
+  function open(){ var src=document.querySelector('.hero .js-buy'), dst=m.querySelector('.js-buy'); if(src&&dst) dst.href=src.href; last=document.activeElement; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.documentElement.classList.add('look-on'); document.getElementById('look-track').scrollLeft=0; document.getElementById('look-x').focus(); try{ if(window.fbq) fbq('trackCustom','LookInside'); }catch(e){} }
+  function close(){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); document.documentElement.classList.remove('look-on'); if(last&&last.focus) last.focus(); }
+  document.querySelectorAll('.look-open').forEach(function(b){ b.addEventListener('click', open); });
+  document.getElementById('look-x').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('open')) close(); });
+  m.querySelector('.js-buy').addEventListener('click', function(){ setTimeout(close, 50); });
+})();
+</script>
+<!-- Extra 20% off at checkout (TOTAL20, ends 24 Dec) -->
 <style>
 .x15{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(10,14,30,.62);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .x15.open{opacity:1;visibility:visible}
@@ -622,20 +674,20 @@ const CONFIG = {
   <div class="x15-card">
     <button class="x15-x" type="button" id="x15-x" aria-label="Close">&times;</button>
     <span class="x15-tag">Christmas bonus</span>
-    <h2 id="x15-h">Take an extra 10% off</h2>
-    <p>On top of the Christmas price. We'll apply code <b>TOTAL10</b> for you on the next page.</p>
+    <h2 id="x15-h">Take an extra 20% off</h2>
+    <p>On top of the Christmas price. We'll apply code <b>TOTAL20</b> for you on the next page.</p>
     <div class="x15-price" id="x15-price"></div>
     <div class="x15-save" id="x15-save"></div>
-    <a class="x15-go" id="x15-go" href="#">Claim my extra 10% off &rarr;</a>
+    <a class="x15-go" id="x15-go" href="#">Claim my extra 20% off &rarr;</a>
     <button class="x15-no" type="button" id="x15-no">No thanks, continue without it</button>
-    <p class="x15-fine">Extra 10% ends at midnight on 24 December. Secure checkout by Stripe.</p>
+    <p class="x15-fine">Extra 20% ends at midnight on 24 December. Secure checkout by Stripe.</p>
   </div>
 </div>
 <script>
 (function(){
   var END = Date.parse('2026-12-25T00:00:00Z');
   if (Date.now() >= END) return;
-  var ALLOWED = ["https://buy.stripe.com/28E8wPbrYfVsdjVgm97ss0t","https://buy.stripe.com/aFa5kDcw29x4djV5Hv7ss0u"]; /* checkout links TOTAL10 works on, with their price in each currency (pence/cents) */
+  var ALLOWED = ["https://buy.stripe.com/28E8wPbrYfVsdjVgm97ss0t","https://buy.stripe.com/aFa5kDcw29x4djV5Hv7ss0u"]; /* checkout links TOTAL20 works on, with their price in each currency (pence/cents) */
   var PRICES = {"https://buy.stripe.com/28E8wPbrYfVsdjVgm97ss0t":{"GBP":3450,"USD":3950},"https://buy.stripe.com/aFa5kDcw29x4djV5Hv7ss0u":{"GBP":4900,"USD":5900}};
   var m = document.getElementById('x15'), go = document.getElementById('x15-go'), plain = '', lastFocus = null;
   function base(h){ try { var u = new URL(h, location.href); return u.host === 'buy.stripe.com' ? 'https://buy.stripe.com' + u.pathname : ''; } catch(e) { return ''; } }
@@ -643,13 +695,13 @@ const CONFIG = {
   function open(href){
     var b = base(href), price = PRICES[b]; if (!price) return false;
     var cur = (window.PAGE_CUR === 'USD' && price.USD) ? 'USD' : 'GBP';
-    var full = price[cur], off = Math.round(full * 0.10), now = full - off;
+    var full = price[cur], off = Math.round(full * 0.20), now = full - off;
     document.getElementById('x15-price').innerHTML = '<s>' + money(full, cur) + '</s>' + money(now, cur);
     document.getElementById('x15-save').textContent = 'You save another ' + money(off, cur);
     plain = href;
-    var u = new URL(href); u.searchParams.set('prefilled_promo_code', 'TOTAL10'); go.href = u.toString();
+    var u = new URL(href); u.searchParams.set('prefilled_promo_code', 'TOTAL20'); go.href = u.toString();
     lastFocus = document.activeElement; document.documentElement.classList.add('x15-on'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); go.focus();
-    try { if (window.fbq) fbq('trackCustom', 'Offer10Shown', { brand: 'rest_restored' }); } catch(e) {}
+    try { if (window.fbq) fbq('trackCustom', 'Offer20Shown', { brand: 'rest_restored' }); } catch(e) {}
     return true;
   }
   function close(){ document.documentElement.classList.remove('x15-on'); m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
