@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Sleep Quiz for Women 40+ – Rest Restored</title>
+<meta name="description" content="8 quick questions, 2 minutes. Get your Sleep Baseline score and the two changes most likely to help you sleep through the night.">
+<meta property="og:title" content="How well are you really sleeping? Free 2-minute sleep quiz">
+<meta property="og:description" content="8 quick questions for women 40+. Get your Sleep Baseline score and the two changes most likely to help.">
+<meta property="og:image" content="https://silverbulletpro.com/rr-media/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23283A63'/%3E%3Cpath d='M20 7a9 9 0 1 0 5 16A10 10 0 0 1 20 7z' fill='%23E8E5DC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --indigo:#283A63; --indigo-2:#31456D; --slate:#4C5E84; --peri:#7B85AB;
+  --lav:#BBB7D3; --lav-wash:#EEEBF5; --paper:#FAF8F4; --ink:#1F2A44; --muted:#5A6380; --line:#E3DFEA;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--lav-wash) 0%,var(--paper) 70%);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 20px;font:600 .8rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--peri)}
+.top svg{width:22px;height:22px}
+main{max-width:560px;margin:0 auto;padding:8px 20px 48px}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.012em;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7vw,2.9rem)} h2{font-size:clamp(1.6rem,5.5vw,2.1rem)}
+h1 em,h2 em{color:var(--slate)}
+p{margin:0 0 1em}
+.muted{color:var(--muted)}
+.small{font-size:.85rem;color:var(--muted);line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 20px 50px -30px #283A6366}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;background:var(--indigo);color:#fff;font:600 1.05rem/1 var(--sans);text-decoration:none;padding:19px 24px;border-radius:999px;min-height:58px;border:0;cursor:pointer;box-shadow:0 12px 30px -14px #283A63aa}
+.btn:hover{background:var(--indigo-2)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:wait}
+.ticks{list-style:none;padding:0;margin:18px 0 24px}
+.ticks li{position:relative;padding-left:30px;margin:0 0 8px;color:var(--muted)}
+.ticks li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--lav-wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23283A63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:600 .82rem/1 var(--sans);color:var(--muted)}
+.prog .track{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;background:var(--indigo);width:0;transition:width .3s ease}
+.lead-q{font:600 .8rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--peri);margin:0 0 10px}
+.q{font-family:var(--serif);font-size:clamp(1.5rem,5.4vw,1.9rem);line-height:1.2;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:17px 18px;font:500 1.04rem/1.2 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--lav)}
+.opt.sel{border-color:var(--indigo);background:var(--lav-wash)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--lav);flex:none}
+.opt.sel .dot{border-color:var(--indigo);background:var(--indigo);box-shadow:inset 0 0 0 3px #fff}
+.back{background:none;border:0;color:var(--muted);font:500 .92rem var(--sans);padding:12px 0 0;cursor:pointer;text-decoration:underline}
+label{display:block;font:600 .9rem/1.3 var(--sans);margin:0 0 6px}
+label span{font-weight:400;color:var(--muted)}
+input[type=email],input[type=tel]{width:100%;font:400 1.05rem var(--sans);padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;margin:0 0 16px;background:#fff;color:var(--ink)}
+.err{background:#FBEDEC;color:#8A2D24;border-radius:10px;padding:10px 14px;font-size:.92rem;margin:0 0 14px}
+.lock{width:54px;height:54px;border-radius:50%;background:var(--lav-wash);display:grid;place-items:center;margin:0 0 16px}
+.score{background:var(--indigo);color:#fff;border-radius:18px;text-align:center;padding:22px 16px;margin:0 0 18px}
+.score b{display:block;font:500 3.4rem/1 var(--serif)}
+.score b small{font-size:1.3rem;color:#C9CBE0}
+.score span{display:block;margin-top:8px;font-weight:600}
+.tip{background:var(--lav-wash);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.tip strong{display:block;margin-bottom:4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+.foot{max-width:560px;margin:0 auto;padding:0 20px 40px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#283A63"/><path d="M20 7a9 9 0 1 0 5 16A10 10 0 0 1 20 7z" fill="#E8E5DC"/></svg>Rest Restored</div>
+<main>
+  <!-- Intro -->
+  <section id="s-intro" class="card">
+    <h1>How well are you <em>really</em> sleeping?</h1>
+    <p class="muted">A 2-minute sleep check for women 40+. Eight quick questions about the past two weeks.</p>
+    <ul class="ticks">
+      <li>Your Sleep Baseline score, out of 24</li>
+      <li>What's most likely keeping you awake</li>
+      <li>Two changes to try tonight</li>
+    </ul>
+    <button class="btn" id="start" type="button">Start the quiz <span aria-hidden="true">&rarr;</span></button>
+    <p class="small" style="margin:14px 0 0;text-align:center">Free · No sign-up to start</p>
+  </section>
+
+  <!-- Questions -->
+  <section id="s-q" class="card" hidden>
+    <div class="prog"><span id="q-n">1 of 8</span><div class="track"><div class="fill" id="q-fill"></div></div></div>
+    <p class="lead-q">Over the past two weeks…</p>
+    <h2 class="q" id="q-text" tabindex="-1"></h2>
+    <div class="opts" id="q-opts" role="group" aria-labelledby="q-text"></div>
+    <button class="back" id="q-back" type="button" hidden>&larr; Back</button>
+  </section>
+
+  <!-- Email gate -->
+  <section id="s-gate" class="card" hidden>
+    <div class="lock" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#283A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2 tabindex="-1" id="gate-h">Your result is ready</h2>
+    <p class="muted">Where should we send it? You'll get your score, what it means, and the two changes most likely to help you sleep through.</p>
+    <form id="f" novalidate>
+      <div class="err" id="err" hidden role="alert"></div>
+      <label for="email">Email address</label>
+      <input type="email" id="email" autocomplete="email" inputmode="email" required>
+      <label for="phone">Mobile <span>(optional)</span></label>
+      <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
+      <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" id="go" type="submit">Send my results <span aria-hidden="true">&rarr;</span></button>
+      <p class="small" id="consent" style="margin:14px 0 0">By sending, you agree to receive your result, plus sleep tips and offers from Rest Restored (Oakbank Innovations Ltd) by email, and by text if you add your mobile. Unsubscribe any time, or reply STOP to texts. We never share your details. <a href="privacy.html" style="color:inherit">Privacy</a></p>
+    </form>
+  </section>
+
+  <!-- Done -->
+  <section id="s-done" class="card" hidden>
+    <h2 tabindex="-1" id="done-h">Sent! Check your inbox</h2>
+    <p class="muted" id="done-sub">Your full result is on its way to <b id="done-email"></b>. If it's not there in a few minutes, check your spam or promotions folder.</p>
+    <div class="score"><b><span id="r-score" style="display:inline;margin:0;font:inherit"></span><small>/24</small></b><span id="r-band"></span></div>
+    <p id="r-line"></p>
+    <div id="r-tips" hidden></div>
+    <p><strong>Want the full plan?</strong> <em>Rest Restored</em> is a gentle 30-day sleep reset for women 40+: one small step each evening, about 10 to 20 minutes.</p>
+    <a class="btn" id="cta" href="restrestored.html">See the 30-day plan <span aria-hidden="true">&rarr;</span></a>
+  </section>
+</main>
+<p class="foot small">The Sleep Baseline is a personal progress check, not a medical diagnosis. Rest Restored is general wellbeing guidance, not medical advice. If you have any health concerns, speak to your GP or doctor.</p>
+
+<script>
+(function(){
+  var API = "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/rr-quiz";
+  var PIXEL_ID = "1853802285937740";
+  var Q = [
+    "It took me more than 30 minutes to fall asleep",
+    "I woke in the night and struggled to get back to sleep",
+    "I woke earlier than I wanted and couldn't drop off again",
+    "Hot flushes or night sweats woke me",
+    "My mind raced or I worried in bed",
+    "I felt tired, foggy or irritable during the day",
+    "I relied on caffeine, naps or wine to get through",
+    "I dreaded going to bed"
+  ];
+  var OPTS = ["Never", "Sometimes", "Often", "Most nights"];
+  var qs = new URLSearchParams(location.search), camp = qs.get('utm_campaign') || qs.get('utm_source') || '';
+  var ans = new Array(8).fill(null), i = 0;
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  var track = function(){ try { fbq.apply(null, arguments); } catch(e){} };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function show(id){ ['s-intro','s-q','s-gate','s-done'].forEach(function(s){ $(s).hidden = s !== id; }); window.scrollTo(0,0); }
+
+  function render(){
+    $('q-n').textContent = (i+1) + ' of 8';
+    $('q-fill').style.width = (i/8*100) + '%';
+    $('q-text').textContent = Q[i];
+    var box = $('q-opts'); box.innerHTML = '';
+    OPTS.forEach(function(label, v){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (ans[i] === v ? ' sel' : '');
+      b.setAttribute('aria-pressed', ans[i] === v ? 'true' : 'false');
+      b.innerHTML = '<span></span><span class="dot" aria-hidden="true"></span>';
+      b.firstChild.textContent = label;
+      b.addEventListener('click', function(){ pick(v, b); });
+      box.appendChild(b);
+    });
+    $('q-back').hidden = i === 0;
+    $('q-text').focus({preventScroll:true});
+  }
+  var busy = false;
+  function pick(v, el){
+    if (busy) return; busy = true;
+    ans[i] = v;
+    Array.prototype.forEach.call($('q-opts').children, function(c){ c.classList.remove('sel'); c.setAttribute('aria-pressed','false'); });
+    el.classList.add('sel'); el.setAttribute('aria-pressed','true');
+    setTimeout(function(){
+      busy = false;
+      if (i < 7) { i++; render(); }
+      else { $('q-fill').style.width = '100%'; track('trackCustom', 'QuizComplete'); show('s-gate'); $('gate-h').focus(); }
+    }, 260);
+  }
+  $('start').addEventListener('click', function(){ track('trackCustom', 'QuizStart'); show('s-q'); render(); });
+  $('q-back').addEventListener('click', function(){ if (i > 0) { i--; render(); } });
+
+  var esc = function(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+  function fail(msg, el){ $('err').textContent = msg; $('err').hidden = false; if (el) el.focus(); }
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault(); $('err').hidden = true;
+    var email = $('email').value.trim(), phone = $('phone').value.replace(/[^\d+]/g, '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please check your email address.', $('email'));
+    if (phone && (phone.length < 7 || phone.length > 20)) return fail('Please check your mobile number, or leave it blank.', $('phone'));
+    if (ans.some(function(a){ return a === null; })) { i = ans.indexOf(null); show('s-q'); render(); return; }
+    var go = $('go'); go.disabled = true; go.textContent = 'Sending…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers: ans, email: email, phone: phone, sms_consent: !!phone, consent_text: $('consent').textContent,
+        utm_campaign: camp, website: $('web').value }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
+      .then(function(d){
+        track('track', 'Lead', { content_name: 'sleep-quiz', value: d.score });
+        $('done-email').textContent = email;
+        $('r-score').textContent = d.score;
+        $('r-band').textContent = d.bandName;
+        $('r-line').textContent = d.bandLine;
+        if (!d.emailed) {
+          $('done-h').textContent = 'Here’s your result';
+          $('done-sub').textContent = 'We couldn’t email it just now, so here it is in full.';
+          $('r-tips').innerHTML = '<p><strong>What’s keeping you up most, and what to try tonight:</strong></p>' +
+            d.top.map(function(t){ return '<div class="tip"><strong>' + esc(t.title) + '</strong>' + esc(t.tip) + '</div>'; }).join('');
+          $('r-tips').hidden = false;
+        }
+        $('cta').href = 'restrestored.html?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'sleepquiz') + '&utm_content=' + d.band;
+        show('s-done'); $('done-h').focus();
+      })
+      .catch(function(x){ fail(x.message); go.disabled = false; go.innerHTML = 'Send my results <span aria-hidden="true">&rarr;</span>'; });
+  });
+})();
+</script>
+</body>
+</html>
