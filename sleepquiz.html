@@ -178,7 +178,7 @@ input:focus{background:#fff;border-color:var(--lav)}
     </div>
   </section>
 </main>
-<p class="foot small">This quiz is a personal progress check, not a medical diagnosis. Rest Restored is general wellbeing guidance, not medical advice. If you have any health concerns, speak to your GP or doctor.<br>Rest Restored · Rest &amp; Growth Ltd · <a href="privacy.html">Privacy</a></p>
+<p class="foot small">This quiz is a personal progress check, not a medical diagnosis. Rest Restored is general wellbeing guidance, not medical advice. If you have any health concerns, speak to your GP or doctor.<br>Rest Restored · Rest &amp; Growth · <a href="privacy.html">Privacy</a></p>
 
 <script>
 (function(){
@@ -253,7 +253,7 @@ input:focus{background:#fff;border-color:var(--lav)}
     var go = $('go'); go.disabled = true; go.textContent = 'Sending…';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ answers: ans, email: email, phone: phone, sms_consent: !!phone, consent_text: $('consent').textContent,
-        utm_campaign: camp, website: $('web').value }) })
+        utm_campaign: camp, region: window.RR_US ? 'us' : 'uk', website: $('web').value }) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
       .then(function(d){
         track('track', 'Lead', { content_name: 'sleep-quiz' });
@@ -274,6 +274,41 @@ input:focus{background:#fff;border-color:var(--lav)}
       })
       .catch(function(x){ fail(x.message); go.disabled = false; go.innerHTML = 'Send my results <span aria-hidden="true">&rarr;</span>'; });
   });
+})();
+</script>
+<script>
+/* US English for US visitors (same time-zone test as the $ prices; ?cur=usd / ?cur=gbp forces it).
+   Customer reviews are left exactly as written. */
+(function(){
+  var us = false;
+  try { var c = (new URLSearchParams(location.search).get('cur') || '').toLowerCase();
+    us = c ? c === 'usd' : /^America\/(?!Sao_Paulo|Argentina|Bogota|Lima|Santiago|Caracas|Mexico_City)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+  window.RR_US = us;
+  if (!us) return;
+  document.documentElement.lang = 'en-US';
+  var R = [
+    [/\byour GP or doctor\b/g, 'your doctor'], [/\bthe GP section\b/g, 'the doctor section'], [/\bGP appointment\b/g, "doctor's appointment"],
+    [/\byour GP\b/g, 'your doctor'], [/\bGPs\b/g, 'doctors'], [/\bGP\b/g, 'doctor'],
+    [/\bHot flushes\b/g, 'Hot flashes'], [/\bhot flushes\b/g, 'hot flashes'], [/\bhot flush\b/g, 'hot flash'], [/\bflushes\b/g, 'flashes'],
+    [/\bMum\b/g, 'Mom'], [/\bmum\b/g, 'mom'], [/\bMums\b/g, 'Moms'],
+    [/16\s?(?:–|to)\s?18\s?°C/g, '60 to 65°F'],
+    [/\bduvet\b/g, 'comforter'], [/\bprogramme\b/g, 'program'],
+    [/\b(recogn|personal|organ|real|prioriti?|minimi)is(e|ed|es|ing)\b/g, '$1iz$2'],
+    [/\bcolour/g, 'color'], [/\bfavourite/g, 'favorite'], [/\bbehaviour/g, 'behavior'], [/\bcentre\b/g, 'center']
+  ];
+  function fix(s){ for (var i = 0; i < R.length; i++) s = s.replace(R[i][0], R[i][1]); return s; }
+  function skip(n){ var e = n.nodeType === 1 ? n : n.parentElement; return !e || e.closest('script,style,.review,blockquote,[data-no-loc]'); }
+  function walk(root){
+    if (root.nodeType === 3) { if (!skip(root)) { var t = fix(root.nodeValue); if (t !== root.nodeValue) root.nodeValue = t; } return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    ['alt','aria-label','title','placeholder'].forEach(function(a){ var v = root.getAttribute && root.getAttribute(a); if (v) { var t = fix(v); if (t !== v) root.setAttribute(a, t); } });
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  document.title = fix(document.title);
+  walk(document.body);
+  new MutationObserver(function(ms){ ms.forEach(function(m){
+    if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk);
+  }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 </body>

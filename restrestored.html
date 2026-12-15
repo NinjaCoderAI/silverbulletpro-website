@@ -491,7 +491,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
 
 <footer>
   <div class="wrap">
-    <p><strong>Rest Restored</strong> · REST & GROWTH Ltd · <a class="js-email-link" href="#"></a></p>
+    <p><strong>Rest Restored</strong> · REST & GROWTH · <a class="js-email-link" href="#"></a></p>
     <p>Rest Restored is a self-help wellbeing guide and is not a substitute for professional medical advice, diagnosis or treatment. Results vary from person to person. Always speak to your GP about persistent sleep problems, night sweats, anxiety or any other health concerns.</p>
     <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
   </div>
@@ -519,7 +519,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
           <div class="hp" aria-hidden="true"><label>Website <input id="pop-web" type="text" tabindex="-1" autocomplete="off"></label></div>
           <p class="err" id="pop-err" hidden></p>
           <button class="btn" id="pop-b" type="submit">Send me sleep tips</button>
-          <p class="small" id="pop-consent">By signing up you agree to receive sleep tips and offers from Rest Restored (Rest &amp; Growth Ltd) by email, and by text if you add your mobile. Unsubscribe any time, or reply STOP to texts. We never share your details.</p>
+          <p class="small" id="pop-consent">By signing up you agree to receive sleep tips and offers from Rest Restored (Rest &amp; Growth) by email, and by text if you add your mobile. Unsubscribe any time, or reply STOP to texts. We never share your details.</p>
         </form>
       </div>
       <div id="pop-done" hidden>
@@ -723,6 +723,41 @@ const CONFIG = {
   document.getElementById('x15-x').addEventListener('click', close);
   m.addEventListener('click', function(e){ if (e.target === m) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('open')) close(); });
+})();
+</script>
+<script>
+/* US English for US visitors (same time-zone test as the $ prices; ?cur=usd / ?cur=gbp forces it).
+   Customer reviews are left exactly as written. */
+(function(){
+  var us = false;
+  try { var c = (new URLSearchParams(location.search).get('cur') || '').toLowerCase();
+    us = c ? c === 'usd' : /^America\/(?!Sao_Paulo|Argentina|Bogota|Lima|Santiago|Caracas|Mexico_City)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+  window.RR_US = us;
+  if (!us) return;
+  document.documentElement.lang = 'en-US';
+  var R = [
+    [/\byour GP or doctor\b/g, 'your doctor'], [/\bthe GP section\b/g, 'the doctor section'], [/\bGP appointment\b/g, "doctor's appointment"],
+    [/\byour GP\b/g, 'your doctor'], [/\bGPs\b/g, 'doctors'], [/\bGP\b/g, 'doctor'],
+    [/\bHot flushes\b/g, 'Hot flashes'], [/\bhot flushes\b/g, 'hot flashes'], [/\bhot flush\b/g, 'hot flash'], [/\bflushes\b/g, 'flashes'],
+    [/\bMum\b/g, 'Mom'], [/\bmum\b/g, 'mom'], [/\bMums\b/g, 'Moms'],
+    [/16\s?(?:–|to)\s?18\s?°C/g, '60 to 65°F'],
+    [/\bduvet\b/g, 'comforter'], [/\bprogramme\b/g, 'program'],
+    [/\b(recogn|personal|organ|real|prioriti?|minimi)is(e|ed|es|ing)\b/g, '$1iz$2'],
+    [/\bcolour/g, 'color'], [/\bfavourite/g, 'favorite'], [/\bbehaviour/g, 'behavior'], [/\bcentre\b/g, 'center']
+  ];
+  function fix(s){ for (var i = 0; i < R.length; i++) s = s.replace(R[i][0], R[i][1]); return s; }
+  function skip(n){ var e = n.nodeType === 1 ? n : n.parentElement; return !e || e.closest('script,style,.review,blockquote,[data-no-loc]'); }
+  function walk(root){
+    if (root.nodeType === 3) { if (!skip(root)) { var t = fix(root.nodeValue); if (t !== root.nodeValue) root.nodeValue = t; } return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    ['alt','aria-label','title','placeholder'].forEach(function(a){ var v = root.getAttribute && root.getAttribute(a); if (v) { var t = fix(v); if (t !== v) root.setAttribute(a, t); } });
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  document.title = fix(document.title);
+  walk(document.body);
+  new MutationObserver(function(ms){ ms.forEach(function(m){
+    if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk);
+  }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 </body>
