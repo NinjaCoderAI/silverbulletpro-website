@@ -195,7 +195,6 @@ input:focus,select:focus{border-bottom-color:var(--gold);outline:none;box-shadow
 .tier.best .amt{color:var(--gold)}
 .tier .amt small{font-size:20px;font-weight:700;margin-left:6px;color:var(--muted)}
 .tier.best .amt small{color:var(--on-navy-muted)}
-.tier.best .amt:has(.was){font-size:64px}.tier.best .amt:has(.was) small{display:block;margin:8px 0 0}
 .tier .sum{font-size:15px;color:var(--muted)}
 .tier.best .sum{color:var(--on-navy-muted)}
 .tier ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -293,8 +292,7 @@ footer strong{color:var(--on-navy)}
 .revs-hint{text-align:center;font-size:13px;color:var(--muted);margin:2px 0 0}
 .revs-sec{padding-block:44px}
 @media (min-width:760px){.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;overflow:visible;margin:26px 0 0;padding:4px 0 10px}.revs-hint{display:none}}
-/* Black Friday price + buttons */
-.was{font-size:.45em;text-decoration:line-through;opacity:.6;margin-right:8px;font-weight:700}
+/* price notes */
 .bf-note{font-weight:800;font-size:14px;color:var(--gold);margin-top:-6px}
 .alt-link{font-weight:700;font-size:15px;color:inherit;opacity:.85}
 .trust{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 18px;padding:12px 16px;background:rgba(255,255,255,.08);border-left:4px solid var(--gold);font-size:15px;font-weight:700;color:#fff}
@@ -319,7 +317,6 @@ footer strong{color:var(--on-navy)}
 .gw-sheet.open{transform:translate(-50%,0)}
 .gw-sheet h3{color:#fff;font-size:30px;padding-right:30px}
 .gw-sheet p{margin:8px 0 14px;font-size:15.5px}
-.gw-sheet .cd{font-family:var(--display);font-weight:800;font-style:italic;color:var(--gold);font-size:22px}
 .gw-sheet .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1;padding:6px}
 .gw-sheet .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.gw-sheet,.gw-sticky{transition:none}}
@@ -330,6 +327,114 @@ footer strong{color:var(--on-navy)}
 .gw-email .small{font-size:12.5px;color:var(--on-navy-muted);margin:10px 0 0}
 .gw-email .code{font-family:var(--display);font-style:italic;font-weight:900;font-size:44px;color:var(--gold);letter-spacing:.04em;line-height:1;margin:6px 0 4px}
 .gw-email .err{color:#FFB4A9;font-size:14px;margin:8px 0 0}
+
+/* ===== Refresh (Dec 2026): calmer, more premium navy + gold. One bold moment: the real report pages. ===== */
+:root:not([data-theme="dark"]){--bg:#EEF2F8;--ink:#0A1730;--muted:#48566F;--line:#D6DEEA;--navy:#0A1C3C;--navy-2:#143260}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081326;--paper:#0F1E38;--navy:#0A1C3C;--navy-2:#163463}}
+:root{--pitch:#1C9A56;--shadow:0 1px 2px rgba(10,28,60,.06),0 12px 32px -12px rgba(10,28,60,.22);--cut:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+section{padding-block:88px}
+h2{font-size:clamp(38px,5.2vw,62px)}
+.eyebrow{font-size:16px;letter-spacing:.16em;color:var(--muted)}
+.btn{filter:drop-shadow(0 8px 14px rgba(255,198,41,.28))}
+.btn:hover{filter:drop-shadow(0 10px 18px rgba(255,198,41,.38)) brightness(1.04)}
+.btn.dark,.fcard .btn,.tier:not(.best) .btn{filter:drop-shadow(0 8px 14px rgba(10,28,60,.22))}
+
+/* hero: deeper navy with a soft floodlight glow */
+.hero{background:radial-gradient(900px 560px at 82% 12%,rgba(46,96,190,.55),transparent 62%),radial-gradient(700px 480px at -10% 105%,rgba(255,198,41,.13),transparent 60%),linear-gradient(180deg,#0B1F45 0%,#081833 100%)}
+.hgrid{padding-block:28px 88px}
+.trust{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:9px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:0;border-radius:999px;font-size:14px;font-weight:700;color:#DCE4F2;align-self:flex-start}
+.trust .stars5{margin:0;font-size:16px;letter-spacing:2px;color:var(--gold)}
+.trust .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35)}
+.trust i{font-style:italic}
+.hcopy .meta{font-size:15px;color:#DCE4F2}
+.hcopy .meta b{font-family:var(--display);font-style:italic;font-weight:800;font-size:26px;color:var(--gold);margin-right:4px;vertical-align:-2px}
+.actions-strip div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--gold);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.paytrust span.p{border-radius:4px}
+
+/* reviews: text-only cards with the brand's cut corner */
+.revs-sec{padding-block:64px 72px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 0;padding:0;overflow:visible}
+.rev{margin:0;flex:none;border:0;border-radius:0;text-align:left;overflow:visible;background:var(--paper);box-shadow:var(--shadow);clip-path:var(--cut);padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--gold);position:relative}
+.rev::before{content:"\201D";position:absolute;right:20px;top:2px;font:900 italic 88px/1 Georgia,serif;color:var(--gold);opacity:.35}
+.rev .stars{color:#E3A600;font-size:18px;letter-spacing:3px}
+.rev-t{font-size:24px;line-height:1.02;color:var(--ink);padding-right:36px}
+.rev blockquote{margin:0;flex:1}
+.rev blockquote p{font-size:15.5px;line-height:1.62;color:var(--ink)}
+.rev figcaption{display:flex;gap:12px;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.rev figcaption b{display:block;color:var(--ink)}
+.rev figcaption span span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.rev-av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 italic 20px/1 var(--display)}
+.revs-low-h{font-size:30px;margin-top:56px}
+.revs-low{margin-top:18px}
+@media (max-width:860px){
+  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -16px 0;padding:4px 16px 18px;gap:14px;scrollbar-width:none}
+  .revs::-webkit-scrollbar{display:none}
+  .rev{flex:0 0 86%;scroll-snap-align:center}
+}
+
+/* why it matters */
+.bigs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;max-width:980px}
+
+/* what you'll know: full-width two-column list */
+.know .list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+@media (max-width:860px){.know .list{grid-template-columns:1fr}}
+
+/* inside the report: the one bold moment */
+.inside{background:radial-gradient(800px 420px at 50% 0%,rgba(46,96,190,.45),transparent 70%),linear-gradient(180deg,#0A1C3C,#081631);color:#fff;overflow:hidden;position:relative}
+.inside::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(var(--gold) 0 2px,transparent 2px 6px,var(--gold) 6px 9px)}
+.inside-head{max-width:760px}
+.inside .eyebrow{color:var(--gold)}
+.inside h2{color:#fff;margin-top:10px}
+.inside-lede{margin-top:16px;font-size:18px;color:#C3CEE2;max-width:40em}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;align-items:start}
+.pg{margin:0;display:flex;flex-direction:column;gap:18px}
+.pg img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25),0 30px 60px -20px rgba(0,0,0,.65);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pg1 img{transform:rotate(-3deg) translateY(18px)}
+.pg2 img{transform:translateY(-6px) scale(1.04);outline:3px solid var(--gold);outline-offset:0}
+.pg3 img{transform:rotate(3deg) translateY(18px)}
+@media (hover:hover){.pg:hover img{transform:translateY(-10px) scale(1.04) rotate(0)}}
+.pg figcaption{font-size:15px;line-height:1.5;color:#C3CEE2;padding-top:18px}
+.pg figcaption b{display:block;font:800 italic 24px/1 var(--display);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.inside-more{margin-top:36px}
+.inside-more a{font:800 italic 21px/1 var(--display);text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+@media (max-width:860px){
+  .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:36px -16px 0;padding:10px 16px 8px;scrollbar-width:none}
+  .pages::-webkit-scrollbar{display:none}
+  .pg{flex:0 0 76%;scroll-snap-align:center}
+  .pg1 img,.pg2 img,.pg3 img{transform:none}
+  .pg figcaption{padding-top:4px}
+}
+
+/* comparison */
+.cmp{box-shadow:var(--shadow);border:0}
+.cmp .y{color:var(--pitch)}
+.cmp td.gw{background:rgba(255,198,41,.16)}
+
+/* pricing */
+.tiers{gap:24px;margin-top:40px}
+.tier{border:0;box-shadow:var(--shadow);clip-path:var(--cut);padding:32px}
+.tier .badge{top:0;right:24px;transform:none;padding:6px 12px 5px}
+.tier.best{background:radial-gradient(500px 300px at 90% 0%,rgba(46,96,190,.5),transparent 70%),var(--navy);box-shadow:0 24px 60px -24px rgba(10,28,60,.6);outline:2px solid var(--gold);outline-offset:-2px}
+.tier .amt small{font-size:18px}
+.gift-line{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--paper);padding:16px 20px}
+
+/* order + FAQ */
+.order{background:radial-gradient(800px 480px at 100% 0%,rgba(46,96,190,.45),transparent 65%),linear-gradient(180deg,#0B1F45,#081833)}
+.fcard{box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.later{border:1px solid rgba(255,198,41,.55);background:rgba(255,255,255,.04)}
+details{padding-block:20px}
+summary{font-size:23px}
+.gw-sticky{background:rgba(8,24,51,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:480px){section{padding-block:64px}.revs-sec{padding-block:48px 56px}}
+@media (prefers-reduced-motion:reduce){.pg img{transition:none}}
+.on-paper .rev,.tier:not(.best){background:var(--bg);box-shadow:none}
+.trust{border-radius:14px}
+@media (max-width:760px){.tier.best{order:-1}}
+
+.xmas-strip{margin:0;padding:12px 16px;border:1px solid rgba(255,198,41,.5);border-left:4px solid var(--gold);background:rgba(255,198,41,.08);font-size:15px;line-height:1.5;color:#DCE4F2;max-width:36em}
+.xmas-strip b{color:#fff}
+.rise-note{align-self:flex-start;margin:-4px 0 0;padding:4px 10px 3px;background:var(--gold);color:var(--gold-ink);font:800 italic 16px/1.1 var(--display);text-transform:uppercase;transform:skewX(-8deg)}
 </style>
 <script src="/gw-topbar.js" data-region="uk" defer></script>
 <script src="/gw-pixel.js" data-pixel="1146818871328119" defer></script>
@@ -350,7 +455,7 @@ footer strong{color:var(--on-navy)}
   </div>
   <div class="wrap hgrid">
     <div class="hcopy">
-      <div class="trust" role="note"><span class="t1"><span class="stars5" aria-hidden="true">★★★★★</span>Rated 5 stars by parents of youth footballers</span><span>✓ Backed by science: method published in the journal Pediatrics</span><span>✓ Clear actions to follow this season</span></div>
+      <div class="trust" role="note"><span class="stars5" aria-hidden="true">★★★★★</span><span>Rated 5 stars by parents</span><span class="dot" aria-hidden="true"></span><span>Method published in <i>Pediatrics</i></span><span class="dot" aria-hidden="true"></span><span>14-day full refund</span></div>
       <p class="eyebrow">Academy or grassroots · see where they really are</p>
       <h1 id="gw-h1">Is your player an <em>early, on-time or late developer?</em></h1>
 <script>
@@ -371,8 +476,9 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
       <p class="lede">Find out where your young footballer is in their physical development, how much growing they have left, and exactly what to do over the next 12 months to help them grow well and keep playing at their best. Measured at home in 5 minutes.</p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <a class="btn js-later" href="#pricing">Buy now, measure later</a>
-        <span class="meta">Silver <span class="js-p-silver" style="display:inline;font-size:inherit;color:#fff;font-weight:800">£99</span> · 14-day money-back guarantee</span>
+        <span class="meta"><b class="js-p-silver">£45</b> one-off · no subscription</span>
       </div>
+      <p class="xmas-strip js-rise"><b>Christmas price: £45 until 31 December.</b> It goes up to £69 on 1 January.<span class="js-xmas" hidden> Order before Christmas and you also get a free spring Re-measure (worth £19).</span></p>
       <p class="cta-sub">Pay in 30 seconds. Measure tonight with a tape measure and scales, and your full Silver report arrives minutes later. <a class="basic-link" href="#basic">Just want the £29 Basic snapshot?</a></p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Klarna</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
       <div class="actions-strip">
         <div><b>Know where they are</b><p>Early, on time or late, and how tall they're likely to be.</p></div>
@@ -405,7 +511,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
 <section class="revs-sec"><div class="wrap">
   <p class="eyebrow">What parents say</p>
   <h2 class="revs-h">Real parents. <span style="color:var(--gold-text,#E3A600)">Real answers.</span></h2>
-  <div class="revs"><article class="rev"><div class="rev-img"><img src="/gw-media/review-dan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-susan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-neil.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Confidence returned almost overnight”</h4><p>“Great purchase! My son's confidence has returned almost overnight as he now realises he will soon be entering his growth spurt and is estimated to be over 6 foot tall. He is now more determined than ever to be a professional goalkeeper. Thanks!”</p><cite>Neil, dad of an 11-year-old footballer</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mo.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Turns out my son is an early developer”</h4><p>“Very happy with this and learned a lot. Turns out my son is an early developer and plays as a defender. We now realise he is likely to be around 5 ft 7 when fully grown, so we have spoken to his coach about trialling midfield positions, and this now really excites him. Thanks.”</p><cite>Mo, dad of a 13-year-old centre back</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-paul.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Money well spent”</h4><p>“Money well spent! My son has been telling all of his friends about how tall he is predicted to be, and goes to sleep at a set bedtime each night as his growth report said this would help.”</p><cite>Paul, dad of a 7-year-old grassroots player</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mary.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“More confident than ever”</h4><p>“Glad we bought this for my grandson as a gift. His mum says he now takes his vitamin D every morning, as the report's NHS advice suggests, and he is more confident than ever with a ball at his feet.”</p><cite>Mary, grandmother of a 12-year-old winger</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article></div><p class="revs-hint">Swipe for more reviews &rarr;</p>
+  <div class="revs"><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“Scouts keep picking bigger players”</h3><blockquote><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">D</span><span><b>Dan</b><span>dad of a 9½-year-old</span></span></figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“I shared it with her coach”</h3><blockquote><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">S</span><span><b>Susan</b><span>mum of a 12-year-old elite player</span></span></figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“Confidence returned almost overnight”</h3><blockquote><p>“Great purchase! My son's confidence has returned almost overnight as he now realises he will soon be entering his growth spurt and is estimated to be over 6 foot tall. He is now more determined than ever to be a professional goalkeeper. Thanks!”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">N</span><span><b>Neil</b><span>dad of an 11-year-old footballer</span></span></figcaption></figure></div>
 </div></section>
 
 <section class="on-paper"><div class="wrap">
@@ -420,7 +526,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
 
 <div class="rule"></div>
 
-<section><div class="wrap split">
+<section><div class="wrap know">
   <div>
     <p class="eyebrow">What you'll know, and what you can do</p>
     <h2 style="margin-top:10px">Know where they are. <em>Know what to do next.</em></h2>
@@ -434,19 +540,20 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
     </ul>
     <p class="hint" style="margin-top:14px">An educational estimate. It doesn't predict selection or talent, diagnose anything, or replace your GP.</p>
   </div>
-  <div class="sample" aria-label="Sample report">
-    <span class="tag">Sample report · example child</span>
-    <h3>Sam, age 11½</h3>
-    <div class="stats">
-      <div><div class="k">Predicted adult</div><div class="v">181<small> cm</small></div></div>
-      <div><div class="k">Adult height now</div><div class="v">82<small>%</small></div></div>
-      <div><div class="k">Still to grow</div><div class="v">33<small> cm</small></div></div>
-    </div>
-    <div class="stage" aria-label="Growth stage">
-      <span class="on">Before spurt</span><span>Entering</span><span>In spurt</span><span>Past spurt</span>
-    </div>
-    <p>Sam is growing about on time for his age, like a typical 11½-year-old boy, with most of his growth spurt still ahead. 9 in 10 predictions like this land between 176 and 186 cm.</p>
+  </div></section>
+
+<section class="inside" id="inside"><div class="wrap">
+  <div class="inside-head">
+    <p class="eyebrow">Inside the Silver report</p>
+    <h2>Nine pages. <em>Real numbers.</em> One page for the coach.</h2>
+    <p class="inside-lede">These are real pages from a Silver report for an example child, Sam, 11½. Yours uses your child's own measurements and arrives as a PDF by email within minutes.</p>
   </div>
+  <div class="pages">
+    <figure class="pg pg1"><img src="/gw-media/gw-sample-p1.jpg" alt="Report cover: Sam's Growth Report, with contents from Your summary to Methods and references" width="600" height="849" loading="lazy"><figcaption><b>The cover and contents</b>Seven sections, written for parents, not scientists.</figcaption></figure>
+    <figure class="pg pg2"><img src="/gw-media/gw-sample-p2.jpg" alt="Growth summary page: predicted adult height 181 cm, 82% of adult height now, 33 cm still to grow, stage before the spurt" width="600" height="849" loading="lazy"><figcaption><b>Their growth summary</b>Predicted height with an honest range, growth stage and what it means for training.</figcaption></figure>
+    <figure class="pg pg3"><img src="/gw-media/gw-sample-p6.jpg" alt="For the coach page: a one-page player growth summary to hand to coaching staff" width="600" height="849" loading="lazy"><figcaption><b>The page for the coach</b>One page to hand over, so training fits their stage without you sounding like a pushy parent.</figcaption></figure>
+  </div>
+  <p class="inside-more"><a href="/growth-window-sample-report.pdf" target="_blank" rel="noopener">Open the full sample report (PDF)</a></p>
 </div></section>
 
 <section><div class="wrap">
@@ -454,7 +561,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
   <h2 style="margin-top:10px">Why not just use <em>the height formula?</em></h2>
   <div class="cmp-wrap"><table class="cmp">
     <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Parents'-height formula</th><th scope="col">Bone-age X-ray</th><th scope="col" class="gw">Growth Window Silver</th></tr></thead>
-    <tbody><tr><td>Cost</td><td>Free</td><td>Hospital, via a GP referral</td><td class="gw"><span class="js-p-silver">£99</span></td></tr><tr><td>Uses your child's own measurements</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>Predicted adult height</td><td><span class="y" aria-label="Yes">&#10003;</span><small>rough, &plusmn;8.5 cm</small></td><td><span class="y" aria-label="Yes">&#10003;</span><small>with a specialist</small></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>with an honest range</small></td></tr><tr><td>Shows where they are in the growth spurt</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>estimate</small></td></tr><tr><td>No X-ray, done at home in 5 minutes</td><td><span class="y" aria-label="Yes">&#10003;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A plan for this season</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A one-page summary for the coach</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A 12-month measuring plan</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr></tbody>
+    <tbody><tr><td>Cost</td><td>Free</td><td>Hospital, via a GP referral</td><td class="gw"><span class="js-p-silver">£45</span></td></tr><tr><td>Uses your child's own measurements</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>Predicted adult height</td><td><span class="y" aria-label="Yes">&#10003;</span><small>rough, &plusmn;8.5 cm</small></td><td><span class="y" aria-label="Yes">&#10003;</span><small>with a specialist</small></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>with an honest range</small></td></tr><tr><td>Shows where they are in the growth spurt</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="y" aria-label="Yes">&#10003;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span><small>estimate</small></td></tr><tr><td>No X-ray, done at home in 5 minutes</td><td><span class="y" aria-label="Yes">&#10003;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A plan for this season</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A one-page summary for the coach</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr><tr><td>A 12-month measuring plan</td><td><span class="n" aria-label="No">&#10007;</span></td><td><span class="n" aria-label="No">&#10007;</span></td><td class="gw"><span class="y" aria-label="Yes">&#10003;</span></td></tr></tbody>
   </table></div>
   <p class="cmp-note">The parents'-height formula only uses mum's and dad's heights, so it can't tell you when your child will grow. A bone-age X-ray is the most precise measure of maturity and the right route if a doctor is worried about your child's growth. Growth Window is an educational estimate, not a medical test: if you have concerns, speak to your GP.</p>
 </div></section>
@@ -478,10 +585,11 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
       <a class="alt-link js-choose js-showform" data-tier="basic" href="#order">Choose Basic and enter measurements now &rarr;</a>
     </div>
     <div class="tier best">
-      <span class="badge">Most complete</span>
+      <span class="badge">Most parents choose</span>
       <h3>Silver</h3>
-      <div class="amt"><span class="js-p-silver">£99</span><small>one report</small></div>
-      <p class="sum">An 9-page season report with a page for the coach and a 12-month measurement plan.</p>
+      <div class="amt"><span class="js-p-silver">£45</span><small>one report</small></div>
+      <p class="rise-note js-rise">Christmas price until 31 Dec · £69 from 1 January</p>
+      <p class="sum">A 9-page season report with a page for the coach and a 12-month measurement plan.</p>
       <ul>
         <li>Everything in Basic</li>
         <li>Growth explained: where your player sits and why it matters</li>
@@ -491,15 +599,14 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
         <li>A one-page summary to hand to the coach</li>
         <li>A 12-month measurement plan: when to measure again and how to work out growth speed</li>
       </ul>
-      <p class="bf-note js-bf" hidden>70% off: Silver is £45 until midnight on Christmas Eve (list price £150)</p>
       <p class="bf-note js-xmas" hidden>Christmas offer: buy Silver before Christmas and get a free Re-measure report in the spring (worth £19), to see how fast they're growing.</p>
       <a class="btn js-later" href="#order">Buy now, measure later</a>
       <p class="hint" style="margin:0">Pay now, add the measurements whenever you're ready. We email you a private link straight away.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Klarna</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
     </div>
   </div>
-  <div class="revs"><article class="rev"><div class="rev-img"><img src="/gw-media/review-dan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Scouts keep picking bigger players”</h4><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><cite>Dan, dad of a 9½-year-old</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-susan.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“I shared it with her coach”</h4><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><cite>Susan, mum of a 12-year-old elite player</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-neil.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Confidence returned almost overnight”</h4><p>“Great purchase! My son's confidence has returned almost overnight as he now realises he will soon be entering his growth spurt and is estimated to be over 6 foot tall. He is now more determined than ever to be a professional goalkeeper. Thanks!”</p><cite>Neil, dad of an 11-year-old footballer</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mo.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Turns out my son is an early developer”</h4><p>“Very happy with this and learned a lot. Turns out my son is an early developer and plays as a defender. We now realise he is likely to be around 5 ft 7 when fully grown, so we have spoken to his coach about trialling midfield positions, and this now really excites him. Thanks.”</p><cite>Mo, dad of a 13-year-old centre back</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-paul.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“Money well spent”</h4><p>“Money well spent! My son has been telling all of his friends about how tall he is predicted to be, and goes to sleep at a set bedtime each night as his growth report said this would help.”</p><cite>Paul, dad of a 7-year-old grassroots player</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article><article class="rev"><div class="rev-img"><img src="/gw-media/review-mary.jpg" alt="" width="600" height="600" loading="lazy"><span class="rev-q" aria-hidden="true">&rdquo;</span></div><div class="rev-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h4>“More confident than ever”</h4><p>“Glad we bought this for my grandson as a gift. His mum says he now takes his vitamin D every morning, as the report's NHS advice suggests, and he is more confident than ever with a ball at his feet.”</p><cite>Mary, grandmother of a 12-year-old winger</cite><small class="rev-model">Photo shows models. Review is from a real customer.</small></div></article></div><p class="revs-hint">Swipe for more reviews &rarr;</p>
+  <h3 class="revs-low-h">More from parents</h3><div class="revs revs-low"><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“Turns out my son is an early developer”</h3><blockquote><p>“Very happy with this and learned a lot. Turns out my son is an early developer and plays as a defender. We now realise he is likely to be around 5 ft 7 when fully grown, so we have spoken to his coach about trialling midfield positions, and this now really excites him. Thanks.”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">M</span><span><b>Mo</b><span>dad of a 13-year-old centre back</span></span></figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“Money well spent”</h3><blockquote><p>“Money well spent! My son has been telling all of his friends about how tall he is predicted to be, and goes to sleep at a set bedtime each night as his growth report said this would help.”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">P</span><span><b>Paul</b><span>dad of a 7-year-old grassroots player</span></span></figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3 class="rev-t">“More confident than ever”</h3><blockquote><p>“Glad we bought this for my grandson as a gift. His mum says he now takes his vitamin D every morning, as the report's NHS advice suggests, and he is more confident than ever with a ball at his feet.”</p></blockquote><figcaption><span class="rev-av" aria-hidden="true">M</span><span><b>Mary</b><span>grandmother of a 12-year-old winger</span></span></figcaption></figure></div>
   <p class="gift-line"><strong>Already had a report?</strong> Measure again and find out how fast they're growing, whether the spurt has started, and what to do next. <a href="growthwindow-remeasure">Get the Re-measure · £19</a></p>
-  <p class="gift-line"><strong>Buying for someone else?</strong> Give Silver as a gift. You get a printable gift card with a code straight away, and the parent adds the measurements when they redeem it. <a class="js-gift" href="#pricing">Buy a gift card · <span class="js-p-silver">£99</span></a></p>
+  <p class="gift-line"><strong>Buying for someone else?</strong> Give Silver as a gift. You get a printable gift card with a code straight away, and the parent adds the measurements when they redeem it.<span class="js-xmas" hidden> The card arrives by email instantly, so it's ready for Christmas morning.</span> <a class="js-gift" href="#pricing">Buy a gift card · <span class="js-p-silver">£45</span></a></p>
   <p class="gift-line"><strong>Clubs and academies:</strong> want growth and maturation screening for a whole squad or age group, with a summary for coaches and a report for every parent? <a href="mailto:david@silverbulletpro.com?subject=Growth%20Window%20for%20our%20club">Email us about squad screening</a></p>
 </div></section>
 
@@ -524,7 +631,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
     <div style="display:flex;flex-direction:column;gap:18px">
       <p class="eyebrow">Order</p>
       <h2>Get your <em>report</em></h2>
-      <div class="price" id="o-price">£99</div>
+      <div class="price" id="o-price">£45</div>
       <p class="ofine" id="o-desc"></p>
       <p class="ofine">One child per order. Pay securely on Stripe now, and we email you a private link straight away. Add the measurements whenever you're ready (you'll need a tape measure, scales and both biological parents' heights), and the report arrives within minutes.</p>
       <div class="have-code" id="have-code" hidden><strong>Your report code <span id="code-shown"></span> is ready.</strong> Fill in the measurements, keep Silver selected, and the code is applied at checkout so the total shows £0.</div>
@@ -539,7 +646,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
           <legend>Your report</legend>
           <div class="pick">
             <label for="t-basic"><input type="radio" name="tier" id="t-basic" value="basic"><span><b>Basic · <span class="js-p-basic" style="display:inline;font-size:inherit;color:inherit">£29</span></b><span>One-page snapshot</span></span></label>
-            <label for="t-silver"><input type="radio" name="tier" id="t-silver" value="silver" checked><span><b>Silver · <span class="js-p-silver" style="display:inline;font-size:inherit;color:inherit">£99</span></b><span>9-page season report</span></span></label>
+            <label for="t-silver"><input type="radio" name="tier" id="t-silver" value="silver" checked><span><b>Silver · <span class="js-p-silver" style="display:inline;font-size:inherit;color:inherit">£45</span></b><span>9-page season report</span></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -579,8 +686,8 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
         <label class="check" for="sure" id="sure-wrap" hidden><input id="sure" type="checkbox"><span id="sure-text">I've re-measured and these numbers are correct.</span></label>
         <label class="check" for="ok"><input id="ok" type="checkbox"><span>I'm the child's parent or guardian. I understand the report is a statistical estimate, not a medical assessment, and I've read the privacy note below.</span></label>
         <p class="errors" id="err" role="alert"></p>
-        <a class="btn" id="pay" role="link">Continue to payment · <span id="pay-price">£99</span></a>
-        <p class="fine">On the payment page you'll add your email and your child's first name. We never ask for a surname.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Klarna</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
+        <a class="btn" id="pay" role="link">Continue to payment · <span id="pay-price">£45</span></a>
+        <p class="fine">On the payment page you'll add your email and, if you like, your child's first name for the report. We never ask for a surname or a phone number.</p><p class="paytrust"><span class="g">&#10003; 14-day full refund</span><span class="p">Apple Pay</span><span class="p">Google Pay</span><span class="p">Klarna</span><span class="p">Card</span><span class="s">Secure checkout by Stripe</span></p>
       </form>
     </div>
   </div>
@@ -593,7 +700,7 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
   <details><summary>Don't academies already do this?</summary><p>Many do. Scottish and Premier League academies screen growth and maturation, but parents rarely get the numbers or an explanation. If your child is in an academy, this gives you your own copy and a second opinion to talk through with the coach. If they're not, it's the same type of check most grassroots players never get.</p></details>
   <details><summary>Will it tell me if my child will make it?</summary><p>No. Height and maturity are one part of the picture, and plenty of top players were late developers. The report helps you understand why your child might look ahead of or behind teammates right now, and what is likely to change.</p></details>
   <details><summary>Is this medical advice?</summary><p>No. It is an educational estimate. If your child has ongoing pain, very fast or very slow growth, or a medical condition affecting growth, speak to your GP.</p></details>
-  <details><summary>How often should I re-measure?</summary><p>Every four to six months during the growth years. How fast your child is growing tells you more than any single measurement. When you measure again, a <a href="growthwindow-remeasure">£19 Re-measure report</a> works out growth speed, shows whether the spurt has started, peaked or is slowing, updates the prediction and gives you a plan for the next few months.</p></details>
+  <details><summary>How often should I re-measure?</summary><p>Every four to six months during the growth years. How fast your child is growing tells you more than any single measurement. When you measure again, a <a href="growthwindow-remeasure">£19 Re-measure report</a> works out growth speed, shows whether the spurt has started, peaked or is slowing, updates the prediction and gives you a plan for the next few months. Keep your PDF: it has the height and date you need. We delete measurements 30 days after sending your report, so when you re-measure you simply enter the previous height and date from your first report.</p></details>
   <details><summary>What if I'm not happy?</summary><p>If the report isn't what you expected, reply to the email within 14 days and we'll refund you in full.</p></details>
   <details id="privacy"><summary>Privacy note</summary><p>We collect your email address, your child's first name, sex, age, height and weight, and both parents' heights, only to produce and send this report. Payment is handled by Stripe; we never see your card details. We store your order securely in the UK to send your report. We don't share your data. If you sign up for the 10% off code, we use your email address only to send the code and a few short Growth Window emails, and you can unsubscribe with one click. We delete your child's measurements 30 days after sending. You can ask us to delete them sooner at any time. To ask about or delete your data, email <span class="js-email"></span>.</p></details>
 </div></section>
@@ -610,18 +717,22 @@ gift:'A Christmas gift that <em>helps them grow.</em>'};var h=document.getElemen
 /* ===== CONFIG: edit these four lines ===== */
 const CONFIG = {
   STRIPE_LINKS: {
-    basic: "https://buy.stripe.com/9B65kDgMifVscfR7PD7ss0b",   // Basic £29 Payment Link
-    silver: "https://buy.stripe.com/4gM7sLbrY38GbbN1rf7ss0a"   // Silver £99 Payment Link
+    basic: "https://buy.stripe.com/9B65kDgMifVscfR7PD7ss0b",   // Basic £29
+    silver: "https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z"   // Silver £45
   },
-  PRICES: { basic: "£29", silver: "£99" },
-  GIFT_LINK: "https://buy.stripe.com/4gMfZh67E4cK0x97PD7ss0c",  // Silver gift card Payment Link
-  LATER_LINK: "https://buy.stripe.com/8x2aEXdA69x45Rt4Dr7ss0j",  // Silver: buy now, measure later
-  /* 70% off sale links (£45 flat, Growth Window product image, no promo box). Used until midnight 24 Dec. */
-  SALE: { silver: "https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z", later: "https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y", gift: "https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A" },
+  REDEEM_LINK: "https://buy.stripe.com/4gM7sLbrY38GbbN1rf7ss0a", // Silver link that accepts gift and prize codes (GW-XXXX-XXXX)
+  PRICES: { basic: "£29", silver: "£45" },
+  GIFT_LINK: "https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A",  // Silver gift card £45
+  LATER_LINK: "https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y",  // Silver £45: buy now, measure later
+  /* Price rise: from 1 Jan 2027 Silver is £69. Real deadline: these links take over automatically. */
+  JAN: { from: "2027-01-01T00:00:00Z", price: "£69", silver: "https://buy.stripe.com/5kQeVd53A8t0gw73zn7ss0K", later: "https://buy.stripe.com/4gM8wP8fM38G2Fhfi57ss0L", gift: "https://buy.stripe.com/5kQ8wPanU10ybbN9XL7ss0M" },
   CONTACT_EMAIL: "david@silverbulletpro.com",
   BUSINESS_NAME: "Growth Window"
 };
 /* ========================================= */
+const RISEN = Date.now() >= Date.parse(CONFIG.JAN.from);
+if (RISEN) { CONFIG.PRICES.silver = CONFIG.JAN.price; CONFIG.STRIPE_LINKS.silver = CONFIG.JAN.silver; CONFIG.LATER_LINK = CONFIG.JAN.later; CONFIG.GIFT_LINK = CONFIG.JAN.gift; }
+document.querySelectorAll('.js-rise').forEach(e => e.hidden = RISEN);
 
 const $ = id => document.getElementById(id);
 /* Email sign-up 10% off: set by the pop-up, or by ?offer=EXTRA10 in our emails */
@@ -629,7 +740,6 @@ function gwExtra(){ try { return localStorage.getItem('gwExtra10') === '1'; } ca
 try { if ((new URLSearchParams(location.search).get('offer') || '').toUpperCase() === 'EXTRA10') localStorage.setItem('gwExtra10', '1'); } catch (e) {}
 function gwApplyExtra(){
   if (!gwExtra()) return;
-  if (typeof SALE_ON !== 'undefined' && SALE_ON) return; /* sale links are already £45 and take no codes */
   document.querySelectorAll('.js-x10').forEach(e => e.hidden = false);
   document.querySelectorAll('a.js-later, a.js-gift').forEach(a => { try { const u = new URL(a.href); if (/buy\.stripe\.com/.test(u.host) && !u.searchParams.get('prefilled_promo_code')) { u.searchParams.set('prefilled_promo_code', 'EXTRA10'); a.href = u.toString(); } } catch (e) {} });
 }
@@ -638,11 +748,10 @@ const configured = okLink(CONFIG.STRIPE_LINKS.basic) && okLink(CONFIG.STRIPE_LIN
 $('setup').hidden = configured;
 document.querySelectorAll('.js-p-basic, .js-from').forEach(e => e.textContent = CONFIG.PRICES.basic);
 document.querySelectorAll('.js-p-silver').forEach(e => e.textContent = CONFIG.PRICES.silver);
-const SALE_ON = Date.now() < Date.parse('2026-12-25T00:00:00Z');
-document.querySelectorAll('.js-gift').forEach(a => { if (okLink(CONFIG.GIFT_LINK)) a.href = SALE_ON ? CONFIG.SALE.gift : CONFIG.GIFT_LINK; });
+document.querySelectorAll('.js-gift').forEach(a => { if (okLink(CONFIG.GIFT_LINK)) a.href = CONFIG.GIFT_LINK; });
 /* Christmas offer copy shows from 1 December until the end of 24 December */
 document.querySelectorAll('.js-xmas').forEach(e => e.hidden = !(Date.now() >= Date.parse('2026-12-01T00:00:00Z') && Date.now() < Date.parse('2026-12-25T00:00:00Z')));
-document.querySelectorAll('.js-later').forEach(a => { if (okLink(CONFIG.LATER_LINK)) a.href = SALE_ON ? CONFIG.SALE.later : CONFIG.LATER_LINK; });
+document.querySelectorAll('.js-later').forEach(a => { if (okLink(CONFIG.LATER_LINK)) a.href = CONFIG.LATER_LINK; });
 /* Arriving from the 'measure later' email: ?code=GW-XXXX-XXXX is applied at checkout */
 const PROMO = (() => { try { const c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase(); return /^GW-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c) ? c : ''; } catch (e) { return ''; } })();
 const showForm = () => { const w = $('fwrap'); if (w) w.hidden = false; };
@@ -818,11 +927,9 @@ function update(){
   const pay = $('pay');
   document.querySelectorAll('#f [aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
   if (!errs.length && configured) {
-    const u = new URL(tier() === 'silver' && SALE_ON && !PROMO ? CONFIG.SALE.silver : CONFIG.STRIPE_LINKS[tier()]);
+    const u = new URL(PROMO && tier() === 'silver' ? CONFIG.REDEEM_LINK : CONFIG.STRIPE_LINKS[tier()]);
     u.searchParams.set('client_reference_id', code);
     if (PROMO && tier() === 'silver') u.searchParams.set('prefilled_promo_code', PROMO);
-    else if (tier() === 'silver' && Date.now() < Date.parse('2026-12-01T00:00:00Z')) u.searchParams.set('prefilled_promo_code', '40OFF'); /* Black Friday: code pre-applied */
-    else if (tier() === 'silver' && SALE_ON) { /* sale link is already £45 flat, no code needed */ }
     else if (gwExtra()) u.searchParams.set('prefilled_promo_code', 'EXTRA10'); /* email sign-up: 10% off */
     pay.href = u.toString();
   } else {
@@ -852,14 +959,7 @@ update();
 </script>
 
 
-<div class="gw-sticky" id="gw-sticky"><a class="btn" href="#pricing" id="gw-sticky-btn">Get the report · from £29</a></div>
-<div class="gw-sheet" id="gw-sheet" role="dialog" aria-labelledby="gw-sheet-h" aria-hidden="true">
-  <button class="x" id="gw-sheet-x" aria-label="Close">&times;</button>
-  <h3 id="gw-sheet-h">Silver is 70% off until Christmas</h3>
-  <p>The full 9-page Silver report is <strong>£45 instead of £150</strong> until midnight on Christmas Eve, and Christmas orders still get a free spring Re-measure. Buy now and add the measurements whenever you're ready.</p>
-  <div class="cd" id="gw-sheet-cd"></div>
-  <a class="btn js-later" href="#order" style="margin-top:12px">Get Silver for £45</a>
-</div>
+<div class="gw-sticky" id="gw-sticky"><a class="btn" href="#pricing" id="gw-sticky-btn">Buy now, measure later · £45</a></div>
 <div class="gw-sheet gw-email" id="gw-email" role="dialog" aria-labelledby="gw-email-h" aria-hidden="true">
   <button class="x" id="gw-email-x" aria-label="Close">&times;</button>
   <div id="gw-email-ask">
@@ -881,32 +981,10 @@ update();
 </div>
 <script>
 (function(){
-  var END=Date.parse('2026-12-25T00:00:00Z'), bf=function(){return Date.now()<END};
-  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-  /* Black Friday prices on the Silver card and order form */
-  if(bf()){
-    document.querySelectorAll('.js-p-silver').forEach(function(e){e.innerHTML=e.closest('.tier.best')?'<span class="was">£150</span>£45':'£45 <s style="opacity:.6">£150</s>'});
-    document.querySelectorAll('.js-bf').forEach(function(e){e.hidden=false});
-    var fix=function(){var silver=document.getElementById('t-silver');if(silver&&silver.checked){['o-price','pay-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='£45'})}};
-    fix();['t-basic','t-silver'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){setTimeout(fix,0)})});
-    document.querySelectorAll('.js-choose').forEach(function(a){a.addEventListener('click',function(){setTimeout(fix,0)})});
-  }
   /* Sticky bar: hidden while pricing or order is on screen */
   var bar=document.getElementById('gw-sticky'), btn=document.getElementById('gw-sticky-btn');
-  btn.textContent=bf()?'Buy now, measure later · £45':'Buy now, measure later · £99';var lsrc=document.querySelector('.tier .js-later');if(lsrc)btn.href=lsrc.href;
+  btn.textContent='Buy now, measure later · '+CONFIG.PRICES.silver;var lsrc=document.querySelector('.tier .js-later');if(lsrc)btn.href=lsrc.href;
   if('IntersectionObserver' in window){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});bar.classList.toggle('hide',!!(vis.pricing||vis.order))},{threshold:0.15});['pricing','order'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
-  /* Slide-up: Black Friday only, once per visit, at half-way scroll or when leaving */
-  var sheet=document.getElementById('gw-sheet'),cd=document.getElementById('gw-sheet-cd'),shown=false,t;
-  function tick(){var ms=END-Date.now();if(ms<=0){close();return}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);cd.textContent='Ends in '+(d?d+'d ':'')+h+'h '+m+'m '+s+'s'}
-  function open(){if(shown||!bf()||ss('gwSheet'))return;shown=true;ss('gwSheet','1');tick();t=setInterval(tick,1000);sheet.classList.add('open');sheet.setAttribute('aria-hidden','false')}
-  function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');clearInterval(t)}
-  var src=document.querySelector('.tier .js-later');if(src)sheet.querySelector('.js-later').href=src.href;
-  document.getElementById('gw-sheet-x').addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  if(bf()){
-    window.addEventListener('scroll',function(){var d=document.documentElement;if((scrollY+innerHeight)/d.scrollHeight>0.5)open()},{passive:true});
-    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
-  }
 })();
 </script>
 <script>
@@ -918,8 +996,7 @@ update();
   function open(){
     if(shown||gwExtra()||hasGiftCode||ss('gwEmail'))return;
     var a=document.activeElement; if(a&&a.closest&&a.closest('#f'))return; /* not while filling in the order form */
-    var bf=document.getElementById('gw-sheet'); if(bf&&bf.classList.contains('open'))return;
-    shown=true;ss('gwEmail','1');sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
+        shown=true;ss('gwEmail','1');sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
   }
   function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true')}
   document.getElementById('gw-email-x').addEventListener('click',close);
@@ -946,71 +1023,6 @@ update();
 })();
 </script>
 
-<!-- Extra 10% off at checkout (TOTAL10, ends 24 Dec) -->
-<style>
-.x15{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(10,14,30,.62);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.x15.open{opacity:1;visibility:visible}
-.x15-on .gw-sticky,.x15-on #sticky{display:none!important}
-.x15-card{position:relative;width:100%;max-width:420px;background:#0E1630;color:#ffffff;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 30px 70px -25px #000c;font-family:inherit}
-.x15-tag{display:inline-block;background:#FFC629;color:#0E1630;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.x15 h2{margin:0 0 8px;font-size:1.7rem;line-height:1.15;color:#ffffff}
-.x15 p{margin:0 0 14px;color:#B9C2DA;font-size:.98rem;line-height:1.5}
-.x15-price{font-size:2.4rem;font-weight:800;margin:6px 0 2px;color:#ffffff}
-.x15-price s{font-size:1.2rem;font-weight:500;opacity:.55;margin-right:8px}
-.x15-save{font-size:.92rem;color:#B9C2DA;margin-bottom:18px}
-.x15-go{display:block;width:100%;border:0;border-radius:999px;padding:17px 20px;font-weight:800;font-size:1.08rem;cursor:pointer;background:#FFC629;color:#0E1630;text-decoration:none}
-.x15-no{display:inline-block;margin-top:14px;background:none;border:0;color:#B9C2DA;text-decoration:underline;font-size:.9rem;cursor:pointer}
-.x15-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:#B9C2DA;font-size:1.6rem;cursor:pointer}
-.x15-fine{font-size:.78rem;color:#B9C2DA;margin:14px 0 0;opacity:.85}
-</style>
-<div class="x15" id="x15" role="dialog" aria-modal="true" aria-labelledby="x15-h" aria-hidden="true">
-  <div class="x15-card">
-    <button class="x15-x" type="button" id="x15-x" aria-label="Close">&times;</button>
-    <span class="x15-tag">Christmas bonus</span>
-    <h2 id="x15-h">Take an extra 10% off</h2>
-    <p>On top of the Christmas price. We'll apply code <b>TOTAL10</b> for you on the next page.</p>
-    <div class="x15-price" id="x15-price"></div>
-    <div class="x15-save" id="x15-save"></div>
-    <a class="x15-go" id="x15-go" href="#">Claim my extra 10% off &rarr;</a>
-    <button class="x15-no" type="button" id="x15-no">No thanks, continue without it</button>
-    <p class="x15-fine">Extra 10% ends at midnight on 24 December. Secure checkout by Stripe.</p>
-  </div>
-</div>
-<script>
-(function(){
-  var END = Date.parse('2026-12-25T00:00:00Z');
-  if (Date.now() >= END) return;
-  var ALLOWED = ["https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z","https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y","https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A"]; /* checkout links TOTAL10 works on, with their price in each currency (pence/cents) */
-  var PRICES = {"https://buy.stripe.com/4gM6oHcw2cJg7ZB8TH7ss0z":{"GBP":4500},"https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y":{"GBP":4500},"https://buy.stripe.com/fZu3cveEa10y6Vxb1P7ss0A":{"GBP":4500}};
-  var m = document.getElementById('x15'), go = document.getElementById('x15-go'), plain = '', lastFocus = null;
-  function base(h){ try { var u = new URL(h, location.href); return u.host === 'buy.stripe.com' ? 'https://buy.stripe.com' + u.pathname : ''; } catch(e) { return ''; } }
-  function money(p, cur){ var s = cur === 'USD' ? '$' : '\u00a3'; return s + (p % 100 ? (p/100).toFixed(2) : String(p/100)); }
-  function open(href){
-    var b = base(href), price = PRICES[b]; if (!price) return false;
-    var cur = (window.PAGE_CUR === 'USD' && price.USD) ? 'USD' : 'GBP';
-    var full = price[cur], off = Math.round(full * 0.10), now = full - off;
-    document.getElementById('x15-price').innerHTML = '<s>' + money(full, cur) + '</s>' + money(now, cur);
-    document.getElementById('x15-save').textContent = 'You save another ' + money(off, cur);
-    plain = href;
-    var u = new URL(href); u.searchParams.set('prefilled_promo_code', 'TOTAL10'); go.href = u.toString();
-    lastFocus = document.activeElement; document.documentElement.classList.add('x15-on'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); go.focus();
-    try { if (window.fbq) fbq('trackCustom', 'Offer10Shown', { brand: 'growth_window' }); } catch(e) {}
-    return true;
-  }
-  function close(){ document.documentElement.classList.remove('x15-on'); m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.closest('#x15')) return;
-    var h = a.getAttribute('href') || '';
-    if (!/buy\.stripe\.com/.test(h) || /prefilled_promo_code=/.test(h)) return;
-    if (ALLOWED.indexOf(base(h)) < 0) return;
-    if (open(a.href)) { e.preventDefault(); }
-  });
-  document.getElementById('x15-no').addEventListener('click', function(){ if (plain) location.href = plain; });
-  document.getElementById('x15-x').addEventListener('click', close);
-  m.addEventListener('click', function(e){ if (e.target === m) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('open')) close(); });
-})();
-</script>
+
 </body>
 </html>
