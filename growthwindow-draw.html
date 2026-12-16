@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Win 1 of 10 free Growth Window reports – free draw</title>
+<meta name="description" content="Free draw for parents of young footballers born 2010 to 2017. 10 players picked at random get a free Growth Window report: predicted adult height, growth stage and growth-related injury risk.">
+<meta property="og:title" content="10 free Growth Window reports: free draw for young footballers">
+<meta property="og:image" content="https://silverbulletpro.com/gw-media/gw-draw-poster.jpg">
+<link rel="icon" href="gw-favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#F4F6FA;--paper:#fff;--ink:#0B1A33;--muted:#4D5A70;--line:#DCE2EC;--navy:#0D2041;--navy-2:#16305C;--gold:#FFC629;--cream:#FFF6D6;--err:#B3261E;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+.top{background:#000;text-align:center;padding:13px 0}
+.top a{font:italic 900 26px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none}
+.top a span{color:var(--gold)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 36px}
+h1,h2{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.95;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(40px,10vw,54px)} h2{font-size:clamp(32px,8vw,40px)}
+h1 em,h2 em{font-style:inherit;color:var(--navy);background:linear-gradient(transparent 60%,var(--gold) 60%);padding:0 .06em}
+p{margin:0 0 1em}
+.muted{color:var(--muted)} .small{font-size:.84rem;color:var(--muted);line-height:1.5}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font:italic 800 18px/1 var(--display);text-transform:uppercase;padding:5px 11px 3px;border-radius:4px;margin:0 0 12px}
+.card{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px -30px #0D204166,0 0 0 1px var(--line)}
+.pad{padding:22px 20px 24px}
+.art{position:relative}
+.art img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.art .cap{position:absolute;right:8px;bottom:8px;background:#0D2041cc;color:#fff;font-size:11px;padding:3px 7px;border-radius:4px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--navy);font:italic 900 24px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:16px 20px;border-radius:12px;border:0;cursor:pointer;min-height:58px}
+.btn:hover{filter:brightness(1.04)}
+.btn[disabled]{opacity:.7;cursor:wait}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,.seg button:focus-visible,.back:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.ticks{list-style:none;padding:0;margin:14px 0 20px}
+.ticks li{position:relative;padding-left:32px;margin:0 0 9px}
+.ticks li::before{content:"✓";position:absolute;left:0;top:.05em;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold);font:900 13px/22px var(--body);text-align:center}
+.stars{text-align:center;margin:14px 0 0;font-weight:700;font-size:.85rem;color:var(--muted)}
+.stars b{color:#E2AE3D;letter-spacing:2px;font-size:1.05rem}
+/* questions */
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.prog .track{flex:1;height:8px;border-radius:8px;background:#E6EAF2;overflow:hidden}
+.prog .fill{height:100%;background:var(--navy);width:0;transition:width .3s ease}
+.lead-q{font-weight:700;color:var(--muted);margin:0 0 6px;font-size:.95rem}
+.q{font:italic 800 clamp(28px,7.4vw,34px)/1.02 var(--display);text-transform:none;margin:0 0 18px;color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:15px 16px;font:700 1.02rem/1.2 var(--body);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--navy);background:#fff}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);flex:none;background:#fff}
+.opt.sel{border-color:var(--navy);background:var(--cream)}
+.opt.sel .dot{background:var(--navy);box-shadow:inset 0 0 0 4px #fff}
+.back{background:none;border:0;color:var(--muted);font:600 .92rem var(--body);padding:14px 0 0;cursor:pointer;text-decoration:underline}
+/* gate */
+label{display:block;font-weight:800;font-size:.92rem;margin:0 0 6px}
+label span{font-weight:600;color:var(--muted)}
+input[type=email],input[type=number]{width:100%;font:400 1.05rem var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
+input:focus{border-color:var(--navy)}
+.hbox{background:var(--bg);border-radius:14px;padding:16px 14px 4px;margin:4px 0 16px}
+.hbox h3{font:italic 800 22px/1 var(--display);text-transform:uppercase;margin:0 0 4px;color:var(--navy)}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.seg button{background:#fff;border:0;padding:9px 16px;font:700 .95rem var(--body);color:var(--navy);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ftin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{background:#FBEDEC;color:var(--err);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.92rem;margin:0 0 14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* result */
+.score{background:var(--navy);color:#fff;border-radius:16px;padding:20px 18px 18px;margin:0 0 16px}
+.score .lab{font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.score .num{font:italic 900 64px/1 var(--display);margin:8px 0 2px}
+.score .num small{font-size:22px;color:#B6C2D8}
+.score .band{font-weight:800;font-size:1.1rem;margin:0 0 14px}
+.scale{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#B9D4A8 0 27%,#FFE08A 27% 60%,#F6B98E 60% 100%)}
+.scale i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--gold);transform:translate(-50%,-50%)}
+.scale-l{display:grid;grid-template-columns:27% 33% 40%;margin-top:9px;font-size:.74rem;line-height:1.25;color:#B6C2D8}
+.scale-l span:nth-child(2){text-align:center} .scale-l span:last-child{text-align:right}
+.score .key{margin:12px 0 0;font-size:.84rem;color:#D5DDEA;line-height:1.45}
+.height{background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:16px 16px 12px;margin:0 0 16px}
+.height .lab{font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.height .big{font:italic 900 44px/1 var(--display);color:var(--navy);margin:6px 0 4px}
+.height .big small{font-size:22px}
+.tip{background:var(--bg);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 10px}
+.tip strong{display:block;margin-bottom:3px;color:var(--navy)}
+.plan{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:14px;margin:16px 0}
+.plan img{width:78px;border-radius:6px;flex:none;box-shadow:0 8px 18px -8px #0D204188}
+.plan p{margin:0;font-size:.95rem}
+.foot{max-width:560px;margin:0 auto;padding:0 18px 36px;text-align:center}
+.foot a{color:inherit}
+
+select{width:100%;font:400 1.05rem var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
+input[type=text]{width:100%;font:400 1.05rem var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem;margin:4px 0 16px}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.facts div{background:var(--navy);color:#fff;border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.3}
+.facts b{display:block;font:italic 900 22px/1 var(--display);color:var(--gold);text-transform:uppercase}
+.terms{font-size:.85rem;color:var(--muted);line-height:1.5}
+.terms ol{padding-left:18px}
+.terms li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="top"><a href="growthwindow">Growth <span>Window</span></a></div>
+<main>
+  <section id="s-form" class="card">
+    <div class="pad">
+      <div class="tag">Free draw · 10 places</div>
+      <h1>10 free <em>Growth Window</em> reports</h1>
+      <p class="muted">For young footballers born 2010 to 2017. We'll pick 10 players at random to get a free Silver report, worth £45.</p>
+      <ul class="ticks">
+        <li>Predicted adult height, with an honest range</li>
+        <li>Where they are in the growth spurt: early, on time or late</li>
+        <li>Growth-related injury risk (sore knees, heels, back) and what helps</li>
+        <li>A one-page summary to share with their coach</li>
+      </ul>
+      <div class="facts">
+        <div><b>Sun 21 Dec</b>Entries close 23:59</div>
+        <div><b>Mon 22 Dec</b>10 winners drawn and emailed</div>
+      </div>
+      <form id="f" novalidate>
+        <div class="err" id="err" hidden role="alert"></div>
+        <label for="pname">Your first name</label>
+        <input type="text" id="pname" autocomplete="given-name" maxlength="80" required>
+        <label for="email">Email address</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" required>
+        <label for="year">Your child was born in</label>
+        <select id="year" required><option value="">Choose a year</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option></select>
+        <label>Your child is a</label>
+        <div class="seg" role="group" aria-label="Your child is a"><button type="button" data-sex="boy" aria-pressed="false">Boy</button><button type="button" data-sex="girl" aria-pressed="false">Girl</button></div>
+        <label for="club">Current club and team <span>(optional)</span></label>
+        <input type="text" id="club" maxlength="100" placeholder="e.g. Celtic 2017s">
+        <label for="pos">Position <span>(optional)</span></label>
+        <input type="text" id="pos" maxlength="40" placeholder="e.g. Centre back">
+        <label class="check"><input type="checkbox" id="mkt"><span id="mkt-text">Also send me growth tips and offers by email, including a discount if we're not picked. Unsubscribe any time.</span></label>
+        <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="go" type="submit">Enter the draw <span aria-hidden="true">&rarr;</span></button>
+        <p class="small" style="margin:12px 0 0">Free to enter, no purchase needed. One entry per child. By entering you agree to the <a href="#terms">terms below</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="s-done" class="card" hidden>
+    <div class="pad">
+      <div class="tag">You're in</div>
+      <h2 tabindex="-1" id="done-h">Good luck!</h2>
+      <p>We've emailed a confirmation to <b id="done-email"></b>. We'll draw 10 players at random on Monday 22 December and email the winners that day.</p>
+      <p class="muted">Know another football parent? Share this page with them, or with your team's WhatsApp group.</p>
+      <button class="btn" id="share" type="button">Share with another parent <span aria-hidden="true">&rarr;</span></button>
+      <p class="small" style="margin:14px 0 0">Can't wait? <a href="heightquiz">Take the free 2-minute Height Quiz</a> while you wait.</p>
+    </div>
+  </section>
+
+  <section class="card" id="terms" style="margin-top:18px">
+    <div class="pad terms">
+      <h2 style="font-size:28px">Draw terms</h2>
+      <ol>
+        <li>The promoter is Growth Window, run by Oakbank Innovations Ltd (trading as Rest &amp; Growth). Contact: david@silverbulletpro.com.</li>
+        <li>Open to parents or guardians in the UK, entering for a child born between 2010 and 2017. Entries must be made by an adult (18+). One entry per child.</li>
+        <li>Free to enter. No purchase is needed, and entering does not affect any purchase.</li>
+        <li>Entries open now and close at 23:59 UK time on Sunday 21 December 2026. Late entries are not counted.</li>
+        <li>On Monday 22 December 2026, 10 entries will be picked at random by computer from all valid entries. Winners are emailed that day and have until 23:59 on Wednesday 31 December 2026 to reply. If a winner doesn't reply, another entry is drawn at random.</li>
+        <li>The prize is one free Growth Window Silver report per winning child (current price £45), redeemed with a single-use code. There is no cash alternative and the prize cannot be transferred.</li>
+        <li>The report is a statistical estimate for educational use. It is not a medical assessment or diagnosis. If you're worried about your child's growth or pain, speak to your GP.</li>
+        <li>We may ask winners for an honest review. Reviewing is optional and does not affect the prize. Any review we publish will say the report was received free.</li>
+        <li>We use your details to run this draw and contact winners. We only send tips and offers if you ticked the box. We never sell your details. See our <a href="privacy.html">privacy policy</a>.</li>
+        <li>This draw is not sponsored, endorsed or run by Instagram, Facebook or Meta.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<p class="foot small">Growth Window reports are statistical estimates for educational use, not medical advice.<br>Growth Window · Rest &amp; Growth · <a href="privacy.html">Privacy</a></p>
+<script>
+(function(){
+  var API = "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/gw-draw";
+  var PIXEL = "1146818871328119";
+  var qs = new URLSearchParams(location.search), camp = qs.get('utm_campaign') || qs.get('utm_source') || '';
+  var sex = null;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL); fbq('track', 'PageView');
+  var track = function(){ try { fbq.apply(null, arguments); } catch(e){} };
+  var $ = function(id){ return document.getElementById(id); };
+  if (Date.now() >= Date.parse('2026-12-22T00:00:00Z')) {
+    $('f').innerHTML = '<p class="err" style="display:block">This draw has now closed. Thanks to everyone who entered. Winners have been emailed.</p><a class="btn" href="growthwindow">See the Growth Window report &rarr;</a>';
+  }
+  document.querySelectorAll('[data-sex]').forEach(function(b){ b.addEventListener('click', function(){
+    sex = b.dataset.sex; document.querySelectorAll('[data-sex]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+  function fail(msg, el){ $('err').textContent = msg; $('err').hidden = false; (el || $('err')).focus && (el || $('err')).focus(); window.scrollTo(0, $('err').getBoundingClientRect().top + scrollY - 80); }
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault(); $('err').hidden = true;
+    var name = $('pname').value.trim(), email = $('email').value.trim(), year = $('year').value;
+    if (!name) return fail('Please add your first name.', $('pname'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please check your email address.', $('email'));
+    if (!year) return fail("Please choose your child's birth year.", $('year'));
+    if (!sex) return fail('Please choose boy or girl.');
+    var go = $('go'); go.disabled = true; go.textContent = 'Entering…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      parent_name: name, email: email, birth_year: Number(year), child_sex: sex, club: $('club').value, position: $('pos').value,
+      marketing_consent: $('mkt').checked, consent_text: $('mkt').checked ? $('mkt-text').textContent : 'Draw entry only', utm_campaign: camp, website: $('web').value }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
+      .then(function(){
+        track('track', 'Lead', { content_name: 'free-draw' });
+        $('done-email').textContent = email;
+        $('s-form').hidden = true; $('s-done').hidden = false; window.scrollTo(0,0); $('done-h').focus();
+      })
+      .catch(function(x){ fail(x.message); go.disabled = false; go.innerHTML = 'Enter the draw <span aria-hidden="true">&rarr;</span>'; });
+  });
+  $('share').addEventListener('click', function(){
+    var url = 'https://silverbulletpro.com/growthwindow-draw?utm_source=share', text = '10 free Growth Window reports for young footballers (born 2010 to 2017). Free draw, closes Sunday 21 December.';
+    if (navigator.share) navigator.share({ title: 'Free Growth Window draw', text: text, url: url }).catch(function(){});
+    else location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+  });
+})();
+</script>
+</body>
+</html>
