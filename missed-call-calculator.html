@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much are missed calls costing your business? | INSTANT by SilverBullet Pro</title>
+<meta name="description" content="Free 30-second calculator for UK tradespeople: see what unanswered calls could be costing you each month, and what one recovered job pays for.">
+<link rel="icon" href="instant-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="instant-favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="instant-apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF7DF;--cream2:#FFFCF6;--ink:#002C17;--green:#007E40;--yellow:#FFCC2F;--muted:#3E5B49;--line:rgba(0,44,23,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.top{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 12px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 8px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--cream2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:0 0 8px}
+.trades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.trades button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.trades button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.val{font-weight:800;font-size:20px;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);margin:4px 0 18px}
+.result{background:var(--ink);color:#fff;border-radius:16px;padding:22px;text-align:center}
+.result .lbl{font-size:13px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.result .big{font-size:56px;text-shadow:0 0 24px rgba(255,204,47,.35);font-weight:800;color:var(--yellow);line-height:1.1;margin:6px 0}
+.result .per{font-size:14px;opacity:.85}
+.pay{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:15px}
+.cta{position:relative;display:block;text-align:center;background:linear-gradient(180deg,#FFE066 0%,#FFCC2F 55%,#F5B800 100%);color:var(--ink);font-weight:800;text-decoration:none;border-radius:14px;padding:18px 16px;margin-top:18px;font-size:20px;letter-spacing:.2px;border:2px solid #FFF3B0;box-shadow:0 7px 0 #B98900,0 14px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.65);transition:transform .12s ease,box-shadow .12s ease;animation:ctaPulse 2.2s ease-in-out infinite;overflow:hidden}
+.cta small{display:block;font-weight:600;font-size:13px;margin-top:3px}
+.cta::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:ctaShine 3.2s ease-in-out infinite}
+.cta:hover{transform:translateY(-2px);box-shadow:0 9px 0 #B98900,0 18px 28px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.65)}
+.cta:active{transform:translateY(6px);box-shadow:0 1px 0 #B98900,0 4px 8px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5);animation:none}
+@keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 7px 0 #B98900,0 14px 22px rgba(0,0,0,.35),0 0 0 0 rgba(255,204,47,.6),inset 0 2px 0 rgba(255,255,255,.65)}50%{transform:scale(1.03);box-shadow:0 7px 0 #B98900,0 14px 22px rgba(0,0,0,.35),0 0 0 14px rgba(255,204,47,0),inset 0 2px 0 rgba(255,255,255,.65)}}
+@keyframes ctaShine{0%,55%{left:-70%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.cta,.cta::before{animation:none}}
+.fine{font-size:12px;color:var(--muted);margin:10px 0 0}
+.how{font-size:15px}
+.how ol{padding-left:20px;margin:8px 0 0}
+.mail input[type=text],.mail input[type=email]{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px}
+.mail button{font:inherit;font-weight:800;width:100%;border:0;background:var(--green);color:#fff;border-radius:10px;padding:13px;cursor:pointer}
+.mail .ok{color:var(--green);font-weight:600}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30px}
+</style>
+</head>
+<body>
+<div class="top">Free 30-second calculator · 7-day free trial · 30-day money-back guarantee</div>
+<div class="wrap">
+  <h1>How much are your missed calls costing you?</h1>
+  <p class="sub">You can't answer the phone on a roof or under a sink. Most callers don't leave a message. They ring the next firm. Work out what that could be costing you.</p>
+
+  <div class="card">
+    <label>Your trade</label>
+    <div class="trades" id="trades"></div>
+
+    <div class="row"><label for="calls" style="margin:0">Calls you miss per week</label><span class="val" id="callsV">8</span></div>
+    <input type="range" id="calls" min="1" max="40" value="8">
+
+    <div class="row"><label for="job" style="margin:0">Average job value</label><span class="val" id="jobV">£2,500</span></div>
+    <input type="range" id="job" min="50" max="20000" step="50" value="2500">
+  </div>
+
+  <div class="result" id="result">
+    <div class="lbl">Work you could be losing every year</div>
+    <div class="big" id="lossY">£0</div>
+    <div class="per">That is about <strong id="loss">£0</strong> a month (illustrative estimate)</div>
+    <div class="pay" id="pay"></div>
+    <a class="cta" id="cta" href="instant-roofer.html#start">Stop losing jobs: try it free for 7 days &rarr;<small>INSTANT texts every missed caller back within about a minute</small></a>
+    <p class="fine">Estimate assumes about 3 in 10 missed calls are genuine new enquiries and 1 in 5 of those would have booked with a fast reply. Your results will vary. Not a guarantee.</p>
+  </div>
+
+  <div class="card how" style="margin-top:16px">
+    <strong>How INSTANT works</strong>
+    <ol>
+      <li>Someone rings and you can't answer.</li>
+      <li>They get a text from your business number within about a minute.</li>
+      <li>You get an alert when they reply, and can have it book them in for you.</li>
+    </ol>
+  </div>
+
+  <form class="card mail" id="mail" autocomplete="on">
+    <label>Want this number emailed to you?</label>
+    <input type="text" id="name" placeholder="Your name" autocomplete="name">
+    <input type="email" id="email" placeholder="Email" autocomplete="email">
+    <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Send me my result</button>
+    <p class="fine" id="mailMsg">We'll email it once. No spam.</p>
+  </form>
+</div>
+<footer>INSTANT by SilverBullet Pro · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></footer>
+<script>
+(function(){
+  var API='https://silver-bullet-ai-production.up.railway.app/api/leadmagnet/missed-call';
+  var TRADES=[
+    {k:'roofer',n:'Roofer',v:2500},{k:'builder',n:'Builder',v:8000},{k:'kitchen-fitter',n:'Kitchen fitter',v:7000},
+    {k:'heating-engineer',n:'Heating engineer',v:1500},{k:'plumber',n:'Plumber',v:250},{k:'electrician',n:'Electrician',v:300},
+    {k:'tree-surgeon',n:'Tree surgeon',v:600},{k:'locksmith',n:'Locksmith',v:100},{k:'other',n:'Other',v:500}
+  ];
+  var PRICE=497, trade='roofer';
+  var $=function(id){return document.getElementById(id)};
+  var gbp=function(n){return '£'+Math.round(n).toLocaleString('en-GB')};
+  var params=new URLSearchParams(location.search);
+  var t0=params.get('trade'); if(TRADES.some(function(t){return t.k===t0})) trade=t0;
+  var box=$('trades');
+  TRADES.forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.textContent=t.n; b.dataset.k=t.k;
+    b.setAttribute('aria-pressed',String(t.k===trade));
+    b.onclick=function(){ trade=t.k; $('job').value=t.v; sync(); };
+    box.appendChild(b);
+  });
+  if(params.get('trade')){ var tt=TRADES.filter(function(t){return t.k===trade})[0]; $('job').value=tt.v; }
+  function loss(){ return Number($('calls').value)*4.3*0.3*0.2*Number($('job').value); }
+  function sync(){
+    var c=Number($('calls').value), j=Number($('job').value), l=loss();
+    $('callsV').textContent=c; $('jobV').textContent=gbp(j);
+    $('loss').textContent=gbp(l); $('lossY').textContent=gbp(l*12);
+    Array.prototype.forEach.call(box.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.k===trade))});
+    var jobsToPay=PRICE/j;
+    $('pay').textContent = jobsToPay<=1
+      ? 'One recovered job pays for INSTANT ('+gbp(PRICE)+'/month) '+(j/PRICE).toFixed(1)+' times over.'
+      : 'INSTANT costs '+gbp(PRICE)+'/month, so you need about '+Math.ceil(jobsToPay)+' recovered jobs a month to cover it.';
+    var cta=$('cta'); cta.href=(trade==='other'?'instant':'instant-'+trade)+'.html'+location.search+'#start';
+  }
+  $('calls').oninput=sync; $('job').oninput=sync; sync();
+  $('mail').onsubmit=function(e){
+    e.preventDefault();
+    var name=$('name').value.trim(), email=$('email').value.trim(), m=$('mailMsg');
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Please enter your name and a valid email.'; return; }
+    m.textContent='Sending...';
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:name,email:email,trade:trade,calls:Number($('calls').value),job_value:Number($('job').value),
+      website:$('website').value,source:location.search.slice(1)||'direct'})})
+    .then(function(r){ if(!r.ok) throw 0; m.className='fine ok'; m.textContent='Thanks. Your result is on its way.'; })
+    .catch(function(){ m.textContent='Could not send. Please try again.'; });
+  };
+})();
+</script>
+</body>
+</html>
