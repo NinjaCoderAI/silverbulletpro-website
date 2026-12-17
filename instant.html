@@ -203,7 +203,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:28px 0 100px;fo
 <script>
 (function(){
   var API="https://silver-bullet-ai-production.up.railway.app/api/onboarding/start-speed-quick";
-  var TRADES=[["roofer","Roofer"],["builder","Builder"],["kitchen-fitter","Kitchen fitter"],["heating-engineer","Heating engineer"],["plumber","Plumber"],["electrician","Electrician"],["tree-surgeon","Tree surgeon"],["locksmith","Locksmith"],["other","Other"]];
+  var TRADES=[["roofer","Roofer"],["builder","Builder"],["kitchen-fitter","Kitchen fitter"],["heating-engineer","Heating engineer"],["plumber","Plumber"],["electrician","Electrician"],["tree-surgeon","Tree surgeon"],["locksmith","Locksmith"],["bathroom-fitter","Bathroom fitter"],["loft-extension","Loft / extension"],["solar-installer","Solar / heat pump"],["other","Other"]];
   var q=new URLSearchParams(location.search), trade="other", busy=false;
   var qt=q.get("trade"); if(TRADES.some(function(t){return t[0]===qt})) trade=qt;
   var pills=document.getElementById("pills");
