@@ -126,7 +126,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30p
     $('pay').textContent = jobsToPay<=1
       ? 'One recovered job pays for INSTANT ('+gbp(PRICE)+'/month) '+(j/PRICE).toFixed(1)+' times over.'
       : 'INSTANT costs '+gbp(PRICE)+'/month, so you need about '+Math.ceil(jobsToPay)+' recovered jobs a month to cover it.';
-    var cta=$('cta'); cta.href=(trade==='other'?'instant':'instant-'+trade)+'.html'+location.search+'#start';
+    var cta=$('cta'); var qs=new URLSearchParams(location.search); qs.set('trade',trade); qs.set('loss',String(Math.round(l*12))); cta.href='instant.html?'+qs.toString();
   }
   $('calls').oninput=sync; $('job').oninput=sync; sync();
   $('mail').onsubmit=function(e){
