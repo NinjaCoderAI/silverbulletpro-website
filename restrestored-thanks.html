@@ -33,16 +33,16 @@ a{color:#C9BAD9}
   <a class="btn" id="dl" href="/rr-9be41308c95f/rest-restored.pdf" target="_blank" rel="noopener">Open your guide (PDF) ↓</a>
   <p style="font-size:.95rem;margin-top:-12px">Your copy is also on its way to your inbox. Look out for an email from David at Rest Restored within the next 30 minutes, with your download link to keep. If it hasn't arrived after that, check your spam or promotions folder.</p>
   <div class="gift" id="gift">
-    <p id="gift-msg"><b>Buying it as a gift?</b> Download the printable gift card. It has a QR code she can scan to get the guide, so you can pop it straight into a Christmas card.</p>
+    <p id="gift-msg"><b>Buying it as a gift?</b> Download the printable gift card. It has a QR code she can scan to get the guide, so you can pop it straight into a card.</p>
     <a class="btn2" href="/rr-9be41308c95f/rest-restored-gift-card.pdf" download>Download the gift card (PDF) ↓</a>
   </div>
   <div class="tip">
     <p><b>On a phone?</b> Tap "Open your guide". When it opens, tap the Share button and choose "Save to Files" or "Books" on iPhone, or tap ⋮ then "Download" on Android. Your receipt is on its way to your inbox too.</p>
-    <p style="margin:0">Any problems with your download? Email <a href="mailto:david@silverbulletpro.com">david@silverbulletpro.com</a> with the email address you paid with.</p>
+    <p style="margin:0">Any problems with your download? Email <a href="mailto:hello@restrestored.org">hello@restrestored.org</a> with the email address you paid with.</p>
   </div>
 </main>
 <script>
-if (new URLSearchParams(location.search).get('pack') === '2') document.getElementById('gift-msg').innerHTML = '<b>Your second copy:</b> download the printable gift card below. It has a QR code so she can download her own copy, ready to pop in a Christmas card.';
+if (new URLSearchParams(location.search).get('pack') === '2') document.getElementById('gift-msg').innerHTML = '<b>Your second copy:</b> download the printable gift card below. It has a QR code so she can download her own copy, ready to pop in a card or forward on.';
 const PIXEL_ID = "1853802285937740"; /* same Rest Restored Pixel ID as restrestored.html */
 if (PIXEL_ID) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -50,7 +50,7 @@ if (PIXEL_ID) {
   /* Fire Purchase once per Stripe checkout session (no double-count on refresh) */
   const q = new URLSearchParams(location.search), sid = q.get('sid') || '';
   const usd = (function(){ try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } })();
-  const PRICES = { sale: { GBP: [34.5, 49], USD: [39.5, 59] }, full: { GBP: [69, 69], USD: [79, 79] } };
+  const PRICES = { sale: { GBP: [34.5, 49], USD: [39.5, 59] }, ny: { GBP: [27, 39], USD: [27, 39] }, full: { GBP: [69, 69], USD: [79, 79] } };
   const v = PRICES[q.get('v')] ? q.get('v') : 'sale', pack = q.get('pack') === '2' ? 1 : 0, cur = usd ? 'USD' : 'GBP';
   let seen = false; try { seen = localStorage.getItem('rr_p_' + sid) === '1'; } catch (e) {}
   if (sid && !seen) { fbq('track', 'Purchase', { currency: cur, value: PRICES[v][cur][pack], content_name: pack ? 'restrestored-2pack' : 'restrestored', variant: v }, { eventID: sid });

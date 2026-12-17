@@ -205,6 +205,7 @@ input:focus{background:#fff;border-color:var(--lav)}
   var track = function(){ try { fbq.apply(null, arguments); } catch(e){} };
 
   var $ = function(id){ return document.getElementById(id); };
+  try { var pre = sessionStorage.getItem('rrQuizEmail'); if (pre) $('email').value = pre; } catch(e){}
   function show(id){ ['s-intro','s-q','s-gate','s-done'].forEach(function(s){ $(s).hidden = s !== id; }); window.scrollTo(0,0); }
 
   function render(){

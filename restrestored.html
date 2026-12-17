@@ -56,6 +56,13 @@ section{padding:84px 0}
 .btn:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
 .btn.light{background:var(--linen);color:var(--indigo);box-shadow:none}
 .btn.light:hover{background:#fff}
+.quiz-cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:30px;text-align:center}
+.btn.ghost{background:transparent;color:var(--indigo);border:2px solid var(--indigo);box-shadow:none}
+.btn.ghost:hover{background:var(--indigo);color:#fff}
+.btn.ghost.on-dark{color:var(--linen);border-color:#ffffff88}
+.btn.ghost.on-dark:hover{background:var(--linen);color:var(--indigo)}
+.final .quiz-cta{margin-top:14px}
+.qnote{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
 .price-line{margin-top:16px;font-size:.95rem;color:var(--muted)}
 .price-line s{opacity:.75;margin-right:4px}
 .price-line strong{color:var(--ink)}
@@ -257,16 +264,16 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
 </head>
 <body>
 
-<div class="bar"><span class="js-xmas"><b>50% off for Christmas:</b> <span class="js-p" data-k="single">£27</span> (was <span class="js-p" data-k="full">£47</span>) until 24 December · An instant gift, no posting needed</span><span class="js-after" hidden>Rest Restored · instant PDF download</span></div>
+<div class="bar"><span class="js-xmas"><b>50% off for Christmas:</b> <span class="js-p" data-k="single">£27</span> (was <span class="js-p" data-k="full">£47</span>) until 24 December · An instant gift, no posting needed</span><span class="js-ny" hidden><b>New Year price:</b> <span class="js-p" data-k="single">£27</span> for the whole of January · Start 2027 rested</span><span class="js-after" hidden>Rest Restored · instant PDF download</span></div>
 
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="eyebrow">The 30-day sleep reset for women 40+</div>
+      <div class="eyebrow"><span class="js-ny" hidden>Start 2027 rested · </span>The 30-day sleep reset for women 40+</div>
       <h1>Fall asleep sooner. Sleep through the 3am wake-up. <em>Feel like yourself again.</em></h1>
       <p class="lead">A gentle 30-day plan for women 40+: one small step each evening, about 10 to 20 minutes. For the racing mind, the 3am wake-ups and the night sweats.</p>
       <div class="cta-row"><a class="btn js-buy" href="#">Start the 30-day reset <span aria-hidden="true">→</span></a><a class="cta-stars" href="#reviews" aria-label="5-star reviews from readers, see reviews"><span class="s" aria-hidden="true">★★★★★</span><span class="t">5-star reviews</span></a></div>
-      <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£34.50</span></strong> <span class="js-xmas">50% off until 24 December</span> · instant Guide download</div>
+      <div class="price-line"><s class="js-xmas js-p" data-k="full">£69</s> <strong><span class="js-p" data-k="single">£34.50</span></strong> <span class="js-xmas">50% off until 24 December</span><span class="js-ny" hidden>New Year price for January</span> · instant Guide download</div>
       <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       <ul class="ticks">
         <li>Built on CBT for insomnia</li>
@@ -285,6 +292,29 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
   </div>
 </header>
 
+<section class="lav" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">What readers say</div>
+    <h2>Women who've <em>tried it</em></h2>
+    <div class="reviews">
+      <figure class="review">
+        <div class="ph"><img src="rr-media/review-mary.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="q" aria-hidden="true">&ldquo;</span></div>
+        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;I'm on Day 20 and already sleeping much better.&rdquo;</h3><blockquote>Great purchase! I used to feel wired going to bed at night. I'd lay there for hours staring at the ceiling just thinking about anything and everything. I'm on Day 20 and already sleeping much better at night. My husband and friends have commented I seem happier.</blockquote><p class="who">Mary, 62</p></div>
+      </figure>
+      <figure class="review">
+        <div class="ph"><img src="rr-media/review-jane.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="q" aria-hidden="true">&ldquo;</span></div>
+        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;I have more energy now than I've had in years.&rdquo;</h3><blockquote>Bought this as it was recommended by a friend. I've tried everything over the years and nothing seemed to work. I'm now sleeping well most nights and wake up with a clear head. I have more energy now than I've had in years and it makes time spent with the grand kids more enjoyable.</blockquote><p class="who">Jane, 54</p></div>
+      </figure>
+      <figure class="review">
+        <div class="ph"><img src="rr-media/review-karen.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="q" aria-hidden="true">&ldquo;</span></div>
+        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;10 days in and so far so good. Highly recommend.&rdquo;</h3><blockquote>My daughter bought this for me as she'd heard from a friend that it had helped her mum. I'm 10 days in and so far so good. Highly recommend.</blockquote><p class="who">Karen, 58</p></div>
+      </figure>
+    </div>
+    <p class="reviews-note">Reviews from real readers, shared with permission. Photos show models.</p>
+    <div class="reviews-cta"><a class="btn js-buy" href="#">Order Now <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="eyebrow">Sound familiar?</div>
@@ -295,29 +325,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
       <div class="card"><div class="ic" aria-hidden="true">🌡️</div><h3>Night sweats</h3><p>Hot flushes wake you several times a night, sometimes soaking the sheets.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">☕</div><h3>Wired, then exhausted</h3><p>You're wide awake at night, foggy all day and getting by on caffeine and naps.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="lav" id="reviews">
-  <div class="wrap">
-    <div class="eyebrow">What readers say</div>
-    <h2>Women who've <em>tried it</em></h2>
-    <div class="reviews">
-      <figure class="review">
-        <div class="ph"><img src="rr-media/review-mary.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="tag">Model</span><span class="q" aria-hidden="true">&ldquo;</span></div>
-        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;I'm on Day 20 and already sleeping much better.&rdquo;</h3><blockquote>Great purchase! I used to feel wired going to bed at night. I'd lay there for hours staring at the ceiling just thinking about anything and everything. I'm on Day 20 and already sleeping much better at night. My husband and friends have commented I seem happier.</blockquote><p class="who">Mary, 62</p></div>
-      </figure>
-      <figure class="review">
-        <div class="ph"><img src="rr-media/review-jane.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="tag">Model</span><span class="q" aria-hidden="true">&ldquo;</span></div>
-        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;I have more energy now than I've had in years.&rdquo;</h3><blockquote>Bought this as it was recommended by a friend. I've tried everything over the years and nothing seemed to work. I'm now sleeping well most nights and wake up with a clear head. I have more energy now than I've had in years and it makes time spent with the grand kids more enjoyable.</blockquote><p class="who">Jane, 54</p></div>
-      </figure>
-      <figure class="review">
-        <div class="ph"><img src="rr-media/review-karen.jpg" alt="A reader holding the Rest Restored guide (model)" loading="lazy" width="1080" height="1080"><span class="tag">Model</span><span class="q" aria-hidden="true">&ldquo;</span></div>
-        <div class="body"><div class="stars" aria-label="5 out of 5">★★★★★</div><h3>&ldquo;10 days in and so far so good. Highly recommend.&rdquo;</h3><blockquote>My daughter bought this for me as she'd heard from a friend that it had helped her mum. I'm 10 days in and so far so good. Highly recommend.</blockquote><p class="who">Karen, 58</p></div>
-      </figure>
-    </div>
-    <p class="reviews-note">Reviews from real readers, shared with permission. Photos show models.</p>
-    <div class="reviews-cta"><a class="btn js-buy" href="#">Order Now <span aria-hidden="true">→</span></a></div>
+    <div class="quiz-cta"><a class="btn ghost js-quiz" href="sleepquiz.html?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=rr_page&amp;utm_content=familiar">Take the Sleep Quiz <span aria-hidden="true">→</span></a><span class="qnote">Free · 2 minutes · see what's keeping you up</span></div>
   </div>
 </section>
 
@@ -424,6 +432,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
         <li>You can't spare 10 to 20 minutes an evening</li>
       </ul></div>
     </div>
+    <div class="quiz-cta"><a class="btn ghost js-quiz" href="sleepquiz.html?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=rr_page&amp;utm_content=fit">Take the Sleep Quiz <span aria-hidden="true">→</span></a><span class="qnote">Free · 2 minutes · see what's keeping you up</span></div>
   </div>
 </section>
 
@@ -446,17 +455,17 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
       <div>
         <div class="eyebrow">Rest Restored · 30-day PDF guide</div>
         <div class="big"><s class="js-xmas js-p" data-k="full">£69</s><span class="js-p" data-k="single">£27</span><small>one-off</small></div>
-        <div class="code js-xmas">50% OFF FOR CHRISTMAS · UNTIL 24 DEC</div>
+        <div class="code js-xmas">50% OFF FOR CHRISTMAS · UNTIL 24 DEC</div><div class="code js-ny" hidden>NEW YEAR PRICE · ALL OF JANUARY</div>
         <p style="margin-top:14px;color:var(--muted)">One payment. Instant download, plus check-in emails through your 30 days. Yours to keep and come back to whenever you need it. If it doesn't help, email us within 30 days for a full refund.</p>
         <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       </div>
       <a class="btn js-buy" href="#">Get Rest Restored <span aria-hidden="true">→</span></a>
     </div>
-    <div class="pack js-xmas">
+    <div class="pack js-pack">
       <div>
-        <div class="eyebrow">One for you, one for Mum</div>
+        <div class="eyebrow"><span class="js-xmas">One for you, one for Mum</span><span class="js-ny" hidden>Reset together</span></div>
         <h3 style="margin:0 0 6px">Two copies for <span class="js-p" data-k="pack">£37</span></h3>
-        <p style="margin:0;color:var(--muted)">For daughters, sisters and friends. You get the guide plus a printable gift card for the second copy, ready to pop in a Christmas card.</p>
+        <p style="margin:0;color:var(--muted)">For daughters, sisters and friends. You get the guide plus a printable gift card for the second copy, <span class="js-xmas">ready to pop in a Christmas card.</span><span class="js-ny" hidden>so a friend, sister or your mum can start the 30 days with you.</span></p>
         <div class="trust"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
       </div>
       <a class="btn light js-buy2" href="#">Get the 2-pack <span aria-hidden="true">→</span></a>
@@ -469,12 +478,13 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
     <div class="eyebrow">Questions</div>
     <h2 style="margin-bottom:16px">Good to know</h2>
     <details><summary>How do I get the guide?</summary><p>As soon as your payment goes through, you'll go straight to a page with your download button. It's a PDF you can save to your phone, tablet or laptop, or print the toolkit and tracker pages.</p></details>
-    <details><summary>How long is the 50% off on?</summary><p>Until the end of 24 December. From 25 December the guide goes back to its full price of <span class="js-p" data-k="full">£47</span>.</p></details>
+    <details class="js-ny" hidden><summary>How long is the New Year price on?</summary><p>Until the end of 31 January.</p></details>
+    <details class="js-xmas"><summary>How long is the 50% off on?</summary><p>Until the end of 24 December. From 25 December the guide goes back to its full price of <span class="js-p" data-k="full">£47</span>.</p></details>
     <details><summary>What's it based on?</summary><p>Evidence-informed habits taken from cognitive behavioural approaches to insomnia (CBT-I) and NHS menopause guidance. NICE recommends cognitive behavioural approaches for menopause-related sleep problems.</p></details>
     <details><summary>Can I use it if I'm on HRT, or thinking about it?</summary><p>Yes. The guide works alongside HRT or without it. If night sweats are still waking you most nights after Week 3, the guide suggests talking to your GP about treatment options.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. Rest Restored is a self-help guide. It doesn't diagnose or treat any condition, and the quiz is a personal progress check, not a diagnosis. If your symptoms are severe, read the GP section first and book an appointment.</p></details>
     <details><summary>What if it doesn't help?</summary><p>Then you shouldn't pay for it. Email <a class="js-email-link" href="#"></a> within 30 days of buying and we'll refund you in full. No forms, no questions.</p></details>
-    <details><summary>How does buying it as a gift work?</summary><p>Straight after payment you'll get the guide and a printable gift card with a QR code she can scan to download it. Print it, pop it in a Christmas card, or just forward her the PDF. There's no posting, so it works right up to Christmas Eve.</p></details>
+    <details><summary>How does buying it as a gift work?</summary><p>Straight after payment you'll get the guide and a printable gift card with a QR code she can scan to download it. Print it, pop it in a card, or just forward her the PDF. There's no posting, so it arrives in seconds.</p></details>
     <details><summary>Can I buy one for me and one for Mum?</summary><p>Yes: the 2-pack is <span class="js-p" data-k="pack">£37</span> for two copies, and you get a gift card for the second one.</p></details>
     <details><summary>Something's not right with my order</summary><p>Email <a class="js-email-link" href="#"></a> and we'll sort it out.</p></details>
   </div>
@@ -485,6 +495,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
     <h2>Tonight could be <em>Day 1.</em></h2>
     <p>In 30 days you'll have a sleep routine that works with your changing body, not against it.</p>
     <a class="btn light js-buy" href="#">Start the 30-day reset · <span class="js-p" data-k="single">£27</span> <span aria-hidden="true">→</span></a>
+    <div class="quiz-cta"><a class="btn ghost on-dark js-quiz" href="sleepquiz.html?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=rr_page&amp;utm_content=final">Take the Sleep Quiz <span aria-hidden="true">→</span></a></div>
     <div class="trust" style="justify-content:center"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>30-day money-back guarantee</span><span>Secure checkout</span><span class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></div>
   </div>
 </section>
@@ -498,7 +509,7 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><b><span class="js-p" data-k="single">£27</span></b><span class="js-xmas" style="opacity:.8">50% off · was <span class="js-p" data-k="full">£47</span></span></div>
+  <div class="p"><b><span class="js-p" data-k="single">£27</span></b><span class="js-xmas" style="opacity:.8">50% off · was <span class="js-p" data-k="full">£47</span></span><span class="js-ny" hidden style="opacity:.8">New Year price</span></div>
   <a class="btn js-buy" href="#">Get the guide →</a>
 </div>
 
@@ -509,23 +520,20 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
     <div class="pop-art" aria-hidden="true"></div>
     <div class="pop-body">
       <div id="pop-ask">
-        <h2 id="pop-h">Better sleep tips, <em>straight to you</em></h2>
-        <p>Short, practical tips for women over 40, covering the 3am wake-up, night sweats and the racing mind. Free, and you can unsubscribe whenever you like.</p>
+        <h2 id="pop-h">What's really <em>keeping you up?</em></h2>
+        <p>Take the free 2-minute sleep quiz. 8 quick questions, and you'll get your sleep score plus the two changes most likely to help, sent to your inbox.</p>
         <form id="pop-f" novalidate>
           <label for="pop-email">Email address</label>
           <input id="pop-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-          <label for="pop-phone">Mobile number <span>(optional, for tips by text)</span></label>
-          <input id="pop-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07700 900123">
           <div class="hp" aria-hidden="true"><label>Website <input id="pop-web" type="text" tabindex="-1" autocomplete="off"></label></div>
           <p class="err" id="pop-err" hidden></p>
-          <button class="btn" id="pop-b" type="submit">Send me sleep tips</button>
-          <p class="small" id="pop-consent">By signing up you agree to receive sleep tips and offers from Rest Restored (Rest &amp; Growth) by email, and by text if you add your mobile. Unsubscribe any time, or reply STOP to texts. We never share your details.</p>
+          <button class="btn" id="pop-b" type="submit">Take the Sleep Quiz <span aria-hidden="true">→</span></button>
+          <p class="small" id="pop-consent">By continuing you agree to receive your quiz result, sleep tips and offers from Rest Restored (Rest &amp; Growth) by email. Unsubscribe any time. We never share your details.</p>
         </form>
       </div>
       <div id="pop-done" hidden>
-        <h2>You're in. <em>Sleep well.</em></h2>
-        <p>Your first tip is on its way. In the meantime, the full 30-day plan is just <span class="js-p" data-k="single">£27</span>.</p>
-        <a class="btn js-buy" id="pop-go" href="#">See the 30-day reset</a>
+        <h2>Taking you to <em>the quiz…</em></h2>
+        <p>If nothing happens, <a href="sleepquiz.html?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=rr_page&amp;utm_content=popup">tap here</a>.</p>
       </div>
     </div>
   </div>
@@ -536,16 +544,19 @@ button.cover{display:block;border:0;padding:0;background:none;cursor:zoom-in;fon
 const CONFIG = {
   LINKS: {
     sale: { single: "https://buy.stripe.com/28E8wPbrYfVsdjVgm97ss0t", pack: "https://buy.stripe.com/aFa5kDcw29x4djV5Hv7ss0u" }, // £34.50 / 2-pack £49 direct price, so Stripe shows the large product card (offer shown in the card image)
+    ny:   { single: "https://buy.stripe.com/5kQ9ATbrY5gO5Rtfi57ss0I", pack: "https://buy.stripe.com/6oUbJ17bI24Cfs36Lz7ss0J" }, // New Year £27 / 2-pack £39, 25 Dec to 31 Jan
     full: { single: "https://buy.stripe.com/cNibJ1brY24Ca7J9XL7ss0v", pack: "" }                                                    // £69 from 25 Dec
   },
   PRICES: {
     sale: { GBP: { single: 34.5, pack: 49, full: 69 }, USD: { single: 39.5, pack: 59, full: 79 } },
+    ny:   { GBP: { single: 27,   pack: 39, full: 69 }, USD: { single: 27,   pack: 39, full: 79 } },
     full: { GBP: { single: 69,   pack: 0,  full: 69 }, USD: { single: 79,   pack: 0,  full: 79 } }
   },
   XMAS_ENDS: "2026-12-25T00:00:00Z", /* Christmas price ends at midnight on 24 December (UK time) */
+  NY_ENDS: "2027-02-01T00:00:00Z",   /* New Year £27 price runs to the end of 31 January */
   SUBSCRIBE_URL: "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/rr-subscribe", // saves to rr_subscribers in Supabase
   PIXEL_ID: "1853802285937740",                                                 // Rest Restored Meta Pixel ID (keep separate from Growth Window)
-  EMAIL: "david@silverbulletpro.com"
+  EMAIL: "hello@restrestored.org"
 };
 /* ================== */
 (function(){
@@ -560,13 +571,16 @@ const CONFIG = {
   window.PAGE_CUR = CUR;
 
   /* Which price to show: 50% off until the end of 24 December, then full price */
-  const xmas = Date.now() < Date.parse(CONFIG.XMAS_ENDS);
-  const v = xmas ? 'sale' : 'full';
+  const now = qs.get('preview') ? Date.parse(qs.get('preview')) : Date.now(); /* ?preview=2026-12-26 shows a future date */
+  const xmas = now < Date.parse(CONFIG.XMAS_ENDS);
+  const ny = !xmas && now < Date.parse(CONFIG.NY_ENDS);
+  const v = xmas ? 'sale' : ny ? 'ny' : 'full';
   const PR = CONFIG.PRICES[v][CUR];
   const fmt = n => SYM + (n % 1 ? n.toFixed(2) : n);
   document.querySelectorAll('.js-p').forEach(el => { el.textContent = fmt(PR[el.dataset.k]); });
   document.querySelectorAll('.js-xmas').forEach(el => { el.hidden = !xmas; });
-  document.querySelectorAll('.js-after').forEach(el => { el.hidden = xmas; });
+  document.querySelectorAll('.js-ny').forEach(el => { el.hidden = !ny; });
+  document.querySelectorAll('.js-after').forEach(el => { el.hidden = xmas || ny; });
 
   const withRef = (link) => { try { const u = new URL(link);
     /* Pass the ad campaign through to Stripe so each sale shows which ad it came from */
@@ -594,13 +608,13 @@ const CONFIG = {
     new IntersectionObserver(e => { atOffer = e[0].isIntersecting; upd(); }).observe(offer);
   }
 
-  /* ===== Sleep tips pop-up: shows once per visitor, at 45% scroll, exit intent or after 25s ===== */
-  const pop = document.getElementById('pop'), KEY = 'rrPop';
+  /* ===== Sleep quiz pop-up: shows once per visitor, after 10s, on first real scroll, or exit intent ===== */
+  const pop = document.getElementById('pop'), KEY = 'rrPopQuiz';
   const seen = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const mark = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   let shown = false, lastFocus = null;
   function open(){
-    if (shown || seen()) return;
+    if (shown || seen() || document.querySelector('.x15.open, .look.open')) return;
     shown = true; mark('shown'); lastFocus = document.activeElement;
     pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false');
     setTimeout(() => document.getElementById('pop-email').focus(), 250);
@@ -609,30 +623,31 @@ const CONFIG = {
   document.getElementById('pop-x').addEventListener('click', close);
   pop.addEventListener('click', e => { if (e.target === pop) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('open')) close(); });
-  document.getElementById('pop-go').addEventListener('click', close);
-  window.addEventListener('scroll', () => { const d = document.documentElement; if ((scrollY + innerHeight) / d.scrollHeight > 0.45) open(); }, { passive: true });
+  window.addEventListener('scroll', () => { const d = document.documentElement; if (scrollY > Math.min(600, innerHeight * 0.8)) open(); }, { passive: true });
   document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) open(); });
-  setTimeout(open, 25000);
+  setTimeout(open, 10000);
 
-  const f = document.getElementById('pop-f'), em = document.getElementById('pop-email'), ph = document.getElementById('pop-phone'),
+  const f = document.getElementById('pop-f'), em = document.getElementById('pop-email'),
         b = document.getElementById('pop-b'), err = document.getElementById('pop-err');
+  const QUIZ = "sleepquiz.html?utm_source=landing&utm_medium=cta&utm_campaign=rr_page&utm_content=popup";
   const fail = (msg, el) => { err.textContent = msg; err.hidden = false; if (el) el.focus(); };
   f.addEventListener('submit', e => {
     e.preventDefault(); err.hidden = true;
-    const email = em.value.trim(), phone = ph.value.replace(/[^\d+]/g, '');
+    const email = em.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please check your email address.', em);
-    if (phone && (phone.length < 7 || phone.length > 20)) return fail('Please check your mobile number, or leave it blank.', ph);
-    b.disabled = true; b.textContent = 'Sending…';
-    const done = () => {
+    b.disabled = true; b.textContent = 'One moment…';
+    const go = () => {
       mark('subscribed');
+      try { sessionStorage.setItem('rrQuizEmail', email); } catch (x) {}
       document.getElementById('pop-ask').hidden = true; document.getElementById('pop-done').hidden = false;
-      track('track', 'Lead', { content_name: 'sleep-tips' }, { eventID: 'lead-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) });
+      track('track', 'Lead', { content_name: 'sleep-quiz-popup' }, { eventID: 'lead-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) });
+      setTimeout(() => { location.href = QUIZ; }, 400);
     };
     fetch(CONFIG.SUBSCRIBE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, phone, sms_consent: !!phone, consent_text: document.getElementById('pop-consent').textContent,
-        page: 'restrestored', utm_campaign: camp, website: document.getElementById('pop-web').value }) })
-      .then(r => r.status === 400 ? r.json().then(d => { throw new Error(d.error || 'Please check your details.'); }) : done())
-      .catch(x => { if (/check your/i.test(x.message)) { fail(x.message); b.disabled = false; b.textContent = 'Send me sleep tips'; } else done(); });
+      body: JSON.stringify({ email, phone: '', sms_consent: false, consent_text: document.getElementById('pop-consent').textContent,
+        page: 'restrestored-quizpop', utm_campaign: camp, website: document.getElementById('pop-web').value }) })
+      .then(r => r.status === 400 ? r.json().then(d => { throw new Error(d.error || 'Please check your details.'); }) : go())
+      .catch(x => { if (/check your/i.test(x.message)) { fail(x.message); b.disabled = false; b.innerHTML = 'Take the Sleep Quiz <span aria-hidden="true">→</span>'; } else go(); });
   });
 })();
 </script>
