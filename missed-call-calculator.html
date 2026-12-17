@@ -86,12 +86,13 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30p
   </div>
 
   <form class="card mail" id="mail" autocomplete="on">
-    <label>Want this number emailed to you?</label>
+    <label>Get your result by email, plus a 10% off code</label>
     <input type="text" id="name" placeholder="Your name" autocomplete="name">
     <input type="email" id="email" placeholder="Email" autocomplete="email">
     <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit">Send me my result</button>
-    <p class="fine" id="mailMsg">We'll email it once. No spam.</p>
+    <button type="submit">Send my result + 10% off code</button>
+    <p class="fine" id="mailMsg">One email with your result and your code. No spam.</p>
+    <div id="codeBox" style="display:none;text-align:center;margin-top:12px"><div style="font-size:13px;color:var(--muted)">Your code (10% off your first 3 months)</div><div style="font-size:30px;font-weight:900;letter-spacing:2px;border:2px dashed var(--green);border-radius:12px;padding:10px;margin:6px 0;background:#fff">INSTANT10</div><div style="font-size:13px;color:var(--muted)">Enter it at checkout. Tap the yellow button above to start your free trial.</div></div>
   </form>
 </div>
 <footer>INSTANT by SilverBullet Pro · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></footer>
@@ -103,7 +104,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30p
     {k:'heating-engineer',n:'Heating engineer',v:1500},{k:'plumber',n:'Plumber',v:250},{k:'electrician',n:'Electrician',v:300},
     {k:'tree-surgeon',n:'Tree surgeon',v:600},{k:'locksmith',n:'Locksmith',v:100},{k:'other',n:'Other',v:500}
   ];
-  var PRICE=497, trade='roofer';
+  var PRICE=497, trade='roofer', unlocked=false;
   var $=function(id){return document.getElementById(id)};
   var gbp=function(n){return '£'+Math.round(n).toLocaleString('en-GB')};
   var params=new URLSearchParams(location.search);
@@ -126,7 +127,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30p
     $('pay').textContent = jobsToPay<=1
       ? 'One recovered job pays for INSTANT ('+gbp(PRICE)+'/month) '+(j/PRICE).toFixed(1)+' times over.'
       : 'INSTANT costs '+gbp(PRICE)+'/month, so you need about '+Math.ceil(jobsToPay)+' recovered jobs a month to cover it.';
-    var cta=$('cta'); var qs=new URLSearchParams(location.search); qs.set('trade',trade); qs.set('loss',String(Math.round(l*12))); cta.href='instant.html?'+qs.toString();
+    var cta=$('cta'); var qs=new URLSearchParams(location.search); if(unlocked) qs.set('code','INSTANT10'); qs.set('trade',trade); qs.set('loss',String(Math.round(l*12))); cta.href='instant.html?'+qs.toString();
   }
   $('calls').oninput=sync; $('job').oninput=sync; sync();
   $('mail').onsubmit=function(e){
@@ -137,7 +138,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 30p
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       name:name,email:email,trade:trade,calls:Number($('calls').value),job_value:Number($('job').value),
       website:$('website').value,source:location.search.slice(1)||'direct'})})
-    .then(function(r){ if(!r.ok) throw 0; m.className='fine ok'; m.textContent='Thanks. Your result is on its way.'; })
+    .then(function(r){ if(!r.ok) throw 0; m.className='fine ok'; m.textContent='Thanks. Your result is on its way.'; unlocked=true; $('codeBox').style.display='block'; sync(); })
     .catch(function(){ m.textContent='Could not send. Please try again.'; });
   };
 })();

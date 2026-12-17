@@ -131,6 +131,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:28px 0 100px;fo
       </div>
       <a class="cta" href="#" data-checkout>Start my 7-day free trial &rarr;<small>Then &pound;497/month &middot; Cancel any time</small></a>
       <p class="note"><b>7 days free</b> &middot; 30-day money-back guarantee &middot; No contract</p>
+      <p class="note" id="codeNote" style="display:none;background:rgba(255,204,47,.16);border:1px dashed var(--yellow);border-radius:10px;padding:10px 14px"></p>
       <p class="err" id="err" role="alert"></p>
     </div>
     <div class="phone" aria-label="Example: missed call, automatic text-back, booked job">
@@ -219,6 +220,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:28px 0 100px;fo
     document.getElementById("headline").innerHTML="You could be losing <em>"+f+"</em> a year to missed calls";
     document.getElementById("sub").textContent="That is your number from the calculator. INSTANT texts every missed caller back within about a minute, so they talk to you and not the next firm.";
     document.getElementById("finalH").textContent="Don’t let "+f+" a year ring out";
+  }
+  var code=(q.get("code")||"").toUpperCase();
+  if(/^[A-Z0-9-]{3,20}$/.test(code)){
+    var cn=document.getElementById("codeNote");
+    cn.textContent="Your code "+code+" is for 10% off your first 3 months. Enter it on the checkout page.";
+    cn.style.display="block";
   }
   var triggers=[].slice.call(document.querySelectorAll("[data-checkout]"));
   triggers.forEach(function(el){ el.setAttribute("data-label",el.innerHTML); el.addEventListener("click",go); });
