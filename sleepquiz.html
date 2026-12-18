@@ -82,9 +82,9 @@ input:focus{background:#fff;border-color:var(--lav)}
 .score .num{font:500 3.3rem/1 var(--serif);margin:10px 0 2px}
 .score .num small{font-size:1.25rem;color:#C9CBE0}
 .score .band{font:600 1.1rem/1.3 var(--sans);margin:0 0 16px}
-.scale{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#9EA571 0 27%,#C9BAD9 27% 60%,#E7A7A0 60% 100%)}
+.scale{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#E7A7A0 0 40%,#C9BAD9 40% 75%,#9EA571 75% 100%)}
 .scale i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--indigo);box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%)}
-.scale-l{display:grid;grid-template-columns:27% 33% 40%;margin-top:9px;font:500 .74rem/1.25 var(--sans);color:#C9CBE0}
+.scale-l{display:grid;grid-template-columns:40% 35% 25%;margin-top:9px;font:500 .74rem/1.25 var(--sans);color:#C9CBE0}
 .scale-l span:nth-child(2){text-align:center} .scale-l span:last-child{text-align:right}
 .score .key{margin:14px 0 0;font-size:.86rem;color:#DADCEB;line-height:1.45}
 .tip{background:var(--lav-wash);border-radius:14px;padding:14px 16px;margin:0 0 12px}
@@ -92,6 +92,12 @@ input:focus{background:#fff;border-color:var(--lav)}
 .plan{display:flex;gap:16px;align-items:center;background:var(--linen);border-radius:18px;padding:16px;margin:18px 0 16px}
 .plan img{width:76px;border-radius:5px;box-shadow:0 10px 20px -8px #1F2A4477;flex:none}
 .plan p{margin:0;font-size:.95rem}
+.why{margin:0 0 18px;padding:0;list-style:none}
+.why li{position:relative;padding:0 0 8px 26px;font-size:.95rem}
+.why li:before{content:"";position:absolute;left:4px;top:7px;width:10px;height:6px;border-left:2px solid #9EA571;border-bottom:2px solid #9EA571;transform:rotate(-45deg)}
+.insta{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;margin:16px 0 0;color:var(--indigo);font:500 .92rem/1.3 var(--sans);text-decoration:none}
+.insta:hover b{text-decoration:underline}
+.insta svg{flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
 .foot{max-width:560px;margin:0 auto;padding:0 20px 36px;text-align:center}
@@ -160,21 +166,27 @@ input:focus{background:#fff;border-color:var(--lav)}
       <p class="eyebrow" id="done-eyebrow">Sent to your inbox</p>
       <h2 tabindex="-1" id="done-h">Here's your sleep score</h2>
       <div class="score">
-        <div class="lab">Your sleep disruption score</div>
-        <div class="num"><span id="r-score"></span><small> out of 24</small></div>
+        <div class="lab">Your sleep score</div>
+        <div class="num"><span id="r-score"></span><small> / 100</small></div>
         <div class="band" id="r-band"></div>
         <div class="scale" aria-hidden="true"><i id="r-dot"></i></div>
-        <div class="scale-l" aria-hidden="true"><span>0–6<br>Sleeping well</span><span>7–14<br>Unsettled</span><span>15–24<br>Running on empty</span></div>
-        <p class="key">The higher the score, the more your sleep is being disrupted. Lower is better.</p>
+        <div class="scale-l" aria-hidden="true"><span>0–39<br>Running on empty</span><span>40–74<br>Unsettled</span><span>75–100<br>Sleeping well</span></div>
+        <p class="key">Higher is better. 75 or above means you're sleeping well. Retake the quiz in 30 days and watch the number climb.</p>
       </div>
       <p id="r-line"></p>
       <p id="done-sub" class="muted">Your two personal tips are in your inbox at <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
       <div id="r-tips" hidden></div>
       <div class="plan">
         <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored guide cover">
-        <p><strong>Want the full plan?</strong> <em>Rest Restored</em> is a gentle 30-day sleep reset for women 40+: one small step each evening, about 10 to 20 minutes.</p>
+        <p><strong id="plan-h">Ready to raise your score?</strong> <em>Rest Restored</em> is the full 30-day sleep reset for women 40+: one small step each evening, about 10 to 20 minutes, in the right order.</p>
       </div>
-      <a class="btn" id="cta" href="restrestored.html">See the 30-day plan <span aria-hidden="true">&rarr;</span></a>
+      <ul class="why">
+        <li>Tackles the 3am wake-ups, night sweats and racing mind in turn</li>
+        <li>Your own sleep window, set on Day 7 and fine-tuned each week</li>
+        <li>Instant download, 30-day money-back guarantee</li>
+      </ul>
+      <a class="btn" id="cta" href="restrestored.html">Start the 30-day plan <span aria-hidden="true">&rarr;</span></a>
+      <a class="insta" href="https://www.instagram.com/rest.restored/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1-1.1 0-1.8.2-2.4.5-.7.3-1.2.6-1.8 1.2S2.8 5 2.6 5.6c-.3.6-.4 1.3-.5 2.4C2 9 2 9.3 2 12s0 3.1.1 4.1c0 1.1.2 1.8.5 2.4.3.7.6 1.2 1.2 1.8s1.1.9 1.8 1.2c.6.3 1.3.4 2.4.5 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c1.1 0 1.8-.2 2.4-.5.7-.3 1.2-.6 1.8-1.2s.9-1.1 1.2-1.8c.3-.6.4-1.3.5-2.4.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c0-1.1-.2-1.8-.5-2.4-.3-.7-.6-1.2-1.2-1.8S19 2.8 18.4 2.6c-.6-.3-1.3-.4-2.4-.5C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 1 0 1.5.2 1.9.3.5.2.8.4 1.1.7.4.4.6.7.7 1.1.1.4.3.9.3 1.9.1 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.5-.3 1.9-.2.5-.4.8-.7 1.1-.4.4-.7.6-1.1.7-.4.1-.9.3-1.9.3-1 .1-1.3.1-4 .1s-3 0-4-.1c-1 0-1.5-.2-1.9-.3-.5-.2-.8-.4-1.1-.7-.4-.4-.6-.7-.7-1.1-.1-.4-.3-.9-.3-1.9-.1-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.5.3-1.9.2-.5.4-.8.7-1.1.4-.4.7-.6 1.1-.7.4-.1.9-.3 1.9-.3 1-.1 1.3-.1 4-.1z"/></svg><span>Follow <b>@rest.restored</b> for a short sleep tip most days</span></a>
     </div>
   </section>
 </main>
@@ -259,9 +271,11 @@ input:focus{background:#fff;border-color:var(--lav)}
       .then(function(d){
         track('track', 'Lead', { content_name: 'sleep-quiz' });
         $('done-email').textContent = email;
-        $('r-score').textContent = d.score;
+        var s100 = (d.score100 != null) ? d.score100 : Math.round(100 - d.score / 24 * 100);
+        $('r-score').textContent = s100;
         $('r-band').textContent = BAND_NAME[d.band] || d.bandName;
-        $('r-dot').style.left = Math.min(97, Math.max(3, d.score / 24 * 100)) + '%';
+        $('r-dot').style.left = Math.min(97, Math.max(3, s100)) + '%';
+        $('plan-h').textContent = s100 >= 75 ? 'Want to keep it that way?' : 'Ready to raise your score?';
         $('r-line').textContent = d.bandLine;
         if (!d.emailed) {
           $('done-eyebrow').textContent = 'Your result';
