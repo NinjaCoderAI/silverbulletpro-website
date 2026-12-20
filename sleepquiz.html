@@ -93,6 +93,15 @@ input:focus{background:#fff;border-color:var(--lav)}
 .plan{display:flex;gap:16px;align-items:center;background:var(--linen);border-radius:18px;padding:16px;margin:18px 0 16px}
 .plan img{width:76px;border-radius:5px;box-shadow:0 10px 20px -8px #1F2A4477;flex:none}
 .plan p{margin:0;font-size:.95rem}
+.pp{background:var(--indigo);color:#F5F3FA;border-radius:20px;padding:20px 20px 16px;margin:20px 0 6px}
+.pp-k{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lav-2);margin:0 0 10px}
+.pp h3{font:500 1.75rem/1.1 var(--serif);margin:0 0 4px;color:#fff}
+.pp-promise{font:italic 400 1.1rem/1.3 var(--serif);color:var(--linen);margin:0 0 12px}
+.pp-body{font-size:.95rem;color:#DADCEB;margin:0 0 16px}.pp-body b{color:#fff}
+.pp .btn{background:var(--linen);color:var(--indigo);box-shadow:none}.pp .btn:hover{background:#fff}
+.pp-small{text-align:center;font-size:.8rem;color:#C9CBE0;margin:10px 0 0}
+.or{text-align:center;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--peri);margin:22px 0 0}
+.pp ~ .plan + .why + #cta{background:transparent;color:var(--indigo);border:2px solid var(--indigo);box-shadow:none}
 .why{margin:0 0 18px;padding:0;list-style:none}
 .why li{position:relative;padding:0 0 8px 26px;font-size:.95rem}
 .why li:before{content:"";position:absolute;left:4px;top:7px;width:10px;height:6px;border-left:2px solid #9EA571;border-bottom:2px solid #9EA571;transform:rotate(-45deg)}
@@ -177,6 +186,15 @@ input:focus{background:#fff;border-color:var(--lav)}
       <p id="r-line"></p>
       <p id="done-sub" class="muted">Your two personal tips are in your inbox at <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
       <div id="r-tips" hidden></div>
+      <div class="pp" id="pp" hidden>
+        <p class="pp-k">Your personal next step</p>
+        <h3 id="pp-name"></h3>
+        <p class="pp-promise" id="pp-promise"></p>
+        <p class="pp-body">Built around your biggest issue: <b id="pp-issue"></b>. One small step each evening for 7 nights, on a single page you can keep by the bed.</p>
+        <a class="btn" id="pp-cta" href="#">Get my plan · <span id="pp-price">£9</span> <span aria-hidden="true">&rarr;</span></a>
+        <p class="pp-small">Instant download · 30-day money-back guarantee</p>
+      </div>
+      <p class="or" id="or" hidden>Or go further with the full 30 days</p>
       <div class="plan">
         <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored guide cover">
         <p><strong id="plan-h">Ready to raise your score?</strong> <em>Rest Restored</em> is the full 30-day sleep reset for women 40+: one small step each evening, about 10 to 20 minutes, in the right order.</p>
@@ -186,7 +204,7 @@ input:focus{background:#fff;border-color:var(--lav)}
         <li>Your own sleep window, set on Day 7 and fine-tuned each week</li>
         <li>Instant download, 30-day money-back guarantee</li>
       </ul>
-      <a class="btn" id="cta" href="restrestored.html">Start the 30-day plan <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn" id="cta" href="restrestored.html">See the 30-day plan <span aria-hidden="true">&rarr;</span></a>
       <a class="insta" href="https://www.instagram.com/rest.restored/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1-1.1 0-1.8.2-2.4.5-.7.3-1.2.6-1.8 1.2S2.8 5 2.6 5.6c-.3.6-.4 1.3-.5 2.4C2 9 2 9.3 2 12s0 3.1.1 4.1c0 1.1.2 1.8.5 2.4.3.7.6 1.2 1.2 1.8s1.1.9 1.8 1.2c.6.3 1.3.4 2.4.5 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c1.1 0 1.8-.2 2.4-.5.7-.3 1.2-.6 1.8-1.2s.9-1.1 1.2-1.8c.3-.6.4-1.3.5-2.4.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c0-1.1-.2-1.8-.5-2.4-.3-.7-.6-1.2-1.2-1.8S19 2.8 18.4 2.6c-.6-.3-1.3-.4-2.4-.5C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 1 0 1.5.2 1.9.3.5.2.8.4 1.1.7.4.4.6.7.7 1.1.1.4.3.9.3 1.9.1 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.5-.3 1.9-.2.5-.4.8-.7 1.1-.4.4-.7.6-1.1.7-.4.1-.9.3-1.9.3-1 .1-1.3.1-4 .1s-3 0-4-.1c-1 0-1.5-.2-1.9-.3-.5-.2-.8-.4-1.1-.7-.4-.4-.6-.7-.7-1.1-.1-.4-.3-.9-.3-1.9-.1-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.5.3-1.9.2-.5.4-.8.7-1.1.4-.4.7-.6 1.1-.7.4-.1.9-.3 1.9-.3 1-.1 1.3-.1 4-.1z"/></svg><span>Follow <b>@rest.restored</b> for a short sleep tip most days</span></a>
     </div>
   </section>
@@ -208,6 +226,7 @@ input:focus{background:#fff;border-color:var(--lav)}
     ["I dreaded going to bed", "cool"]
   ];
   var OPTS = ["Never", "Sometimes", "Often", "Most nights"];
+  var PLANS = {"1": {"name": "The Switch-Off Plan", "promise": "7 nights to falling asleep faster", "issue": "taking a long time to fall asleep", "link": "https://buy.stripe.com/7sYfZh53AdNk6Vxc5T7ss0O"}, "2": {"name": "The 3am Plan", "promise": "7 nights to sleeping through again", "issue": "waking in the night and struggling to drop back off", "link": "https://buy.stripe.com/7sY3cvfIe38G5Rt1rf7ss0P"}, "3": {"name": "The Lie-In Plan", "promise": "7 nights to sleeping until your alarm", "issue": "waking too early and not getting back to sleep", "link": "https://buy.stripe.com/cNi5kD0Nk7oWenZ0nb7ss0Q"}, "4": {"name": "The Cool Nights Plan", "promise": "7 nights to calmer nights and fewer sweats", "issue": "night sweats and hot flushes waking you up", "link": "https://buy.stripe.com/3cI14n9jQ7oWenZ3zn7ss0R"}, "5": {"name": "The Quiet Mind Plan", "promise": "7 nights to switching off at bedtime", "issue": "a racing mind keeping you awake", "link": "https://buy.stripe.com/5kQbJ10Nk8t0gw74Dr7ss0S"}, "6": {"name": "The Morning Energy Plan", "promise": "7 nights to waking up refreshed", "issue": "feeling tired, foggy or irritable during the day", "link": "https://buy.stripe.com/fZu7sL0NkaB87ZB6Lz7ss0T"}, "7": {"name": "The Coffee & Wine Reset", "promise": "7 nights to deeper sleep without the crutches", "issue": "leaning on caffeine, naps or wine to get through", "link": "https://buy.stripe.com/9B65kDbrY8t0fs39XL7ss0U"}, "8": {"name": "The Bedtime Calm Plan", "promise": "7 nights to feeling at ease in bed again", "issue": "dreading going to bed", "link": "https://buy.stripe.com/00waEX7bIcJgfs3ee17ss0V"}};
   var BAND_NAME = { light: "Sleeping well", unsettled: "Unsettled", empty: "Running on empty" };
   var qs = new URLSearchParams(location.search), camp = qs.get('utm_campaign') || qs.get('utm_source') || '';
   var ans = new Array(8).fill(null), i = 0;
@@ -276,6 +295,14 @@ input:focus{background:#fff;border-color:var(--lav)}
         $('r-score').textContent = s100;
         $('r-band').textContent = BAND_NAME[d.band] || d.bandName;
         $('r-dot').style.left = Math.min(97, Math.max(3, s100)) + '%';
+        var top = (d.top && d.top[0]) ? d.top[0].q : 0, pl = PLANS[top];
+        if (pl) {
+          $('pp-name').textContent = pl.name; $('pp-promise').textContent = pl.promise;
+          $('pp-issue').textContent = pl.issue; $('pp-price').textContent = window.RR_US ? '$12' : '£9';
+          $('pp-cta').href = pl.link + '?client_reference_id=rr_quiz_plan';
+          $('pp-cta').onclick = function(){ track('track', 'InitiateCheckout', { content_name: '7night-plan', value: window.RR_US ? 12 : 9, currency: window.RR_US ? 'USD' : 'GBP' }); };
+          $('pp').hidden = false; $('or').hidden = false;
+        }
         $('plan-h').textContent = s100 >= 75 ? 'Want to keep it that way?' : 'Ready to raise your score?';
         $('r-line').textContent = d.bandLine;
         if (!d.emailed) {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Your 7-night plan · Rest Restored</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--night:#1E2C4D;--night-2:#283A63;--moon:#E8E5DC;--moon-ink:#283A63;--on:#F5F3FA;--muted:#C9CBE0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 85% 0%,#4C5E84 0%,var(--night-2) 45%,var(--night) 80%);color:var(--on);font:17px/1.65 "Inter",system-ui,sans-serif;padding:24px}
+.box{max-width:560px;text-align:center}
+.moon{width:64px;height:64px;border-radius:50%;box-shadow:inset -16px -5px 0 0 var(--moon);transform:rotate(-20deg);margin:0 auto 26px}
+h1{font:500 clamp(2rem,6vw,2.8rem)/1.12 "Newsreader",Georgia,serif;margin:0 0 14px}
+p{color:var(--muted);margin:0 0 1em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--moon);color:var(--moon-ink);font:600 1.05rem/1 "Inter",sans-serif;text-decoration:none;padding:19px 30px;border-radius:999px;margin:14px 0 26px;min-height:56px}
+.tip{background:#ffffff10;border:1px solid #ffffff1a;border-radius:16px;padding:18px 20px;text-align:left;font-size:.95rem}
+.tip b{color:var(--on)}
+a{color:#C9BAD9}
+.gift{background:#ffffff14;border:1px solid #ffffff26;border-radius:16px;padding:18px 20px;margin:0 0 22px}
+.gift p{margin:0 0 12px;font-size:.95rem}.gift b{color:#fff}
+.btn2{display:inline-block;color:#F5F3FA;border:1.5px solid #C9BAD9;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:600}
+.n1{background:#ffffff14;border:1px solid #ffffff26;border-radius:16px;padding:18px 20px;margin:0 0 22px;text-align:left}.n1 p{margin:0}.n1 .k{font:600 .72rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:#C9BAD9;margin:0 0 8px}.n1 b{color:#fff}.up{background:#E8E5DC;color:#283A63;border-radius:18px;padding:22px 20px;margin:0 0 22px;text-align:left}.up h2{font:500 1.45rem/1.2 "Newsreader",Georgia,serif;margin:0 0 8px}.up p{color:#3A4A70;margin:0 0 14px;font-size:.97rem}.up a.b{display:inline-block;background:#283A63;color:#fff;border-radius:999px;padding:14px 24px;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<main class="box">
+  <div class="moon"></div>
+  <h1 id="h">Thank you. Your plan is ready.</h1>
+  <p id="sub">Download it now and keep it on your phone. Night 1 starts tonight.</p>
+  <a class="btn" id="dl" href="/rr-9be41308c95f/plans/3am.pdf" target="_blank" rel="noopener">Open your plan (PDF) ↓</a>
+  <div class="n1"><p class="k">Tonight · Night 1</p><p><b id="n1t"></b>: <span id="n1b"></span></p></div>
+  <div class="up">
+    <h2>Want the full 30 days?</h2>
+    <p>Your 7-night plan tackles your biggest issue. <em>Rest Restored</em> is the complete 30-day reset for women 40+: all four areas of sleep, your own sleep window, the 3am card and the reviews that make it stick.</p>
+    <a class="b" href="/?utm_source=plan&amp;utm_medium=web&amp;utm_campaign=plan_upsell">See the full 30-day plan →</a>
+  </div>
+  <div class="tip">
+    <p><b>Keep this page:</b> bookmark it or save the PDF now. On iPhone, open the plan, tap Share, then "Save to Files" or "Books". On Android, tap ⋮ then "Download".</p>
+    <p style="margin:0">Lost your plan or need help? Email <a href="mailto:hello@restrestored.org">hello@restrestored.org</a> with the email address you paid with and we'll resend it.</p>
+  </div>
+</main>
+<script>
+const PLANS = {"switch-off": {"name": "The Switch-Off Plan", "promise": "7 nights to falling asleep faster", "n1": "Set your anchor", "n1b": "Choose a wake-up time you can keep within 30 minutes, seven days a week. Set the alarm tonight. Last coffee or tea before noon from tomorrow."}, "3am": {"name": "The 3am Plan", "promise": "7 nights to sleeping through again", "n1": "Turn the clock around", "n1b": "Face the clock to the wall and leave your phone outside the bedroom. Not knowing the time takes away half the panic."}, "early-waking": {"name": "The Lie-In Plan", "promise": "7 nights to sleeping until your alarm", "n1": "Black out the morning", "n1b": "Blackout blinds or an eye mask tonight. Early light through thin curtains is one of the most common causes of 5am waking."}, "cool-nights": {"name": "The Cool Nights Plan", "promise": "7 nights to calmer nights and fewer sweats", "n1": "Cool the bedroom", "n1b": "Open a window or run a fan tonight. Aim for 16 to 18\u00b0C (60 to 65\u00b0F). Cooler is better than you might think."}, "quiet-mind": {"name": "The Quiet Mind Plan", "promise": "7 nights to switching off at bedtime", "n1": "Book a worry window", "n1b": "Early this evening, not near bedtime, sit down for 15 minutes with a notebook and write down everything on your mind."}, "morning-energy": {"name": "The Morning Energy Plan", "promise": "7 nights to waking up refreshed", "n1": "Pick your wake-up time", "n1b": "Choose one you can keep within 30 minutes, every day. A steady wake time is the fastest route to steadier energy."}, "coffee-wine": {"name": "The Coffee & Wine Reset", "promise": "7 nights to deeper sleep without the crutches", "n1": "Draw the noon line", "n1b": "From tomorrow, last coffee or tea before 12. Caffeine stays in your system for hours; tea, cola and dark chocolate count."}, "bedtime-calm": {"name": "The Bedtime Calm Plan", "promise": "7 nights to feeling at ease in bed again", "n1": "Take the pressure off", "n1b": "Tonight, aim only to rest, not to sleep. Resting in a calm, dark room is useful on its own."}};
+const q = new URLSearchParams(location.search), slug = PLANS[q.get('p')] ? q.get('p') : null;
+if (slug) {
+  const p = PLANS[slug];
+  document.getElementById('h').textContent = 'Thank you. ' + p.name + ' is ready.';
+  document.getElementById('sub').textContent = p.promise.charAt(0).toUpperCase() + p.promise.slice(1) + '. Download it now and keep it on your phone. Night 1 starts tonight.';
+  document.getElementById('dl').href = '/rr-9be41308c95f/plans/' + slug + '.pdf';
+  document.getElementById('n1t').textContent = p.n1; document.getElementById('n1b').textContent = p.n1b;
+} else { document.querySelector('.n1').hidden = true; }
+const PIXEL_ID = "1853802285937740";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView');
+const sid = q.get('sid') || '';
+const usd = (function(){ try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } })();
+let seen = false; try { seen = localStorage.getItem('rr_p_' + sid) === '1'; } catch (e) {}
+if (sid && !seen) { fbq('track', 'Purchase', { currency: usd ? 'USD' : 'GBP', value: usd ? 12 : 9, content_name: '7night-plan', content_ids: [slug || 'unknown'] }, { eventID: sid });
+  try { localStorage.setItem('rr_p_' + sid, '1'); } catch (e) {} }
+</script>
+</body>
+</html>
