@@ -115,6 +115,12 @@ input:focus{border-color:var(--navy)}
 .sell .btn{font-size:25px}
 .trustline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:12px 0 0;font-size:.8rem;color:#B6C2D8}
 .sell .alt{display:block;text-align:center;margin:12px 0 0;color:#fff;font-weight:700;font-size:.92rem}
+.basic{margin:20px 0 0;padding:16px 15px;border:1.5px solid #ffffff38;border-radius:12px}
+.basic strong{display:block;color:#fff;font-size:1rem;margin:0 0 4px}
+.basic p{font-size:.9rem;margin:0 0 12px}
+.btn2{display:flex;justify-content:center;align-items:center;min-height:50px;border:2px solid var(--gold);border-radius:12px;color:var(--gold);font:italic 900 20px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:12px 10px;white-space:nowrap}
+.btn2:hover{background:#FFC62914}
+.btn2:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -8px 30px -10px #0D204155;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s}
 .sticky.on{transform:none}
 .sticky p{margin:0;font-size:.85rem;line-height:1.25;color:var(--muted)} .sticky p b{color:var(--ink);display:block;font-size:.95rem}
@@ -227,7 +233,7 @@ input:focus{border-color:var(--navy)}
         <div class="lab">Rough adult height (parents' formula)</div>
         <div class="big" id="h-big"></div>
         <p style="margin:0 0 6px;font-weight:700" id="h-range"></p>
-        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. A Silver report uses your child's own height, weight and age for a much closer answer.</p>
+        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Basic report is £19 (below).</p>
       </div>
 
       <h3 class="h3">What stood out, and what helps</h3>
@@ -252,6 +258,11 @@ input:focus{border-color:var(--navy)}
         <a class="btn" id="cta" href="growthwindow#pricing"><span>Get Silver report · <span id="r-price">£45</span></span></a>
         <div class="trustline"><span>✓ 14-day full refund</span><span>One-off, no subscription</span><span>Apple Pay · Google Pay · Klarna</span></div>
         <a class="alt" id="cta2" href="growthwindow#inside">See inside a sample report first</a>
+        <div class="basic">
+          <strong>Just want their predicted height?</strong>
+          <p>The Basic report works it out from your child's own height, weight and age, not just your heights, and shows how much of their adult height they've reached. One page, emailed in minutes.</p>
+          <a class="btn2" id="cta-basic" href="growthwindow?tier=basic&amp;utm_source=quiz#order"><span>Get the height report · <span id="b-price">£19</span></span></a>
+        </div>
       </div>
 
       <p id="done-sub" class="small">A copy of your result is on its way to <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
@@ -385,6 +396,8 @@ input:focus{border-color:var(--navy)}
           if (d.offer.note) { $('r-offer').textContent = '🎄 ' + d.offer.note; $('r-offer').hidden = false; }
           if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) { $('cta').href = d.offer.url; $('cta3').href = d.offer.url; }
         }
+        if (d.basic && /^https:\/\/silverbulletpro\.com\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('b-price').textContent = d.basic.price; }
+        $('cta-basic').addEventListener('click', function(){ track('trackCustom', 'BasicClick', { content_category: 'heightquiz_' + d.band }); });
         $('cta2').href = 'growthwindow?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
         show('s-done'); $('done-h').focus({preventScroll:true});
