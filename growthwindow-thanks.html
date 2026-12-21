@@ -79,7 +79,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
     $('n-remeasure').querySelector('b').textContent = 'Keep measuring';
     $('n-remeasure').querySelector('p').textContent = 'Your report gives the date to measure again. Each new measurement shows whether growth is speeding up, peaking or slowing down.';
   } else if (tier === 'basic') {
-    $('lede').textContent = 'Your one-page Growth Window report is being prepared and will arrive by email within minutes.';
+    $('lede').textContent = 'Your Bronze Height Snapshot is being prepared and will arrive by email within minutes.';
   } else {
     $('lede').textContent = 'Your 9-page Silver report is being prepared and will arrive by email within minutes, with a page for the coach and a plan for this month.';
   }
@@ -99,7 +99,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
   fbq('init', PIXEL);
   fbq('track', 'PageView');
 
-  var LIST = { basic: 29, silver: 99, gift: 99, later: 99, remeasure: 19 };
+  var LIST = { basic: 19, silver: 45, gift: 45, later: q.get('p') === 'bronze' ? 19 : 45, remeasure: 19 }; /* fallback only: the real amount comes from the order lookup below */
   var key = 'gwPurchase:' + (sid || tier + ':' + new Date().toDateString());
   var seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
   if (seen) return;

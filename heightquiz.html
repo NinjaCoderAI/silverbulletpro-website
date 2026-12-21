@@ -237,7 +237,7 @@ input:focus{border-color:var(--navy)}
         <div class="lab">Rough adult height (parents' formula)</div>
         <div class="big" id="h-big"></div>
         <p style="margin:0 0 6px;font-weight:700" id="h-range"></p>
-        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Basic report is £19 (below).</p>
+        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Bronze Height Snapshot is £19 (below).</p>
       </div>
 
       <h3 class="h3">What stood out, and what helps</h3>
@@ -259,13 +259,13 @@ input:focus{border-color:var(--navy)}
         </table>
         <p>5 minutes with a tape measure and scales at home, no X-ray. Your 9-page report arrives minutes later. It uses the Khamis-Roche method, published in the journal <i>Pediatrics</i>.</p>
         <p class="offer" id="r-offer" hidden></p>
-        <a class="btn" id="cta" href="growthwindow#pricing"><span>Get Silver report · <span id="r-price">£45</span></span></a>
+        <a class="btn" id="cta" href="growthwindow#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
         <div class="trustline"><span>✓ 14-day full refund</span><span>One-off, no subscription</span><span>Apple Pay · Google Pay · Klarna</span></div>
         <a class="alt" id="cta2" href="growthwindow#inside">See inside a sample report first</a>
         <div class="basic">
           <strong>Just want their predicted height?</strong>
-          <p>The Basic report works it out from your child's own height, weight and age, not just your heights, and shows how much of their adult height they've reached. One page, emailed in minutes.</p>
-          <a class="btn2" id="cta-basic" href="growthwindow?tier=basic&amp;utm_source=quiz#order"><span>Get the height report · <span id="b-price">£19</span></span></a>
+          <p>The Bronze Height Snapshot works it out from your child's own height, weight and age, not just your heights, and shows how much of their adult height they've reached. Pay now, add the measurements whenever you're ready, and the one-page report arrives minutes after.</p>
+          <a class="btn2" id="cta-basic" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W"><span>Get Bronze · <span id="b-price">£19</span></span></a>
         </div>
       </div>
 
@@ -399,8 +399,8 @@ input:focus{border-color:var(--navy)}
           if (d.offer.note) { $('r-offer').textContent = '🎄 ' + d.offer.note; $('r-offer').hidden = false; }
           if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) { $('cta').href = d.offer.url; $('cta3').href = d.offer.url; }
         }
-        if (d.basic && /^https:\/\/silverbulletpro\.com\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('b-price').textContent = d.basic.price; }
-        $('cta-basic').addEventListener('click', function(){ track('trackCustom', 'BasicClick', { content_category: 'heightquiz_' + d.band }); });
+        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('b-price').textContent = d.basic.price; }
+        $('cta-basic').addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: 19, currency: 'GBP', content_name: 'bronze', content_category: 'heightquiz_' + d.band }); });
         $('cta2').href = 'growthwindow?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
         show('s-done'); $('done-h').focus({preventScroll:true});
