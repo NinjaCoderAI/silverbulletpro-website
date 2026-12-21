@@ -100,29 +100,29 @@ input:focus{border-color:var(--navy)}
 .tip{background:var(--bg);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 10px}
 .tip strong{display:block;margin-bottom:3px;color:var(--navy)}
 .tip .lvl{display:inline-block;font:700 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:6px}
-.sell{background:var(--navy);color:#fff;border-radius:16px;padding:22px 18px 20px;margin:24px 0 14px}
-.sell h3{font:italic 900 30px/1 var(--display);text-transform:uppercase;margin:0 0 10px;color:#fff}
-.sell h3 span{color:var(--gold)}
-.sell p{color:#DCE4F2;font-size:.97rem}
-.cmp{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.3;margin:4px 0 16px}
-.cmp th{font-weight:800;text-align:left;padding:6px 6px;color:#B6C2D8;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
-.cmp th.s{background:var(--gold);color:var(--navy);border-radius:6px 6px 0 0;text-align:center}
-.cmp td{padding:9px 6px;border-top:1px solid #ffffff1f;color:#DCE4F2;vertical-align:top}
-.cmp td.fq{color:#8E9BB3;text-align:center}
-.cmp td.s{background:#ffffff12;color:#fff;font-weight:700;text-align:center}
-.cmp .y{color:var(--gold);font-weight:900}
-.offer{background:#FFC62914;border:1px solid #FFC62980;border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;font-size:.9rem;line-height:1.45;color:#F3F5FA;margin:0 0 14px}
-.sell .btn{font-size:25px}
+.next{background:var(--navy);color:#fff;border-radius:16px;padding:22px 18px 20px;margin:26px 0 22px}
+.next .lab{margin:0 0 6px;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.next h3{font:italic 900 32px/1 var(--display);text-transform:uppercase;margin:0 0 6px;color:#fff}
+.next .sub{margin:0 0 14px;color:#B6C2D8;font-style:italic}
+.next p{color:#E6ECF6;font-size:.97rem}
+.next b{color:#fff}
+.next .btn{font-size:23px;margin-top:6px;white-space:nowrap}
 .trustline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:12px 0 0;font-size:.8rem;color:#B6C2D8}
-.sell .alt{display:block;text-align:center;margin:12px 0 0;color:#fff;font-weight:700;font-size:.92rem}
-.basic{margin:20px 0 0;padding:16px 15px;border:1.5px solid #ffffff38;border-radius:12px}
-.basic strong{display:block;color:#fff;font-size:1rem;margin:0 0 4px}
-.basic p{font-size:.9rem;margin:0 0 12px}
-.btn2{display:flex;justify-content:center;align-items:center;min-height:50px;border:2px solid var(--gold);border-radius:12px;color:var(--gold);font:italic 900 20px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:12px 10px;white-space:nowrap}
-.btn2:hover{background:#FFC62914}
-.btn2:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.inbox{background:#EAF3FF;border:1px solid #B9D3F5;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:.88rem;line-height:1.45;color:var(--ink)}
-.inbox strong{display:block;font-size:.95rem;margin:0 0 3px;color:var(--navy);overflow-wrap:anywhere}
+.further-h{margin:0 0 10px;text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.further{border:1.5px solid var(--line);border-radius:16px;padding:18px 16px 16px;margin:0 0 16px}
+.further p{font-size:.95rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.3;margin:4px 0 14px}
+.cmp th{font-weight:800;text-align:left;padding:6px;color:var(--muted);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.cmp th.s{background:var(--gold);color:var(--navy);border-radius:6px 6px 0 0;text-align:center}
+.cmp td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}
+.cmp td.fq{color:var(--muted);text-align:center}
+.cmp td.s{background:var(--cream);color:var(--navy);font-weight:700;text-align:center}
+.cmp .y{color:var(--navy);font-weight:900}
+.offer{background:var(--cream);border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;font-size:.9rem;line-height:1.45;color:var(--ink);margin:0 0 14px}
+.btn2{display:flex;justify-content:center;align-items:center;min-height:52px;border:2px solid var(--navy);border-radius:12px;color:var(--navy);font:italic 900 21px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:12px 10px;white-space:nowrap}
+.btn2 s{opacity:.55;margin-right:6px}
+.btn2:hover{background:#0D20410d}
+.btn2:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -8px 30px -10px #0D204155;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s}
 .sticky.on{transform:none}
 .sticky p{margin:0;font-size:.85rem;line-height:1.25;color:var(--muted)} .sticky p b{color:var(--ink);display:block;font-size:.95rem}
@@ -243,36 +243,37 @@ input:focus{border-color:var(--navy)}
       <h3 class="h3">What stood out, and what helps</h3>
       <div id="r-tips"></div>
 
-      <div class="sell" id="sell">
-        <h3>What the quiz <span>can't</span> tell you</h3>
-        <p id="r-push"></p>
+      <div class="next" id="sell">
+        <p class="lab">Your next step</p>
+        <h3>Bronze Height Snapshot</h3>
+        <p class="sub" id="n-sub">Their predicted adult height, on one page</p>
+        <p id="n-lead">It works out their predicted adult height from their own height, weight and age, not just your heights, and shows how much growing is left.</p>
+        <p>No need to measure first. Pay now, add the numbers whenever you're ready, and the report arrives minutes later.</p>
+        <a class="btn" id="cta-basic" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W"><span>Get the Snapshot · <span id="b-price">£19</span></span></a>
+        <div class="trustline"><span>✓ 14-day full refund</span><span>Apple Pay · Google Pay · Klarna</span></div>
+      </div>
+
+      <p class="further-h">Or go further with the full Silver report</p>
+      <div class="further">
+        <p><span id="r-push"></span> Silver is the full 9-page season report.</p>
         <table class="cmp">
-          <thead><tr><th scope="col"><span class="hp">Feature</span></th><th scope="col" style="text-align:center">Free quiz</th><th scope="col" class="s">Silver report</th></tr></thead>
+          <thead><tr><th scope="col"><span class="hp">Feature</span></th><th scope="col" style="text-align:center">Free quiz</th><th scope="col" class="s">Silver</th></tr></thead>
           <tbody>
-            <tr><td>The growth signs you're seeing</td><td class="fq">Yes</td><td class="s"><span class="y">Yes</span></td></tr>
-            <tr><td>Predicted adult height</td><td class="fq">Rough, ±8.5 cm</td><td class="s">From their own height, weight &amp; age</td></tr>
+            <tr><td>Predicted adult height</td><td class="fq">Rough, ±8.5 cm</td><td class="s">From their own measurements</td></tr>
             <tr><td>Early, on-time or late developer</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
             <tr><td>How much of adult height they've reached</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
             <tr><td>Season plan: training load, sleep, food, growing pains</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
             <tr><td>One-page summary for the coach</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
           </tbody>
         </table>
-        <p>5 minutes with a tape measure and scales at home, no X-ray. Your 9-page report arrives minutes later. It uses the Khamis-Roche method, published in the journal <i>Pediatrics</i>.</p>
         <p class="offer" id="r-offer" hidden></p>
-        <a class="btn" id="cta" href="growthwindow#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
-        <div class="trustline"><span>✓ 14-day full refund</span><span>One-off, no subscription</span><span>Apple Pay · Google Pay · Klarna</span></div>
-        <a class="alt" id="cta2" href="growthwindow#inside">See inside a sample report first</a>
-        <div class="basic">
-          <strong>Just want their predicted height?</strong>
-          <p>The Bronze Height Snapshot works it out from your child's own height, weight and age, not just your heights, and shows how much of their adult height they've reached. Pay now, add the measurements whenever you're ready, and the one-page report arrives minutes after.</p>
-          <a class="btn2" id="cta-basic" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W"><span>Get Bronze · <span id="b-price">£19</span></span></a>
-        </div>
+        <a class="btn2" id="cta" href="growthwindow#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
+        <p class="small" style="text-align:center;margin:10px 0 0"><span id="r-promo" hidden>10% off applied at checkout · </span>14-day full refund · <a id="cta2" href="growthwindow#inside">See a sample report</a></p>
       </div>
-
     </div>
   </section>
 </main>
-<div class="sticky" id="sticky" aria-hidden="true"><p><b>Silver report · <span id="s-price">£45</span></b>Where they are in their growth</p><a class="btn" id="cta3" href="growthwindow#pricing" tabindex="-1">Get it</a></div>
+<div class="sticky" id="sticky" aria-hidden="true"><p><b>Height Snapshot · <span id="s-price">£19</span></b>Their predicted adult height</p><a class="btn" id="cta3" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W" tabindex="-1">Get it</a></div>
 <p class="foot small">This quiz is a guide for parents, not a medical assessment. Growth Window reports are statistical estimates for educational use, not medical advice. If you're worried about your child's growth or pain, speak to your GP.<br>Growth Window · Rest &amp; Growth · <a href="privacy.html">Privacy</a></p>
 
 <script>
@@ -395,18 +396,23 @@ input:focus{border-color:var(--navy)}
           return '<div class="tip"><strong>' + esc(t.title) + (t.level ? '<span class="lvl">You said: ' + LV[t.level] + '</span>' : '') + '</strong>' + esc(t.tip) + '</div>'; }).join('');
         $('r-push').textContent = d.push;
         if (d.offer) {
-          ['r-price','s-price'].forEach(function(id){ $(id).textContent = d.offer.price; });
+          if (d.offer.promo && d.offer.now) { $('r-price').innerHTML = '<s>' + esc(d.offer.price) + '</s>' + esc(d.offer.now); $('r-promo').hidden = false; }
+          else $('r-price').textContent = d.offer.price;
           if (d.offer.note) { $('r-offer').textContent = '🎄 ' + d.offer.note; $('r-offer').hidden = false; }
-          if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) { $('cta').href = d.offer.url; $('cta3').href = d.offer.url; }
+          if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) $('cta').href = d.offer.url;
         }
-        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('b-price').textContent = d.basic.price; }
-        $('cta-basic').addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: 19, currency: 'GBP', content_name: 'bronze', content_category: 'heightquiz_' + d.band }); });
+        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('cta3').href = d.basic.url; $('b-price').textContent = d.basic.price; $('s-price').textContent = d.basic.price; }
+        var P = ans.sex === 'boy' ? { his: 'his', His: 'His', child: 'your son' } : ans.sex === 'girl' ? { his: 'her', His: 'Her', child: 'your daughter' } : { his: 'their', His: 'Their', child: 'your child' };
+        $('n-sub').textContent = P.His + ' predicted adult height, on one page';
+        if (d.height) $('n-lead').innerHTML = 'Your quiz put ' + P.child + ' somewhere between <b>' + esc(d.height.lowFt.replace(' in', '')) + '</b> and <b>' + esc(d.height.highFt.replace(' in', '')) + '</b>. That\'s a wide window. The Height Snapshot narrows it down using ' + P.his + ' own height, weight and age, and shows how much growing is left.';
+        else $('n-lead').textContent = 'It works out ' + P.his + ' predicted adult height from ' + P.his + ' own height, weight and age, and shows how much growing is left.';
+        ['cta-basic','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: 19, currency: 'GBP', content_name: 'bronze', content_category: 'heightquiz_' + d.band }); }); });
         $('cta2').href = 'growthwindow?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
         show('s-done'); $('done-h').focus({preventScroll:true});
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('needle').style.transform = 'rotate(' + (d.score / 100 * 180 - 90) + 'deg)'; countUp(d.score); }); });
-        var price = parseInt(String(d.offer && d.offer.price || '45').replace(/\D/g,''), 10) || 45;
-        ['cta','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: price, currency: 'GBP', content_name: 'silver', content_category: 'heightquiz_' + d.band }); }); });
+        var price = parseFloat(String(d.offer && (d.offer.now || d.offer.price) || '45').replace(/[^\d.]/g,'')) || 45;
+        $('cta').addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: price, currency: 'GBP', content_name: 'silver', content_category: 'heightquiz_' + d.band }); });
         if ('IntersectionObserver' in window) {
           var seen = false;
           new IntersectionObserver(function(es){ es.forEach(function(x){
