@@ -111,6 +111,10 @@ input:focus{border-color:var(--navy)}
 .further-h{margin:0 0 10px;text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .further{border:1.5px solid var(--line);border-radius:16px;padding:18px 16px 16px;margin:0 0 16px}
 .further p{font-size:.95rem}
+.further-top{margin:0 0 12px}
+.further-top img{width:100%;max-width:340px;height:auto;display:block;margin:-4px auto 12px}
+.further-top p{margin:0 0 6px}
+.further-top .ft-h{font:italic 900 24px/1.05 var(--display);text-transform:uppercase;color:var(--navy);margin:0 0 8px}
 .cmp{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.3;margin:4px 0 14px}
 .cmp th{font-weight:800;text-align:left;padding:6px;color:var(--muted);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
 .cmp th.s{background:var(--gold);color:var(--navy);border-radius:6px 6px 0 0;text-align:center}
@@ -255,7 +259,10 @@ input:focus{border-color:var(--navy)}
 
       <p class="further-h">Or go further with the full Silver report</p>
       <div class="further">
-        <p><span id="r-push"></span> Silver is the full 9-page season report.</p>
+        <div class="further-top">
+          <img src="gw-media/gw-silver-stack.jpg" width="640" height="581" alt="Pages from a sample Silver report: the cover, the summary page and the page for the coach" loading="lazy">
+          <div><p class="ft-h">The full Silver report</p><p><span id="r-push"></span> 9 pages, with a season plan and a page for the coach.</p></div>
+        </div>
         <table class="cmp">
           <thead><tr><th scope="col"><span class="hp">Feature</span></th><th scope="col" style="text-align:center">Free quiz</th><th scope="col" class="s">Silver</th></tr></thead>
           <tbody>
