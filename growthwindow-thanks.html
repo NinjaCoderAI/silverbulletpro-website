@@ -99,7 +99,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
   fbq('init', PIXEL);
   fbq('track', 'PageView');
 
-  var LIST = { basic: 19, silver: 45, gift: 45, later: q.get('p') === 'bronze' ? 19 : 45, remeasure: 19 }; /* fallback only: the real amount comes from the order lookup below */
+  var LIST = { basic: 19, silver: 45, gift: 45, later: q.get('p') === 'bronze' ? (q.get('m') === 'us' ? 29 : 19) : 45, remeasure: 19 }; /* fallback only: the real amount comes from the order lookup below */
   var key = 'gwPurchase:' + (sid || tier + ':' + new Date().toDateString());
   var seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
   if (seen) return;

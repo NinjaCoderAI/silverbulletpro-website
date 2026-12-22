@@ -51,6 +51,10 @@ p{margin:0 0 1em}
 .lead-q{font-weight:700;color:var(--muted);margin:0 0 6px;font-size:.95rem}
 .q{font:italic 800 clamp(28px,7.4vw,34px)/1.02 var(--display);text-transform:none;margin:0 0 18px;color:var(--navy)}
 .opts{display:grid;gap:10px}
+.inbox{background:var(--cream);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:.92rem;line-height:1.45}
+.lastq label{margin-top:4px}
+.lastq .agelab{margin:6px 0 10px}
+.lastq .btn{margin-top:18px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:15px 16px;font:700 1.02rem/1.2 var(--body);color:var(--ink);cursor:pointer}
 .opt:hover{border-color:var(--navy);background:#fff}
 .opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);flex:none;background:#fff}
@@ -60,7 +64,7 @@ p{margin:0 0 1em}
 /* gate */
 label{display:block;font-weight:800;font-size:.92rem;margin:0 0 6px}
 label span{font-weight:600;color:var(--muted)}
-input[type=email],input[type=number]{width:100%;font:400 1.05rem var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
+input[type=email],input[type=number],input[type=text]{width:100%;font:400 1.05rem var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
 input:focus{border-color:var(--navy)}
 .hbox{background:var(--bg);border-radius:14px;padding:16px 14px 4px;margin:4px 0 16px}
 .hbox h3{font:italic 800 22px/1 var(--display);text-transform:uppercase;margin:0 0 4px;color:var(--navy)}
@@ -163,6 +167,14 @@ input:focus{border-color:var(--navy)}
       <p class="lead-q" id="q-lead">About your player</p>
       <h2 class="q" id="q-text" tabindex="-1"></h2>
       <div class="opts" id="q-opts" role="group" aria-labelledby="q-text"></div>
+      <div class="lastq" id="q-last" hidden>
+        <div class="err" id="q-err" hidden role="alert"></div>
+        <label for="cname">Their first name</label>
+        <input type="text" id="cname" autocomplete="off" autocapitalize="words" maxlength="30" placeholder="e.g. Jamie">
+        <p class="agelab" id="age-lab"><b>Their age</b></p>
+        <div class="opts" id="age-opts" role="group" aria-labelledby="age-lab"></div>
+        <button class="btn" id="q-next" type="button">See my score <span aria-hidden="true">&rarr;</span></button>
+      </div>
       <button class="back" id="q-back" type="button" hidden>&larr; Back</button>
     </div>
   </section>
@@ -207,7 +219,7 @@ input:focus{border-color:var(--navy)}
     <div class="pad">
       <div class="tag" id="done-tag">Copy sent to your inbox</div>
       <h2 tabindex="-1" id="done-h">Your result</h2>
-      <div class="inbox" id="done-sub" role="note"><strong>📩 A copy is on its way to <span id="done-email"></span></strong>It comes from <b>David at Growth Window</b> (david@silverbulletpro.com). Not there in 5 minutes? Check your <b>spam, junk or Promotions</b> folder, mark it “Not spam”, and add david@silverbulletpro.com to your contacts so the follow-up tips reach you too.</div>
+      <div class="inbox" id="done-sub" role="note"><strong>📩 A copy is on its way to <span id="done-email"></span></strong><br>It comes from <b>David at Growth Window</b> (david@silverbulletpro.com). Not there in 5 minutes? Check your <b>spam, junk or Promotions</b> folder, mark it “Not spam”, and add david@silverbulletpro.com to your contacts so the follow-up tips reach you too.</div>
 
       <div class="score">
         <div class="lab">Growth Impact Score</div>
@@ -241,7 +253,7 @@ input:focus{border-color:var(--navy)}
         <div class="lab">Rough adult height (parents' formula)</div>
         <div class="big" id="h-big"></div>
         <p style="margin:0 0 6px;font-weight:700" id="h-range"></p>
-        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Bronze Height Snapshot is £19 (below).</p>
+        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Bronze Height Snapshot is <span class="js-bp">£19</span> (below).</p>
       </div>
 
       <h3 class="h3">What stood out, and what helps</h3>
@@ -288,9 +300,9 @@ input:focus{border-color:var(--navy)}
   var API = "https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/gw-quiz";
   var PIXEL = "1146818871328119";
   var STEPS = [
-    { k: 'sex', lead: 'About your player', q: 'Is your player a boy or a girl?', o: [['boy','Boy'],['girl','Girl']] },
-    { k: 'age', lead: 'About your player', q: 'How old are they?', o: [['u9','8 or under'],['9-10','9 to 10'],['11-12','11 to 12'],['13-14','13 to 14'],['15+','15 or over']] }
+    { k: 'sex', lead: 'About your player', q: 'Is your player a boy or a girl?', o: [['boy','Boy'],['girl','Girl']] }
   ];
+  var AGES = [['u9','8 or under'],['9-10','9 to 10'],['11-12','11 to 12'],['13-14','13 to 14'],['15+','15 or over']];
   [
     "They look noticeably smaller or bigger than teammates their age",
     "They've been overlooked or left out, and I wonder if size plays a part",
@@ -301,15 +313,41 @@ input:focus{border-color:var(--navy)}
     "Their confidence on the pitch has dipped",
     "I wonder if I'm doing enough to support their development"
   ].forEach(function(t, n){ STEPS.push({ k: n, lead: 'This season…', q: t, o: [[0,'Not at all'],[1,'A little'],[2,'Quite a bit'],[3,'A lot']] }); });
+  // Last question: first name and age, used to personalise the result and the emails.
+  STEPS.push({ k: 'age', last: true, lead: 'Last question', q: 'What’s your player’s first name, and how old are they?' });
   var N = STEPS.length, LV = ['', 'a little', 'quite a bit', 'a lot'];
   var qs = new URLSearchParams(location.search), camp = qs.get('utm_campaign') || qs.get('utm_source') || '';
   var ans = {}, i = 0, unit = 'cm';
+
+  // Market: US visitors see dollars, US checkout links, feet and inches first and US wording.
+  // ?m=us or ?m=uk overrides; otherwise the browser's time zone decides (no location lookup).
+  var MK = (function(){
+    var m = (qs.get('m') || '').toLowerCase(); if (m === 'us' || m === 'uk') return m;
+    try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/^America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Yakutat|Nome|Metlakatla|Adak)|^Pacific\/Honolulu$|^US\//.test(tz)) return 'us';
+    } catch (e) {}
+    return 'uk';
+  })();
+  var US = MK === 'us', CUR = US ? 'USD' : 'GBP';
 
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL); fbq('track', 'PageView');
   var track = function(){ try { fbq.apply(null, arguments); } catch(e){} };
 
   var $ = function(id){ return document.getElementById(id); };
+  // US: dollars, US wording and feet + inches by default. Prices from the server replace these after the quiz.
+  if (US) {
+    var SW = [[/young footballers/g,'young soccer players'],[/footballers/g,'soccer players'],[/footballer/g,'soccer player'],[/Football/g,'Soccer'],[/football/g,'soccer'],
+      [/\bMum\b/g,'Mom'],[/\bGP\b/g,'pediatrician'],[/about 8\.5 cm \(3 in\)/g,'about 3 inches (8.5 cm)'],[/±8\.5 cm/g,'±3 in'],[/£19/g,'$29'],[/£45/g,'$45'],[/£/g,'$']];
+    var swap = function(t){ return SW.reduce(function(x, r){ return x.replace(r[0], r[1]); }, t); };
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), tn;
+    while ((tn = w.nextNode())) { if (!tn.parentNode || /^(SCRIPT|STYLE)$/.test(tn.parentNode.nodeName)) continue; var v = swap(tn.nodeValue); if (v !== tn.nodeValue) tn.nodeValue = v; }
+    document.querySelectorAll('[aria-label],[alt]').forEach(function(e){ ['aria-label','alt'].forEach(function(k){ if (e.hasAttribute(k)) e.setAttribute(k, swap(e.getAttribute(k))); }); });
+    document.title = swap(document.title);
+    $('cta-basic').href = $('cta3').href = 'https://buy.stripe.com/cNidR9gMi6kSfs3gm97ss0X';
+    $('cta').href = 'growthwindowus#pricing';
+    setTimeout(function(){ var ftb = document.querySelector('[data-u="ft"]'); if (ftb) ftb.click(); }, 0);
+  }
   function show(id){ ['s-intro','s-q','s-gate','s-done'].forEach(function(s){ $(s).hidden = s !== id; }); window.scrollTo(0,0); }
 
   function render(){
@@ -318,6 +356,9 @@ input:focus{border-color:var(--navy)}
     $('q-fill').style.width = ((i+1)/N*100) + '%';
     $('q-lead').textContent = st.lead;
     $('q-text').textContent = st.q;
+    $('q-opts').hidden = !!st.last; $('q-last').hidden = !st.last; $('q-err').hidden = true;
+    $('q-back').hidden = i === 0;
+    if (st.last) { renderAges(); $('q-text').focus({preventScroll:true}); return; }
     var box = $('q-opts'); box.innerHTML = '';
     st.o.forEach(function(op){
       var v = op[0], on = ans[st.k] === v;
@@ -333,6 +374,28 @@ input:focus{border-color:var(--navy)}
     $('q-back').hidden = i === 0;
     $('q-text').focus({preventScroll:true});
   }
+  function renderAges(){
+    var box = $('age-opts'); box.innerHTML = '';
+    AGES.forEach(function(op){
+      var on = ans.age === op[0], b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (on ? ' sel' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var d = document.createElement('span'); d.className = 'dot'; d.setAttribute('aria-hidden','true');
+      var t = document.createElement('span'); t.textContent = op[1];
+      b.appendChild(d); b.appendChild(t);
+      b.addEventListener('click', function(){ ans.age = op[0]; $('q-err').hidden = true;
+        Array.prototype.forEach.call(box.children, function(c){ c.classList.toggle('sel', c === b); c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); });
+      box.appendChild(b);
+    });
+  }
+  function cleanName(v){ return String(v || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+  $('q-next').addEventListener('click', function(){
+    var n = cleanName($('cname').value);
+    if (!n) { $('q-err').textContent = 'Please add their first name.'; $('q-err').hidden = false; $('cname').focus(); return; }
+    if (!ans.age) { $('q-err').textContent = 'Please choose their age.'; $('q-err').hidden = false; return; }
+    ans.name = n;
+    track('trackCustom', 'QuizComplete', { brand: 'growth_window' }); show('s-gate'); $('gate-h').focus();
+  });
+  $('cname').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('q-next').click(); } });
   var busy = false;
   function pick(v, el){
     if (busy) return; busy = true;
@@ -342,7 +405,6 @@ input:focus{border-color:var(--navy)}
     setTimeout(function(){
       busy = false;
       if (i < N - 1) { i++; render(); }
-      else { track('trackCustom', 'QuizComplete', { brand: 'growth_window' }); show('s-gate'); $('gate-h').focus(); }
     }, 260);
   }
   $('start').addEventListener('click', function(){ track('trackCustom', 'QuizStart', { brand: 'growth_window' }); show('s-q'); render(); });
@@ -378,9 +440,10 @@ input:focus{border-color:var(--navy)}
     var mum = cmOf('mum'), dad = cmOf('dad'), wantsHeight = mum || dad;
     if (wantsHeight && (!(mum >= 120 && mum <= 220) || !(dad >= 120 && dad <= 230))) return fail('For the height estimate, please add both parents\' heights, or leave them blank to skip it.');
     for (var n = 0; n < N; n++) if (ans[STEPS[n].k] === undefined) { i = n; show('s-q'); render(); return; }
+    if (!ans.name) { i = N - 1; show('s-q'); render(); return; }
     var go = $('go'); go.disabled = true; go.textContent = 'Working it out…';
     var answers = []; for (var a = 0; a < 8; a++) answers.push(ans[a]);
-    var payload = { answers: answers, child_sex: ans.sex, age_band: ans.age, email: email, consent_text: $('consent').textContent, utm_campaign: camp, website: $('web').value };
+    var payload = { answers: answers, child_sex: ans.sex, age_band: ans.age, child_name: ans.name, market: MK, email: email, consent_text: $('consent').textContent, utm_campaign: camp, website: $('web').value };
     if (wantsHeight) { payload.mum_cm = mum; payload.dad_cm = dad; }
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
@@ -395,8 +458,8 @@ input:focus{border-color:var(--navy)}
           $('t-title').textContent = d.timing.title; $('t-line').textContent = d.timing.line; $('r-timing').hidden = false;
         }
         if (d.height) {
-          $('h-big').innerHTML = Math.round(d.height.cm) + ' cm <small>(' + esc(d.height.ftin) + ')</small>';
-          $('h-range').textContent = 'Likely range: ' + d.height.low + ' to ' + d.height.high + ' cm (' + d.height.lowFt + ' to ' + d.height.highFt + ')';
+          $('h-big').innerHTML = esc(d.height.big || (Math.round(d.height.cm) + ' cm')) + ' <small>(' + esc(d.height.small || d.height.ftin) + ')</small>';
+          $('h-range').textContent = d.height.range || ('Likely range: ' + d.height.low + ' to ' + d.height.high + ' cm (' + d.height.lowFt + ' to ' + d.height.highFt + ')');
           $('r-height').hidden = false;
         }
         $('r-tips').innerHTML = d.top.map(function(t){
@@ -408,18 +471,20 @@ input:focus{border-color:var(--navy)}
           if (d.offer.note) { $('r-offer').textContent = '🎄 ' + d.offer.note; $('r-offer').hidden = false; }
           if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) $('cta').href = d.offer.url;
         }
-        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('cta3').href = d.basic.url; $('b-price').textContent = d.basic.price; $('s-price').textContent = d.basic.price; }
+        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('cta3').href = d.basic.url; $('b-price').textContent = d.basic.price; $('s-price').textContent = d.basic.price; document.querySelectorAll('.js-bp').forEach(function(e){ e.textContent = d.basic.price; }); }
         var P = ans.sex === 'boy' ? { his: 'his', His: 'His', child: 'your son' } : ans.sex === 'girl' ? { his: 'her', His: 'Her', child: 'your daughter' } : { his: 'their', His: 'Their', child: 'your child' };
+        var nm = d.name || ans.name, nmPoss = nm ? nm + (/s$/i.test(nm) ? '’' : '’s') : '';
+        if (nm) { P.child = nm; P.His = nmPoss; $('done-h').textContent = nmPoss + ' result'; }
         $('n-sub').textContent = P.His + ' predicted adult height, on one page';
         if (d.height) $('n-lead').innerHTML = 'Your quiz put ' + P.child + ' somewhere between <b>' + esc(d.height.lowFt.replace(' in', '')) + '</b> and <b>' + esc(d.height.highFt.replace(' in', '')) + '</b>. That\'s a wide window. The Height Snapshot narrows it down using ' + P.his + ' own height, weight and age, and shows how much growing is left.';
         else $('n-lead').textContent = 'It works out ' + P.his + ' predicted adult height from ' + P.his + ' own height, weight and age, and shows how much growing is left.';
-        ['cta-basic','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: 19, currency: 'GBP', content_name: 'bronze', content_category: 'heightquiz_' + d.band }); }); });
-        $('cta2').href = 'growthwindow?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
+        ['cta-basic','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: (d.basic && d.basic.value) || (US ? 29 : 19), currency: d.currency || CUR, content_name: 'bronze', content_category: 'heightquiz_' + d.band }); }); });
+        $('cta2').href = (US ? 'growthwindowus' : 'growthwindow') + '?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
         show('s-done'); $('done-h').focus({preventScroll:true});
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('needle').style.transform = 'rotate(' + (d.score / 100 * 180 - 90) + 'deg)'; countUp(d.score); }); });
         var price = parseFloat(String(d.offer && (d.offer.now || d.offer.price) || '45').replace(/[^\d.]/g,'')) || 45;
-        $('cta').addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: price, currency: 'GBP', content_name: 'silver', content_category: 'heightquiz_' + d.band }); });
+        $('cta').addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: price, currency: d.currency || CUR, content_name: 'silver', content_category: 'heightquiz_' + d.band }); });
         if ('IntersectionObserver' in window) {
           var seen = false;
           new IntersectionObserver(function(es){ es.forEach(function(x){
