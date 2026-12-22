@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free Height Quiz for Football Parents – Growth Window</title>
-<meta name="description" content="10 quick questions, 2 minutes. Get a Growth Impact Score out of 100 for your young footballer, see when their growth spurt is likely, and get a rough adult height.">
+<meta name="description" content="10 quick questions, 2 minutes. Get a Growth Impact Score out of 100 for your young footballer and a rough adult height from both parents' heights.">
 <meta property="og:title" content="Is growth affecting your child's game? Free 2-minute Height Quiz">
 <meta property="og:description" content="For parents of young footballers: too small for their age group, moved position, sore knees, or wondering if you're doing enough. Get a rough adult height too.">
 <meta property="og:image" content="https://growthwindow.org/gw-media/review-paul.jpg">
@@ -110,7 +110,7 @@ input:focus{border-color:var(--navy)}
 .next .sub{margin:0 0 14px;color:#B6C2D8;font-style:italic}
 .next p{color:#E6ECF6;font-size:.97rem}
 .next b{color:#fff}
-.next .btn{font-size:23px;margin-top:6px;white-space:nowrap}
+.next .btn{font-size:22px;margin-top:6px;text-align:center;line-height:1.05}
 .trustline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:12px 0 0;font-size:.8rem;color:#B6C2D8}
 .further-h{margin:0 0 10px;text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .further{border:1.5px solid var(--line);border-radius:16px;padding:18px 16px 16px;margin:0 0 16px}
@@ -135,6 +135,38 @@ input:focus{border-color:var(--navy)}
 .sticky.on{transform:none}
 .sticky p{margin:0;font-size:.85rem;line-height:1.25;color:var(--muted)} .sticky p b{color:var(--ink);display:block;font-size:.95rem}
 .sticky .btn{width:auto;min-height:48px;font-size:20px;padding:12px 18px}
+/* v10 result: range bars, locked list, ladder */
+.height .spread{margin:0 0 12px;font-size:.95rem}
+.bars{margin:6px 0 10px}
+.bar-l{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--navy);margin:10px 0 4px}
+.bar-l span{font-weight:600;color:var(--muted)}
+.track2{position:relative;height:30px;border-radius:8px;background:#ffffffaa}
+.track2 i{position:absolute;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font:800 .78rem/1 var(--body);font-style:normal;white-space:nowrap}
+.track2 .wide{left:4%;right:4%;background:#F6B98E;color:var(--navy)}
+.track2 .tight{background:var(--navy);color:var(--gold)}
+.height .cite{font-size:.8rem;color:var(--muted);margin:2px 0 0;line-height:1.45}
+.locked{margin:22px 0 0}
+.locked .h3{margin-top:0}
+.locked ul{list-style:none;padding:0;margin:10px 0 0}
+.locked li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-weight:700;color:var(--navy);line-height:1.35}
+.locked li small{display:block;font-weight:600;color:var(--muted);font-size:.86rem;margin-top:2px}
+.locked li .lk{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cream);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px}
+.locked .tease{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:.93rem;margin:0}
+.next ul{margin:4px 0 14px;padding-left:20px;color:#E6ECF6;font-size:.95rem}
+.next li{margin:0 0 4px}
+.ladder{width:100%;border-collapse:separate;border-spacing:0;font-size:.8rem;line-height:1.25;margin:6px 0 18px}
+.ladder th{padding:8px 4px;font-size:.72rem;font-weight:800;text-align:center;color:var(--muted);vertical-align:bottom}
+.ladder th b{display:block;font:italic 900 17px/1 var(--display);text-transform:uppercase;color:var(--navy)}
+.ladder th.b{background:var(--navy);color:#B6C2D8;border-radius:10px 10px 0 0}
+.ladder th.b b{color:var(--gold)}
+.ladder th .pick{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ladder td{padding:9px 4px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+.ladder td:first-child{text-align:left;color:var(--ink);font-weight:700;padding-left:0}
+.ladder td.b{background:var(--cream);color:var(--navy);font-weight:800;border-left:2px solid var(--navy);border-right:2px solid var(--navy)}
+.ladder tr:last-child td.b{border-bottom:2px solid var(--navy);border-radius:0 0 10px 10px}
+.ladder .y{color:var(--navy);font-weight:900;font-size:1rem}
+.ladder .n{color:#B8C1D1}
+.care{background:#FBEDEC;border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.45;margin:0 0 16px}
 .foot{max-width:560px;margin:0 auto;padding:0 18px 36px;text-align:center}
 .foot a{color:inherit}
 </style>
@@ -150,10 +182,9 @@ input:focus{border-color:var(--navy)}
       <h1>Is growth affecting your child's <em>game?</em></h1>
       <p class="muted">Ten quick questions for parents of young footballers. Smaller than the rest of the team? Moved out of position? Sore knees after training? Wondering if you're doing enough? It's all in here.</p>
       <ul class="ticks">
-        <li>Your Growth Impact Score out of 100, and exactly what it means</li>
-        <li>When their big growth spurt is likely, for their age</li>
-        <li>A rough adult height from your own heights</li>
-        <li>The 2 or 3 things that will help most right now</li>
+        <li>Your Growth Impact Score out of 100, and what it means</li>
+        <li>A rough adult height from both parents' heights</li>
+        <li>What their own measurements would add</li>
       </ul>
       <button class="btn" id="start" type="button">Start the quiz <span aria-hidden="true">&rarr;</span></button>
       <p class="stars"><b aria-hidden="true">★★★★★</b> 5-star reviews from football parents</p>
@@ -184,7 +215,7 @@ input:focus{border-color:var(--navy)}
     <div class="pad">
       <div class="tag">All done</div>
       <h2 tabindex="-1" id="gate-h">Your score is ready</h2>
-      <p class="muted">Where should we send it? You'll see your Growth Impact Score out of 100 straight away, with what it means and the things most likely to help, and we'll email you a copy.</p>
+      <p class="muted">Where should we send it? You'll see your Growth Impact Score out of 100 and their rough adult height straight away, and we'll email you a copy.</p>
       <form id="f" novalidate>
         <div class="err" id="err" hidden role="alert"></div>
         <label for="email">Email address</label>
@@ -219,7 +250,7 @@ input:focus{border-color:var(--navy)}
     <div class="pad">
       <div class="tag" id="done-tag">Copy sent to your inbox</div>
       <h2 tabindex="-1" id="done-h">Your result</h2>
-      <div class="inbox" id="done-sub" role="note"><strong>📩 A copy is on its way to <span id="done-email"></span></strong><br>It comes from <b>David at Growth Window</b> (david@growthwindow.org). Not there in 5 minutes? Check your <b>spam, junk or Promotions</b> folder, mark it “Not spam”, and add david@growthwindow.org to your contacts so the follow-up tips reach you too.</div>
+      <div class="inbox" id="done-sub" role="note">📩 A copy is on its way to <b id="done-email"></b> from david@growthwindow.org. Not there in 5 minutes? Check <b>spam or Promotions</b>.</div>
 
       <div class="score">
         <div class="lab">Growth Impact Score</div>
@@ -236,63 +267,74 @@ input:focus{border-color:var(--navy)}
         <p class="key"><b>What it measures:</b> how much of what you're seeing on the pitch fits a growth spurt. The higher the score, the more likely the size gaps, aches and wobbles are down to growth and timing, not ability.</p>
       </div>
 
-      <h3 class="h3">What your score means</h3>
-      <p id="r-line"></p>
-      <div class="means">
-        <div><strong>It is</strong>A read on how much growth is shaping their football right now, from what you've noticed this season.</div>
-        <div><strong>It isn't</strong>A talent score, a prediction of whether they'll make it, or a medical test.</div>
-      </div>
-
-      <div class="timing" id="r-timing" hidden>
-        <div class="lab" id="t-lab"></div>
-        <h3 id="t-title"></h3>
-        <p id="t-line"></p>
-      </div>
+      <p id="r-line" hidden></p>
 
       <div class="height" id="r-height" hidden>
-        <div class="lab">Rough adult height (parents' formula)</div>
+        <div class="lab" id="h-lab">Rough adult height (parents' formula)</div>
         <div class="big" id="h-big"></div>
-        <p style="margin:0 0 6px;font-weight:700" id="h-range"></p>
-        <p class="small" style="margin:0">This uses only your heights, so it can be out by about 8.5 cm (3 in) either way. For a much closer answer from your child's own height, weight and age, the Bronze Height Snapshot is <span class="js-bp">£19</span> (below).</p>
+        <p class="spread" id="h-spread"></p>
+        <div class="bars" aria-hidden="true">
+          <div class="bar-l">Free quiz <span>your heights only</span></div>
+          <div class="track2"><i class="wide" id="bar-wide"></i></div>
+          <div class="bar-l">Bronze Height Snapshot <span id="bar-who">their own height, weight and age</span></div>
+          <div class="track2"><i class="tight" id="bar-tight"></i></div>
+        </div>
+        <p class="cite">The Bronze method (Khamis-Roche, published in <i>Pediatrics</i>) predicts adult height to within about 5 cm (2 in) for 9 in 10 children. It's still an estimate, and the report says so.</p>
       </div>
 
-      <h3 class="h3">What stood out, and what helps</h3>
-      <div id="r-tips"></div>
+      <div class="locked">
+        <h3 class="h3" id="lk-h">What the quiz can't tell you</h3>
+        <p class="tease" id="lk-tease" hidden></p>
+        <ul>
+          <li><span class="lk" aria-hidden="true">🔒</span><span><span id="lk-1">Their predicted adult height</span><small>to within about 5 cm, not 8.5</small></span></li>
+          <li><span class="lk" aria-hidden="true">🔒</span><span><span id="lk-2">How much of their adult height they've reached</span><small>as a percentage, today</small></span></li>
+          <li><span class="lk" aria-hidden="true">🔒</span><span><span id="lk-3">How much growing is left</span><small>in cm and in feet and inches</small></span></li>
+          <li><span class="lk" aria-hidden="true">🔒</span><span><span id="lk-4">Early, on time or late developer</span><small>and whether today's size gap is likely to close</small></span></li>
+          <li><span class="lk" aria-hidden="true">🔒</span><span><span id="lk-5">What their growth stage means for training</span><small>so you know what to watch for this season</small></span></li>
+        </ul>
+      </div>
 
       <div class="next" id="sell">
         <p class="lab">Your next step</p>
         <h3>Bronze Height Snapshot</h3>
-        <p class="sub" id="n-sub">Their predicted adult height, on one page</p>
-        <p id="n-lead">It works out their predicted adult height from their own height, weight and age, not just your heights, and shows how much growing is left.</p>
-        <p>No need to measure first. Pay now, add the numbers whenever you're ready, and the report arrives minutes later.</p>
-        <a class="btn" id="cta-basic" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W"><span>Get the Snapshot · <span id="b-price">£19</span></span></a>
+        <p class="sub" id="n-sub">All five answers above, on one page</p>
+        <p id="n-lead">It works out their predicted adult height from their own height, weight and age, not just your heights.</p>
+        <p>No need to measure now. Pay, then add the numbers whenever you're ready: a tape measure and bathroom scales, about 2 minutes. The report arrives minutes later.</p>
+        <a class="btn" id="cta-basic" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W"><span id="b-cta">Get the Snapshot · <span id="b-price">£19</span></span></a>
         <div class="trustline"><span>✓ 14-day full refund</span><span>Apple Pay · Google Pay · Klarna</span></div>
       </div>
 
-      <p class="further-h">Or go further with the full Silver report</p>
+      <h3 class="h3" style="margin-top:6px">Free, Bronze or Silver</h3>
+      <table class="ladder">
+        <thead><tr><th scope="col" style="text-align:left;padding-left:0"><span class="hp">What you get</span></th><th scope="col"><b>Free</b>quiz</th><th scope="col" class="b"><span class="pick">Next step</span><b>Bronze</b><span class="js-bp">£19</span></th><th scope="col"><b>Silver</b><span id="l-sp">£40.50</span></th></tr></thead>
+        <tbody>
+          <tr><td>Predicted adult height</td><td>±8.5 cm, rough</td><td class="b">About ±5 cm</td><td>About ±5 cm</td></tr>
+          <tr><td>% of adult height reached</td><td class="n">–</td><td class="b"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>How much growing is left</td><td class="n">–</td><td class="b"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Early, on time or late</td><td class="n">–</td><td class="b"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>What their stage means for training</td><td class="n">–</td><td class="b"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Development plan for their stage</td><td class="n">–</td><td class="b n">–</td><td><span class="y">✓</span></td></tr>
+          <tr><td>Sleep, food and training-load plan</td><td class="n">–</td><td class="b n">–</td><td><span class="y">✓</span></td></tr>
+          <tr><td>12-month measuring plan</td><td class="n">–</td><td class="b n">–</td><td><span class="y">✓</span></td></tr>
+          <tr><td>One-page summary for the coach</td><td class="n">–</td><td class="b n">–</td><td><span class="y">✓</span></td></tr>
+        </tbody>
+      </table>
+
+      <p class="further-h">Or get the full picture with Silver</p>
       <div class="further">
         <div class="further-top">
           <img src="gw-media/gw-silver-stack.jpg" width="640" height="581" alt="Pages from a sample Silver report: the cover, the summary page and the page for the coach" loading="lazy">
           <div><p class="ft-h">The full Silver report</p><p><span id="r-push"></span> 9 pages, with a season plan and a page for the coach.</p></div>
         </div>
-        <table class="cmp">
-          <thead><tr><th scope="col"><span class="hp">Feature</span></th><th scope="col" style="text-align:center">Free quiz</th><th scope="col" class="s">Silver</th></tr></thead>
-          <tbody>
-            <tr><td>Predicted adult height</td><td class="fq">Rough, ±8.5 cm</td><td class="s">From their own measurements</td></tr>
-            <tr><td>Early, on-time or late developer</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
-            <tr><td>How much of adult height they've reached</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
-            <tr><td>Season plan: training load, sleep, food, growing pains</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
-            <tr><td>One-page summary for the coach</td><td class="fq">No</td><td class="s"><span class="y">Yes</span></td></tr>
-          </tbody>
-        </table>
         <p class="offer" id="r-offer" hidden></p>
         <a class="btn2" id="cta" href="/#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
         <p class="small" style="text-align:center;margin:10px 0 0"><span id="r-promo" hidden>10% off applied at checkout · </span>14-day full refund · <a id="cta2" href="/#inside">See a sample report</a></p>
       </div>
+      <div class="care" id="r-care" hidden><b>About the sore knees or heels you mentioned:</b> tell the coach and swap some jumping and sprinting for lighter sessions for a while. See your GP if there's pain at night or at rest, a limp, swelling, or pain lasting more than two weeks.</div>
     </div>
   </section>
 </main>
-<div class="sticky" id="sticky" aria-hidden="true"><p><b>Height Snapshot · <span id="s-price">£19</span></b>Their predicted adult height</p><a class="btn" id="cta3" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W" tabindex="-1">Get it</a></div>
+<div class="sticky" id="sticky" aria-hidden="true"><p><b id="s-t">Height Snapshot · <span id="s-price">£19</span></b><span id="s-s">Narrow their range to about ±5 cm</span></p><a class="btn" id="cta3" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W" tabindex="-1">Get it</a></div>
 <p class="foot small">This quiz is a guide for parents, not a medical assessment. Growth Window reports are statistical estimates for educational use, not medical advice. If you're worried about your child's growth or pain, speak to your GP.<br>Growth Window · Rest &amp; Growth · <a href="privacy.html">Privacy</a></p>
 
 <script>
@@ -338,7 +380,7 @@ input:focus{border-color:var(--navy)}
   // US: dollars, US wording and feet + inches by default. Prices from the server replace these after the quiz.
   if (US) {
     var SW = [[/young footballers/g,'young soccer players'],[/footballers/g,'soccer players'],[/footballer/g,'soccer player'],[/Football/g,'Soccer'],[/football/g,'soccer'],
-      [/\bMum\b/g,'Mom'],[/\bGP\b/g,'pediatrician'],[/about 8\.5 cm \(3 in\)/g,'about 3 inches (8.5 cm)'],[/±8\.5 cm/g,'±3 in'],[/£19/g,'$29'],[/£45/g,'$45'],[/£/g,'$']];
+      [/\bMum\b/g,'Mom'],[/\bGP\b/g,'pediatrician'],[/about 8\.5 cm \(3 in\)/g,'about 3 inches (8.5 cm)'],[/±8\.5 cm/g,'±3 in'],[/About ±5 cm/g,'About ±2 in'],[/about 5 cm \(2 in\)/g,'about 2 inches (5 cm)'],[/within about 5 cm, not 8\.5/g,'within about 2 inches, not 3'],[/about ±5 cm/g,'about ±2 in'],[/in cm and in feet and inches/g,'in inches and cm'],[/£40\.50/g,'$45'],[/£19/g,'$29'],[/£45/g,'$45'],[/£/g,'$']];
     var swap = function(t){ return SW.reduce(function(x, r){ return x.replace(r[0], r[1]); }, t); };
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), tn;
     while ((tn = w.nextNode())) { if (!tn.parentNode || /^(SCRIPT|STYLE)$/.test(tn.parentNode.nodeName)) continue; var v = swap(tn.nodeValue); if (v !== tn.nodeValue) tn.nodeValue = v; }
@@ -453,17 +495,6 @@ input:focus{border-color:var(--navy)}
         $('r-band').textContent = d.bandName;
         document.querySelectorAll('.legend span').forEach(function(s){ s.classList.toggle('on', s.dataset.b === d.band); });
         $('r-line').textContent = d.bandLine;
-        if (d.timing) {
-          $('t-lab').textContent = 'Timing · age ' + d.timing.ageLabel;
-          $('t-title').textContent = d.timing.title; $('t-line').textContent = d.timing.line; $('r-timing').hidden = false;
-        }
-        if (d.height) {
-          $('h-big').innerHTML = esc(d.height.big || (Math.round(d.height.cm) + ' cm')) + ' <small>(' + esc(d.height.small || d.height.ftin) + ')</small>';
-          $('h-range').textContent = d.height.range || ('Likely range: ' + d.height.low + ' to ' + d.height.high + ' cm (' + d.height.lowFt + ' to ' + d.height.highFt + ')');
-          $('r-height').hidden = false;
-        }
-        $('r-tips').innerHTML = d.top.map(function(t){
-          return '<div class="tip"><strong>' + esc(t.title) + (t.level ? '<span class="lvl">You said: ' + LV[t.level] + '</span>' : '') + '</strong>' + esc(t.tip) + '</div>'; }).join('');
         $('r-push').textContent = d.push;
         if (d.offer) {
           if (d.offer.promo && d.offer.now) { $('r-price').innerHTML = '<s>' + esc(d.offer.price) + '</s>' + esc(d.offer.now); $('r-promo').hidden = false; }
@@ -475,9 +506,32 @@ input:focus{border-color:var(--navy)}
         var P = ans.sex === 'boy' ? { his: 'his', His: 'His', child: 'your son' } : ans.sex === 'girl' ? { his: 'her', His: 'Her', child: 'your daughter' } : { his: 'their', His: 'Their', child: 'your child' };
         var nm = d.name || ans.name, nmPoss = nm ? nm + (/s$/i.test(nm) ? '’' : '’s') : '';
         if (nm) { P.child = nm; P.His = nmPoss; $('done-h').textContent = nmPoss + ' result'; }
-        $('n-sub').textContent = P.His + ' predicted adult height, on one page';
-        if (d.height) $('n-lead').innerHTML = 'Your quiz put ' + P.child + ' somewhere between <b>' + esc(d.height.lowFt.replace(' in', '')) + '</b> and <b>' + esc(d.height.highFt.replace(' in', '')) + '</b>. That\'s a wide window. The Height Snapshot narrows it down using ' + P.his + ' own height, weight and age, and shows how much growing is left.';
-        else $('n-lead').textContent = 'It works out ' + P.his + ' predicted adult height from ' + P.his + ' own height, weight and age, and shows how much growing is left.';
+        if (d.height) {
+          $('h-big').innerHTML = esc(d.height.big || (Math.round(d.height.cm) + ' cm')) + ' <small>(' + esc(d.height.small || d.height.ftin) + ')</small>';
+          $('r-height').hidden = false;
+          var hb = d.height, spreadCm = Math.round(hb.high - hb.low);
+          $('h-lab').textContent = (nmPoss || P.His) + ' rough adult height';
+          $('h-spread').innerHTML = 'Somewhere between ' + esc(US ? hb.lowFt + ' and ' + hb.highFt + ' (' + hb.low + ' to ' + hb.high + ' cm)' : hb.low + ' and ' + hb.high + ' cm (' + hb.lowFt + ' to ' + hb.highFt + ')') + '. That\u2019s a <b>' + (US ? Math.round(spreadCm / 2.54) + '-inch' : spreadCm + ' cm') + ' spread</b>, because it only uses your heights.';
+          $('bar-wide').textContent = US ? hb.lowFt + ' – ' + hb.highFt : hb.low + ' – ' + hb.high + ' cm';
+          var tw = 92 * 10.6 / 17; $('bar-tight').style.left = (50 - tw / 2) + '%'; $('bar-tight').style.right = (50 - tw / 2) + '%';
+          $('bar-tight').textContent = US ? 'about ±2 in' : 'about ±5 cm';
+          $('bar-who').textContent = (nm ? nmPoss : P.His.toLowerCase().replace(/^./, function(c){ return c.toUpperCase(); })) + ' own height, weight and age';
+        }
+        $('lk-h').textContent = 'What the quiz can\u2019t tell you about ' + (nm || P.child);
+        $('lk-1').textContent = (nmPoss || P.His) + ' predicted adult height';
+        var who = nm || (P.his === 'his' ? 'he' : P.his === 'her' ? 'she' : 'they'), has = nm || P.his === 'their' ? (nm ? 'has' : 'have') : 'has', is = nm || P.his !== 'their' ? 'is' : 'are';
+        var pr = P.his === 'his' ? 'he' : P.his === 'her' ? 'she' : 'they';
+        $('lk-2').textContent = 'How much of ' + (nm ? nmPoss : P.his) + ' adult height ' + pr + (pr === 'they' ? '\u2019ve' : '\u2019s') + ' reached';
+        $('lk-3').textContent = 'How much growing ' + who + ' ' + has + ' left';
+        $('lk-4').textContent = 'Whether ' + who + ' ' + is + ' an early, on-time or late developer';
+        $('lk-5').textContent = 'What ' + (nm ? nmPoss : P.his) + ' growth stage means for training';
+        if (d.timing) { $('lk-tease').innerHTML = '<b>Age ' + esc(d.timing.ageLabel) + ':</b> ' + esc(d.timing.title) + '. That\u2019s the average. Only ' + esc(nm ? nmPoss : P.his) + ' own measurements show where ' + (nm ? esc(nm) : 'they') + ' actually ' + (nm ? 'is' : 'are') + '.'; $('lk-tease').hidden = false; }
+        $('n-sub').textContent = 'All five answers for ' + (nm || P.child) + ', on one page';
+        $('n-lead').textContent = 'Bronze works it out from ' + (nm ? nmPoss : P.his) + ' own height, weight and age, not just your heights' + (d.height ? ', and narrows that ' + (US ? Math.round((d.height.high - d.height.low) / 2.54) + '-inch' : Math.round(d.height.high - d.height.low) + ' cm') + ' spread down to about ' + (US ? '±2 inches' : '±5 cm') + '.' : '.');
+        if (nm) { $('b-cta').innerHTML = 'Get ' + esc(nmPoss) + ' Snapshot · <span id="b-price">' + esc((d.basic && d.basic.price) || (US ? '$29' : '£19')) + '</span>'; $('s-t').innerHTML = esc(nmPoss) + ' Snapshot · <span id="s-price">' + esc((d.basic && d.basic.price) || (US ? '$29' : '£19')) + '</span>'; }
+        $('s-s').textContent = 'Narrow ' + (nm ? nmPoss : P.his) + ' range to about ' + (US ? '±2 in' : '±5 cm');
+        if (d.offer) $('l-sp').textContent = d.offer.promo && d.offer.now ? d.offer.now : d.offer.price;
+        if (ans[3] >= 2) $('r-care').hidden = false;
         ['cta-basic','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: (d.basic && d.basic.value) || (US ? 29 : 19), currency: d.currency || CUR, content_name: 'bronze', content_category: 'heightquiz_' + d.band }); }); });
         $('cta2').href = (US ? '/us' : '/') + '?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
