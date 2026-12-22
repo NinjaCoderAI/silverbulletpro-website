@@ -29,7 +29,7 @@ a{color:#C9BAD9}
 <main class="box">
   <div class="moon"></div>
   <h1 id="h">Thank you. Your plan is ready.</h1>
-  <p id="sub">Download it now. It's 3 pages: your plan, your 7 nights, and a sleep log with a card to keep by your bed. Night 1 starts tonight.</p>
+  <p id="sub">Download it now. It's 4 pages: your plan, your 7 nights, and a sleep log with a card to keep by your bed. Night 1 starts tonight.</p>
   <a class="btn" id="dl" href="/rr-9be41308c95f/plans/3am.pdf" target="_blank" rel="noopener">Open your plan (PDF) ↓</a>
   <div class="n1"><p class="k">Tonight · Night 1</p><p><b id="n1t"></b>: <span id="n1b"></span></p></div>
   <div class="up">
@@ -48,7 +48,7 @@ const q = new URLSearchParams(location.search), slug = PLANS[q.get('p')] ? q.get
 if (slug) {
   const p = PLANS[slug];
   document.getElementById('h').textContent = 'Thank you. ' + p.name + ' is ready.';
-  document.getElementById('sub').textContent = p.promise.charAt(0).toUpperCase() + p.promise.slice(1) + '. Download it now. It\'s 3 pages: your plan, your 7 nights, and a sleep log with a card to keep by your bed. Night 1 starts tonight.';
+  document.getElementById('sub').textContent = p.promise.charAt(0).toUpperCase() + p.promise.slice(1) + '. Download it now. It\'s 4 pages: your plan, your 7 nights, and a sleep log with a card to keep by your bed. Night 1 starts tonight.';
   document.getElementById('dl').href = '/rr-9be41308c95f/plans/' + slug + '.pdf';
   document.getElementById('n1t').textContent = p.n1; document.getElementById('n1b').textContent = p.n1b;
 } else { document.querySelector('.n1').hidden = true; }
