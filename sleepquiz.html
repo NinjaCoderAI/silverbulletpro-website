@@ -72,9 +72,13 @@ p{margin:0 0 1em}
 /* gate */
 .gate-top{display:flex;gap:16px;align-items:center;margin:0 0 16px}
 .gate-top img{width:84px;border-radius:5px;box-shadow:0 12px 24px -10px #1F2A4477;flex:none}
+.ages{border:0;padding:0;margin:0 0 16px}.ages legend{display:block;font:600 .9rem/1.3 var(--sans);margin:0 0 8px;padding:0}
+.age-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.age-opts button{font:600 .98rem/1 var(--sans);padding:14px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.age-opts button.sel{background:var(--indigo);border-color:var(--indigo);color:#fff}
 label{display:block;font:600 .9rem/1.3 var(--sans);margin:0 0 6px}
 label span{font-weight:400;color:var(--muted)}
-input[type=email],input[type=tel]{width:100%;font:400 1.05rem var(--sans);padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;margin:0 0 16px;background:var(--paper);color:var(--ink)}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:400 1.05rem var(--sans);padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;margin:0 0 16px;background:var(--paper);color:var(--ink)}
 input:focus{background:#fff;border-color:var(--lav)}
 .err{background:#FBEDEC;color:#8A2D24;border-radius:10px;padding:10px 14px;font-size:.92rem;margin:0 0 14px}
 /* result */
@@ -160,6 +164,15 @@ input:focus{background:#fff;border-color:var(--lav)}
       <p class="muted">Where should we send it? You'll get your score, what it means for you, and the two changes most likely to help you sleep through the night.</p>
       <form id="f" novalidate>
         <div class="err" id="err" hidden role="alert"></div>
+        <label for="fname">First name</label>
+        <input type="text" id="fname" autocomplete="given-name" autocapitalize="words" maxlength="40" required>
+        <fieldset class="ages" id="ages">
+          <legend>Your age</legend>
+          <div class="age-opts">
+            <button type="button" data-v="under40">Under 40</button><button type="button" data-v="40-44">40–44</button><button type="button" data-v="45-49">45–49</button>
+            <button type="button" data-v="50-54">50–54</button><button type="button" data-v="55-59">55–59</button><button type="button" data-v="60plus">60+</button>
+          </div>
+        </fieldset>
         <label for="email">Email address</label>
         <input type="email" id="email" autocomplete="email" inputmode="email" required>
         <label for="phone">Mobile <span>(optional)</span></label>
@@ -278,20 +291,32 @@ input:focus{background:#fff;border-color:var(--lav)}
   var esc = function(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
   function fail(msg, el){ $('err').textContent = msg; $('err').hidden = false; if (el) el.focus(); }
 
+  var age = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.age-opts button'), function(b){
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){
+      age = b.getAttribute('data-v');
+      Array.prototype.forEach.call(document.querySelectorAll('.age-opts button'), function(o){ o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
   $('f').addEventListener('submit', function(e){
     e.preventDefault(); $('err').hidden = true;
     var email = $('email').value.trim(), phone = $('phone').value.replace(/[^\d+]/g, '');
+    var fname = $('fname').value.trim();
+    if (!fname) return fail('Please add your first name.', $('fname'));
+    if (!age) return fail('Please tap your age range.', document.querySelector('.age-opts button'));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please check your email address.', $('email'));
     if (phone && (phone.length < 7 || phone.length > 20)) return fail('Please check your mobile number, or leave it blank.', $('phone'));
     if (ans.some(function(a){ return a === null; })) { i = ans.indexOf(null); show('s-q'); render(); return; }
     var go = $('go'); go.disabled = true; go.textContent = 'Sending…';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: ans, email: email, phone: phone, sms_consent: !!phone, consent_text: $('consent').textContent,
+      body: JSON.stringify({ answers: ans, first_name: fname, age_range: age, email: email, phone: phone, sms_consent: !!phone, consent_text: $('consent').textContent,
         utm_campaign: camp, region: window.RR_US ? 'us' : 'uk', website: $('web').value }) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
       .then(function(d){
         track('track', 'Lead', { content_name: 'sleep-quiz' });
         $('done-email').textContent = email;
+        var fn = fname.split(' ')[0]; $('done-h').textContent = 'Here\'s your sleep score, ' + fn.charAt(0).toUpperCase() + fn.slice(1);
         var s100 = (d.score100 != null) ? d.score100 : Math.round(100 - d.score / 24 * 100);
         $('r-score').textContent = s100;
         $('r-band').textContent = BAND_NAME[d.band] || d.bandName;
