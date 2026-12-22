@@ -25,7 +25,7 @@
   --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:70vh;background:linear-gradient(180deg,var(--lav-wash) 0%,var(--paper) 100%);z-index:-1}
 img{display:block;max-width:100%;height:auto}
 .top{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 20px 14px;font:600 .8rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--indigo)}
@@ -36,7 +36,7 @@ h1{font-size:clamp(2.1rem,7.4vw,2.9rem)} h2{font-size:clamp(1.6rem,5.8vw,2.1rem)
 h1 em,h2 em{font-style:italic;color:var(--slate)}
 p{margin:0 0 1em}
 .muted{color:var(--muted)}
-.small{font-size:.84rem;color:var(--muted);line-height:1.5}
+.small{font-size:.92rem;color:var(--muted);line-height:1.5}
 .eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-ink);margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .eyebrow::before{content:"";width:18px;height:2px;background:var(--sage);border-radius:2px}
 .card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px -34px #283A6380,0 0 0 1px var(--line)}
@@ -67,7 +67,7 @@ p{margin:0 0 1em}
 .opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--lav);flex:none;background:#fff}
 .opt.sel{border-color:var(--indigo);background:var(--lav-wash)}
 .opt.sel .dot{border-color:var(--indigo);background:var(--indigo);box-shadow:inset 0 0 0 4px #fff}
-.opt small{margin-left:auto;color:var(--peri);font-weight:500;font-size:.8rem}
+.opt small{margin-left:auto;color:var(--peri);font-weight:500;font-size:.88rem}
 .back{background:none;border:0;color:var(--muted);font:500 .92rem var(--sans);padding:14px 0 0;cursor:pointer;text-decoration:underline}
 /* gate */
 .gate-top{display:flex;gap:16px;align-items:center;margin:0 0 16px}
@@ -92,23 +92,29 @@ input:focus{background:#fff;border-color:var(--lav)}
 .scale i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--indigo);box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%)}
 .scale-l{display:grid;grid-template-columns:40% 35% 25%;margin-top:9px;font:500 .74rem/1.25 var(--sans);color:#C9CBE0}
 .scale-l span:nth-child(2){text-align:center} .scale-l span:last-child{text-align:right}
-.score .key{margin:14px 0 0;font-size:.86rem;color:#DADCEB;line-height:1.45}
+.score .key{margin:14px 0 0;font-size:.95rem;color:#DADCEB;line-height:1.45}
 .tip{background:var(--lav-wash);border-radius:14px;padding:14px 16px;margin:0 0 12px}
 .tip strong{display:block;margin-bottom:4px}
 .plan{display:flex;gap:16px;align-items:center;background:var(--linen);border-radius:18px;padding:16px;margin:18px 0 16px}
 .plan img{width:76px;border-radius:5px;box-shadow:0 10px 20px -8px #1F2A4477;flex:none}
-.plan p{margin:0;font-size:.95rem}
+.plan p{margin:0;font-size:1.02rem}
 .pp{background:var(--indigo);color:#F5F3FA;border-radius:20px;padding:20px 20px 16px;margin:20px 0 6px}
-.pp-k{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lav-2);margin:0 0 10px}
-.pp h3{font:500 1.75rem/1.1 var(--serif);margin:0 0 4px;color:#fff}
+.pp-k{font:600 .72rem/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--lav-2);margin:0 0 10px}
+.pp h3{font:500 2rem/1.08 var(--serif);margin:0 0 6px;color:#fff}
+.pp-done{color:#B9D08A}.pp-arr{color:#7B85AB;margin:0 4px}.pp-now{color:#fff}
 .pp-promise{font:italic 400 1.1rem/1.3 var(--serif);color:var(--linen);margin:0 0 12px}
-.pp-body{font-size:.95rem;color:#DADCEB;margin:0 0 16px}.pp-body b{color:#fff}
+.pp-body{font-size:1.05rem;line-height:1.6;color:#DADCEB;margin:0 0 16px}.pp-body b{color:#fff}
 .pp .btn{background:var(--linen);color:var(--indigo);box-shadow:none}.pp .btn:hover{background:#fff}
-.pp-small{text-align:center;font-size:.8rem;color:#C9CBE0;margin:10px 0 0}
+.pp-trust{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:.95rem;color:#E8E5DC}
+.pp-trust li{padding-left:26px;position:relative}.pp-trust li::before{content:"\2713";position:absolute;left:4px;color:#B9D08A;font-weight:700}
+.rv{margin:16px 0 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.rv .st{color:#E2AE3D;font-size:1.35rem;letter-spacing:3px;line-height:1;margin:0 0 8px}
+.rv blockquote{margin:0;font:italic 400 1.12rem/1.5 var(--serif);color:var(--ink)}
+.rv .who{margin:10px 0 0;font:600 .95rem/1.3 var(--sans);color:var(--ink)}.rv .who span{font-weight:400;color:var(--muted)}
 .or{text-align:center;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--peri);margin:22px 0 0}
 .pp ~ .plan + .why + #cta{background:transparent;color:var(--indigo);border:2px solid var(--indigo);box-shadow:none}
 .why{margin:0 0 18px;padding:0;list-style:none}
-.why li{position:relative;padding:0 0 8px 26px;font-size:.95rem}
+.why li{position:relative;padding:0 0 8px 26px;font-size:1.02rem}
 .why li:before{content:"";position:absolute;left:4px;top:7px;width:10px;height:6px;border-left:2px solid #9EA571;border-bottom:2px solid #9EA571;transform:rotate(-45deg)}
 .insta{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;margin:16px 0 0;color:var(--indigo);font:500 .92rem/1.3 var(--sans);text-decoration:none}
 .insta:hover b{text-decoration:underline}
@@ -201,13 +207,22 @@ input:focus{background:#fff;border-color:var(--lav)}
       <p id="done-sub" class="muted">Your two personal tips are in your inbox at <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
       <div id="r-tips" hidden></div>
       <div class="pp" id="pp" hidden>
-        <p class="pp-k">Your personal next step</p>
-        <h3 id="pp-name"></h3>
-        <p class="pp-promise" id="pp-promise"></p>
-        <p class="pp-body">Built around your biggest issue: <b id="pp-issue"></b>. One small step each evening for 7 nights, on a single page you can keep by the bed.</p>
-        <a class="btn" id="pp-cta" href="#">Get my plan · <span id="pp-price">£9</span> <span aria-hidden="true">&rarr;</span></a>
-        <p class="pp-small">Instant download · 30-day money-back guarantee</p>
+        <p class="pp-k"><span class="pp-done">&#10003; Your score</span> <span class="pp-arr" aria-hidden="true">&rarr;</span> <span class="pp-now">Your plan</span></p>
+        <h3>Get your sleep back</h3>
+        <p class="pp-promise">with <span id="pp-name"></span>: <span id="pp-promise"></span></p>
+        <p class="pp-body">Your answers show that <b id="pp-issue"></b> is costing you the most sleep. <span id="pp-name2"></span> tackles exactly that: one small step each evening for 7 nights, on a single page you keep by the bed.</p>
+        <a class="btn" id="pp-cta" href="#">Start tonight · <span id="pp-price">£9</span> <span aria-hidden="true">&rarr;</span></a>
+        <ul class="pp-trust">
+          <li>Instant download, read it on your phone tonight</li>
+          <li>30-day money-back guarantee: just email us</li>
+          <li>Secure payment by Stripe</li>
+        </ul>
       </div>
+      <figure class="rv" id="rv1" hidden>
+        <div class="st" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>&ldquo;I'd lay there for hours staring at the ceiling just thinking about anything and everything. I'm on Day 20 and already sleeping much better at night.&rdquo;</blockquote>
+        <figcaption class="who">Mary, 62 <span>· reader of the full Rest Restored guide</span></figcaption>
+      </figure>
       <p class="or" id="or" hidden>Or go further with the full 30 days</p>
       <div class="plan">
         <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored guide cover">
@@ -219,6 +234,11 @@ input:focus{background:#fff;border-color:var(--lav)}
         <li>Instant download, 30-day money-back guarantee</li>
       </ul>
       <a class="btn" id="cta" href="restrestored.html">See the 30-day plan <span aria-hidden="true">&rarr;</span></a>
+      <figure class="rv">
+        <div class="st" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>&ldquo;I've tried everything over the years and nothing seemed to work. I'm now sleeping well most nights and wake up with a clear head.&rdquo;</blockquote>
+        <figcaption class="who">Jane, 54 <span>· reader of the full guide</span></figcaption>
+      </figure>
       <a class="insta" href="https://www.instagram.com/rest.restored/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1-1.1 0-1.8.2-2.4.5-.7.3-1.2.6-1.8 1.2S2.8 5 2.6 5.6c-.3.6-.4 1.3-.5 2.4C2 9 2 9.3 2 12s0 3.1.1 4.1c0 1.1.2 1.8.5 2.4.3.7.6 1.2 1.2 1.8s1.1.9 1.8 1.2c.6.3 1.3.4 2.4.5 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c1.1 0 1.8-.2 2.4-.5.7-.3 1.2-.6 1.8-1.2s.9-1.1 1.2-1.8c.3-.6.4-1.3.5-2.4.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c0-1.1-.2-1.8-.5-2.4-.3-.7-.6-1.2-1.2-1.8S19 2.8 18.4 2.6c-.6-.3-1.3-.4-2.4-.5C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 1 0 1.5.2 1.9.3.5.2.8.4 1.1.7.4.4.6.7.7 1.1.1.4.3.9.3 1.9.1 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.5-.3 1.9-.2.5-.4.8-.7 1.1-.4.4-.7.6-1.1.7-.4.1-.9.3-1.9.3-1 .1-1.3.1-4 .1s-3 0-4-.1c-1 0-1.5-.2-1.9-.3-.5-.2-.8-.4-1.1-.7-.4-.4-.6-.7-.7-1.1-.1-.4-.3-.9-.3-1.9-.1-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.5.3-1.9.2-.5.4-.8.7-1.1.4-.4.7-.6 1.1-.7.4-.1.9-.3 1.9-.3 1-.1 1.3-.1 4-.1z"/></svg><span>Follow <b>@rest.restored</b> for a short sleep tip most days</span></a>
     </div>
   </section>
@@ -324,11 +344,11 @@ input:focus{background:#fff;border-color:var(--lav)}
         $('r-dot').style.left = Math.min(97, Math.max(3, s100)) + '%';
         var top = (d.top && d.top[0]) ? d.top[0].q : 0, pl = PLANS[top];
         if (pl) {
-          $('pp-name').textContent = pl.name; $('pp-promise').textContent = pl.promise;
+          $('pp-name').textContent = pl.name; $('pp-name2').textContent = pl.name; $('pp-promise').textContent = pl.promise;
           $('pp-issue').textContent = pl.issue; $('pp-price').textContent = window.RR_US ? '$12' : '£9';
           $('pp-cta').href = pl.link + '?client_reference_id=rr_quiz_plan';
           $('pp-cta').onclick = function(){ track('track', 'InitiateCheckout', { content_name: '7night-plan', value: window.RR_US ? 12 : 9, currency: window.RR_US ? 'USD' : 'GBP' }); };
-          $('pp').hidden = false; $('or').hidden = false;
+          $('pp').hidden = false; $('or').hidden = false; $('rv1').hidden = false;
         }
         $('plan-h').textContent = s100 >= 75 ? 'Want to keep it that way?' : 'Ready to raise your score?';
         $('r-line').textContent = d.bandLine;
