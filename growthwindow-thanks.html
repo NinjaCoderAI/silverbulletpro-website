@@ -42,7 +42,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
 <header>
   <div class="rule"></div>
   <div class="wrap">
-    <a class="brand" href="growthwindow">Growth <span>Window</span></a>
+    <a class="brand" href="/">Growth <span>Window</span></a>
     <h1 id="h">Thank you. <span>It's on its way.</span></h1>
     <p class="lede" id="lede">Your Growth Window report is being prepared and will arrive by email within minutes.</p>
   </div>
@@ -52,7 +52,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
   <ul class="next">
     <li id="n-inbox"><b>Check your inbox</b><p>It usually arrives within a few minutes. Nothing after 15 minutes? Check your spam or promotions folder, or reply to your Stripe receipt and we'll sort it.</p></li>
     <li id="n-remeasure"><b>Measure again in 4 to 6 months</b><p>One measurement shows where your child is. Two show how fast they're growing and whether the growth spurt has started. Put a reminder in your phone now.</p><a href="growthwindow-remeasure">About the Re-measure report</a></li>
-    <li id="n-gift"><b>Know another football parent who'd want this?</b><p>Give a Silver report as a gift. They get a gift card with a code and add the measurements whenever they're ready.</p><a href="growthwindow#pricing" id="gift-link">Give a Growth Window gift</a></li>
+    <li id="n-gift"><b>Know another football parent who'd want this?</b><p>Give a Silver report as a gift. They get a gift card with a code and add the measurements whenever they're ready.</p><a href="/#pricing" id="gift-link">Give a Growth Window gift</a></li>
     <li><b>Follow along on Instagram</b><p>Short videos on growth spurts, growing pains and what academies look for.</p><a href="https://www.instagram.com/growthwindowsports/" rel="noopener">@growthwindowsports</a></li>
   </ul>
   <p class="fine">Questions about your order? Just reply to the email your report comes with. Growth Window reports are statistical estimates for educational use and are not medical advice.</p>
@@ -85,7 +85,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:u
   }
   if (US) {
     $('n-remeasure').hidden = tier !== 'remeasure';
-    $('gift-link').href = sport === 'basketball' ? 'growthwindowbasketball#pricing' : 'growthwindowus#pricing';
+    $('gift-link').href = sport === 'basketball' ? 'growthwindowbasketball#pricing' : '/us#pricing';
     $('n-gift').querySelector('b').textContent = 'Know another ' + (sport === 'basketball' ? 'basketball' : 'soccer') + ' parent who\'d want this?';
   }
 

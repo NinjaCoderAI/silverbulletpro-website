@@ -7,7 +7,7 @@
 <meta name="description" content="10 quick questions, 2 minutes. Get a Growth Impact Score out of 100 for your young footballer, see when their growth spurt is likely, and get a rough adult height.">
 <meta property="og:title" content="Is growth affecting your child's game? Free 2-minute Height Quiz">
 <meta property="og:description" content="For parents of young footballers: too small for their age group, moved position, sore knees, or wondering if you're doing enough. Get a rough adult height too.">
-<meta property="og:image" content="https://silverbulletpro.com/gw-media/review-paul.jpg">
+<meta property="og:image" content="https://growthwindow.org/gw-media/review-paul.jpg">
 <link rel="icon" href="gw-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="gw-icon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,7 +140,7 @@ input:focus{border-color:var(--navy)}
 </style>
 </head>
 <body>
-<div class="top"><a href="growthwindow">Growth <span>Window</span></a></div>
+<div class="top"><a href="/">Growth <span>Window</span></a></div>
 <main>
   <!-- Intro -->
   <section id="s-intro" class="card">
@@ -208,7 +208,7 @@ input:focus{border-color:var(--navy)}
 
         <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" tabindex="-1" autocomplete="off"></div>
         <button class="btn" id="go" type="submit">Show my score <span aria-hidden="true">&rarr;</span></button>
-        <p class="small" style="margin:12px 0 0">Your result comes from david@silverbulletpro.com. If it's not in your inbox, check spam or Promotions.</p>
+        <p class="small" style="margin:12px 0 0">Your result comes from david@growthwindow.org. If it's not in your inbox, check spam or Promotions.</p>
         <p class="small" id="consent" style="margin:8px 0 0">By sending, you agree to receive your result, plus growth tips and offers from Growth Window (Rest &amp; Growth) by email. Unsubscribe any time. We never share your details.</p>
       </form>
     </div>
@@ -219,7 +219,7 @@ input:focus{border-color:var(--navy)}
     <div class="pad">
       <div class="tag" id="done-tag">Copy sent to your inbox</div>
       <h2 tabindex="-1" id="done-h">Your result</h2>
-      <div class="inbox" id="done-sub" role="note"><strong>📩 A copy is on its way to <span id="done-email"></span></strong><br>It comes from <b>David at Growth Window</b> (david@silverbulletpro.com). Not there in 5 minutes? Check your <b>spam, junk or Promotions</b> folder, mark it “Not spam”, and add david@silverbulletpro.com to your contacts so the follow-up tips reach you too.</div>
+      <div class="inbox" id="done-sub" role="note"><strong>📩 A copy is on its way to <span id="done-email"></span></strong><br>It comes from <b>David at Growth Window</b> (david@growthwindow.org). Not there in 5 minutes? Check your <b>spam, junk or Promotions</b> folder, mark it “Not spam”, and add david@growthwindow.org to your contacts so the follow-up tips reach you too.</div>
 
       <div class="score">
         <div class="lab">Growth Impact Score</div>
@@ -286,8 +286,8 @@ input:focus{border-color:var(--navy)}
           </tbody>
         </table>
         <p class="offer" id="r-offer" hidden></p>
-        <a class="btn2" id="cta" href="growthwindow#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
-        <p class="small" style="text-align:center;margin:10px 0 0"><span id="r-promo" hidden>10% off applied at checkout · </span>14-day full refund · <a id="cta2" href="growthwindow#inside">See a sample report</a></p>
+        <a class="btn2" id="cta" href="/#pricing"><span>Get Silver · <span id="r-price">£45</span></span></a>
+        <p class="small" style="text-align:center;margin:10px 0 0"><span id="r-promo" hidden>10% off applied at checkout · </span>14-day full refund · <a id="cta2" href="/#inside">See a sample report</a></p>
       </div>
     </div>
   </section>
@@ -345,7 +345,7 @@ input:focus{border-color:var(--navy)}
     document.querySelectorAll('[aria-label],[alt]').forEach(function(e){ ['aria-label','alt'].forEach(function(k){ if (e.hasAttribute(k)) e.setAttribute(k, swap(e.getAttribute(k))); }); });
     document.title = swap(document.title);
     $('cta-basic').href = $('cta3').href = 'https://buy.stripe.com/cNidR9gMi6kSfs3gm97ss0X';
-    $('cta').href = 'growthwindowus#pricing';
+    $('cta').href = '/us#pricing';
     setTimeout(function(){ var ftb = document.querySelector('[data-u="ft"]'); if (ftb) ftb.click(); }, 0);
   }
   function show(id){ ['s-intro','s-q','s-gate','s-done'].forEach(function(s){ $(s).hidden = s !== id; }); window.scrollTo(0,0); }
@@ -471,7 +471,7 @@ input:focus{border-color:var(--navy)}
           if (d.offer.note) { $('r-offer').textContent = '🎄 ' + d.offer.note; $('r-offer').hidden = false; }
           if (/^https:\/\/buy\.stripe\.com\//.test(d.offer.url)) $('cta').href = d.offer.url;
         }
-        if (d.basic && /^https:\/\/(silverbulletpro\.com|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('cta3').href = d.basic.url; $('b-price').textContent = d.basic.price; $('s-price').textContent = d.basic.price; document.querySelectorAll('.js-bp').forEach(function(e){ e.textContent = d.basic.price; }); }
+        if (d.basic && /^https:\/\/(silverbulletpro\.com|growthwindow\.org|buy\.stripe\.com)\//.test(d.basic.url)) { $('cta-basic').href = d.basic.url; $('cta3').href = d.basic.url; $('b-price').textContent = d.basic.price; $('s-price').textContent = d.basic.price; document.querySelectorAll('.js-bp').forEach(function(e){ e.textContent = d.basic.price; }); }
         var P = ans.sex === 'boy' ? { his: 'his', His: 'His', child: 'your son' } : ans.sex === 'girl' ? { his: 'her', His: 'Her', child: 'your daughter' } : { his: 'their', His: 'Their', child: 'your child' };
         var nm = d.name || ans.name, nmPoss = nm ? nm + (/s$/i.test(nm) ? '’' : '’s') : '';
         if (nm) { P.child = nm; P.His = nmPoss; $('done-h').textContent = nmPoss + ' result'; }
@@ -479,7 +479,7 @@ input:focus{border-color:var(--navy)}
         if (d.height) $('n-lead').innerHTML = 'Your quiz put ' + P.child + ' somewhere between <b>' + esc(d.height.lowFt.replace(' in', '')) + '</b> and <b>' + esc(d.height.highFt.replace(' in', '')) + '</b>. That\'s a wide window. The Height Snapshot narrows it down using ' + P.his + ' own height, weight and age, and shows how much growing is left.';
         else $('n-lead').textContent = 'It works out ' + P.his + ' predicted adult height from ' + P.his + ' own height, weight and age, and shows how much growing is left.';
         ['cta-basic','cta3'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { value: (d.basic && d.basic.value) || (US ? 29 : 19), currency: d.currency || CUR, content_name: 'bronze', content_category: 'heightquiz_' + d.band }); }); });
-        $('cta2').href = (US ? 'growthwindowus' : 'growthwindow') + '?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
+        $('cta2').href = (US ? '/us' : '/') + '?utm_source=quiz&utm_medium=web&utm_campaign=' + encodeURIComponent(camp || 'heightquiz') + '&utm_content=' + d.band + '#inside';
         if (!d.emailed) { $('done-tag').textContent = 'Your result'; $('done-sub').textContent = 'We couldn’t email a copy just now, so save or screenshot this page.'; }
         show('s-done'); $('done-h').focus({preventScroll:true});
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('needle').style.transform = 'rotate(' + (d.score / 100 * 180 - 90) + 'deg)'; countUp(d.score); }); });

@@ -65,7 +65,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
   <h2>How it works</h2>
   <ol class="steps">
     <li><div class="n">1</div><div><b>Sign up below</b><p>Tell us your club and who should receive the money.</p></div></li>
-    <li><div class="n">2</div><div><b>Share the link with parents</b><p>Post silverbulletpro.com/growthwindow in your parents' WhatsApp group or newsletter. We'll give you a message to copy.</p></div></li>
+    <li><div class="n">2</div><div><b>Share the link with parents</b><p>Post growthwindow.org in your parents' WhatsApp group or newsletter. We'll give you a message to copy.</p></div></li>
     <li><div class="n">3</div><div><b>Parents add your club at checkout</b><p>There's an optional "Club and team" box, e.g. "Celtic 2017s". Every sale with your club's name counts.</p></div></li>
     <li><div class="n">4</div><div><b>Your club gets 15%</b><p>We add up your club's sales and send a statement and payment to your treasurer.</p></div></li>
   </ol>
@@ -89,7 +89,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
 
   <div class="done" id="done" hidden>
     <h2>Nearly done</h2>
-    <p>Press <b>send</b> in your email app. If nothing opened, email <a href="mailto:david@silverbulletpro.com">david@silverbulletpro.com</a> with your club name.</p>
+    <p>Press <b>send</b> in your email app. If nothing opened, email <a href="mailto:david@growthwindow.org">david@growthwindow.org</a> with your club name.</p>
     <p style="margin-top:16px"><b>Message for your parents' group:</b></p>
     <div class="msg" id="msg"></div>
     <button class="btn dark" type="button" id="copy">Copy message</button>
@@ -113,9 +113,9 @@ f.addEventListener('submit',e=>{
   err.hidden=true;
   const body='Club: '+v('club')+'\nAge groups: '+(v('ages')||'-')+'\nContact: '+v('name')+'\nTreasurer/secretary email: '+v('email')+'\n\nPlease register our club for the Growth Window 15% club scheme.';
   const club=v('club');
-  document.getElementById('msg').textContent='Hi all. '+club+' has partnered with Growth Window, a growth report for young players: predicted adult height, where they are in their growth spurt, and a summary for the coach. Measured at home in 5 minutes.\n\nIf you buy one, type "'+club+'" and your child\'s team in the club box at checkout, and the club gets 15% of the sale.\n\nsilverbulletpro.com/growthwindow';
+  document.getElementById('msg').textContent='Hi all. '+club+' has partnered with Growth Window, a growth report for young players: predicted adult height, where they are in their growth spurt, and a summary for the coach. Measured at home in 5 minutes.\n\nIf you buy one, type "'+club+'" and your child\'s team in the club box at checkout, and the club gets 15% of the sale.\n\ngrowthwindow.org';
   document.getElementById('done').hidden=false;
-  location.href='mailto:david@silverbulletpro.com?subject='+encodeURIComponent('Club sign-up: '+club)+'&body='+encodeURIComponent(body);
+  location.href='mailto:david@growthwindow.org?subject='+encodeURIComponent('Club sign-up: '+club)+'&body='+encodeURIComponent(body);
   setTimeout(()=>document.getElementById('done').scrollIntoView({behavior:'smooth',block:'start'}),400);
 });
 document.getElementById('copy').addEventListener('click',async e=>{
