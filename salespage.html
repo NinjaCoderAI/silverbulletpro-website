@@ -2,6 +2,15 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>
+// Links made for the old landing page (order codes, offers, #order/#pricing/#inside) go to it at its new address.
+(function(){try{
+  var q=location.search, h=location.hash, us=/^\/us(\/|$)/.test(location.pathname);
+  if(/[?&](code|offer|tier)=/.test(q) || /^#(order|pricing|inside|sample|faq|redeem)/.test(h)){
+    location.replace((us?'/usfootball':'/ukfootball')+q+h);
+  }
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How tall will my child be? Find out at home in 5 minutes | Growth Window</title>
 <meta name="description" content="For parents and coaches of young athletes aged 6 to 16. Find out a child's predicted adult height to within about 5 cm, how much growing is left, and whether they're an early, on-time or late developer. Report in minutes. 14-day full refund.">
@@ -486,6 +495,7 @@ footer a{color:#8E8574}
   var qs = new URLSearchParams(location.search);
   var US = (function(){
     var m = (qs.get('m') || '').toLowerCase(); if (m === 'us' || m === 'uk') return m === 'us';
+    if (/^\/us(\/|$)/.test(location.pathname)) return true;
     try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       return /^America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Yakutat|Nome|Metlakatla|Adak)|^Pacific\/Honolulu$|^US\//.test(tz);
     } catch (e) { return false; }
