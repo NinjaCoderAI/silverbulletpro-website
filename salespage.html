@@ -77,6 +77,9 @@ section{padding:72px 0}
 .rev figcaption{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
 .rev figcaption b{display:block;color:var(--white);font-size:16px}
 .rev .av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo));color:#1B1305;font:900 italic 18px/1 var(--body)}
+.quiz-btn{margin-top:12px;gap:8px}
+.quiz-btn small{font-weight:600;opacity:.8;font-size:13px}
+.nav{display:flex;gap:18px}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:1080px;margin:0 auto}
 .logo{font:italic 900 20px/1 var(--body);letter-spacing:.02em;color:var(--white);text-decoration:none;text-transform:uppercase}
@@ -231,7 +234,7 @@ footer a{color:#8E8574}
 
 <header class="top">
   <a class="logo" href="/">Growth <b>Window</b></a>
-  <a class="mini" href="#plans">See prices</a>
+  <span class="nav"><a class="mini js-quiz" href="/quiz2?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=nav" data-ev="quiz_nav">Growth Quiz</a><a class="mini" href="#plans">See prices</a></span>
 </header>
 
 <main>
@@ -243,6 +246,7 @@ footer a{color:#8E8574}
       <p class="lede">A predicted adult height <b>within about 5&nbsp;cm for 9 in 10 children</b>, how much growing is left, and whether they’re an <b>early, on-time or late developer</b>. Know before anyone judges them on size alone.</p>
       <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span>Rated 5 stars by parents</p>
       <a class="btn btn-gold" href="#plans" data-ev="hero">Find out how tall your child will be</a>
+      <a class="btn btn-line quiz-btn js-quiz" href="/quiz2?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=hero" data-ev="quiz_hero">Take the Growth Quiz <small>Free · 2 minutes</small></a>
       <div class="pay">
         <span class="refund">✓ 14-day full refund</span>
         <span class="chip">Apple Pay</span><span class="chip">Google Pay</span><span class="chip">Klarna</span><span class="chip">Card</span>
@@ -519,6 +523,7 @@ footer a{color:#8E8574}
     $$('.js-silver-now').forEach(function(el){ el.textContent = SP; });
     $$('.js-silver-note,.js-silver-note-2,.js-deadline').forEach(function(el){ el.hidden = true; });
   }
+  if (US) $$('.js-quiz').forEach(function(a){ a.href = a.getAttribute('href').replace('/quiz2?', '/quiz2?m=us&'); });
   if (XMAS_DAY) $$('.js-xmas-bonus').forEach(function(el){ el.hidden = true; });
   if (US) {
     // US parents see dollars, inches first and no Christmas offer.
