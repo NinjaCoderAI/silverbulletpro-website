@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Growth Window ad image</title>
+<script>
+// Hands an ad image from this folder to a Meta Ads Manager tab that embeds this page, so it can be added to an ad draft.
+(function(){
+  var f = (new URLSearchParams(location.search).get('f') || '').replace(/[^a-z0-9._-]/gi, '');
+  if (!f || window.parent === window) return;
+  fetch(f, { cache: 'no-store' }).then(function(r){ return r.ok ? r.blob() : null; }).then(function(b){
+    if (b) window.parent.postMessage({ gwImg: b, name: f }, 'https://adsmanager.facebook.com');
+  });
+})();
+</script>
