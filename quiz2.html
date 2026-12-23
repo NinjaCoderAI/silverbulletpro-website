@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What’s your child’s Growth Score? Free 2-minute quiz | Growth Window</title>
+<meta name="description" content="For parents and coaches of young athletes aged 6 to 16. Answer 10 quick questions and get a free Growth Score out of 100.">
+<meta property="og:title" content="What’s your child’s Growth Score? Free 2-minute quiz">
+<meta property="og:description" content="For parents and coaches of young athletes aged 6 to 16.">
+<meta property="og:image" content="https://growthwindow.org/gw-media/gw-sales-video-poster.jpg?v=2">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{--black:#000;--panel:#0E0D0B;--card:#0A0908;--line:#2A261E;--gold:#E2B24A;--gold-hi:#F6D58A;--gold-lo:#A97A22;--cream:#F4ECDA;--muted:#A69E8E;--white:#fff;--red:#E0574B;
+  --body:'Montserrat',system-ui,-apple-system,sans-serif;--hand:'Kalam',cursive}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--black);color:var(--cream);font:400 17px/1.6 var(--body);min-height:100vh}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+a{color:var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:620px;margin:0 auto;padding:16px 20px}
+.logo{font:italic 900 19px/1 var(--body);text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo b{color:var(--gold)}
+.top .step{font-size:13px;font-weight:700;color:var(--muted)}
+main{max-width:620px;margin:0 auto;padding:6px 20px 120px}
+.hand{font-family:var(--hand);color:var(--gold);font-size:21px;line-height:1.2;margin:0 0 6px}
+h1,h2,h3{margin:0;color:var(--white);letter-spacing:-.02em}
+h1{font:900 clamp(34px,8vw,52px)/1.02 var(--body);margin:0 0 16px}
+h2{font:900 clamp(26px,6vw,36px)/1.08 var(--body);margin:0 0 12px}
+.gold-text{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:15px 20px;border:0;border-radius:14px;font:800 17px/1.2 var(--body);text-decoration:none;text-align:center;cursor:pointer;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 50%,#C8902C);color:#1B1305;box-shadow:0 10px 30px -10px rgba(226,178,74,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-line{background:transparent;border:2px solid var(--gold);color:var(--gold);box-shadow:none}
+.proof{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:0 0 14px}
+.proof .stars{color:var(--gold);font-size:18px;letter-spacing:2px}
+.ticks{list-style:none;padding:0;margin:0 0 22px}
+.ticks li{padding:7px 0 7px 28px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:2px;color:var(--gold);font-weight:900}
+.pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.pay .refund{color:var(--gold);font-weight:800;font-size:15px;flex-basis:100%}
+.pay .chip{border:1px solid #4A4436;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:800;color:var(--white);background:#0B0A08}
+
+/* question screens */
+.bar{height:6px;border-radius:6px;background:#1C1914;overflow:hidden;margin:0 0 26px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));width:0;transition:width .3s ease}
+.lead{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gold);margin:0 0 8px}
+.q{font:800 clamp(22px,5.4vw,28px)/1.25 var(--body);color:var(--white);margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--cream);font:700 17px/1.3 var(--body);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold-lo)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(226,178,74,.1);color:var(--white)}
+.ages{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.ages .opt{text-align:center;padding:13px 8px}
+.back{background:none;border:0;color:var(--muted);font:700 15px var(--body);margin-top:18px;cursor:pointer;padding:8px 0}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px;color:var(--white)}
+label span{font-weight:500;color:var(--muted)}
+input[type=email],input[type=text],input[type=number]{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--white);font:600 17px var(--body)}
+input:focus{border-color:var(--gold);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ftin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 2px}
+.seg button{border:0;background:transparent;color:var(--muted);font:800 14px var(--body);padding:8px 16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1B1305}
+.err{background:rgba(224,87,75,.12);border:1px solid var(--red);color:#FFD3CE;border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.hp{position:absolute;left:-9999px}
+
+/* result */
+.score{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(180deg,#14110A,#0A0908)}
+.score .lab{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.score .num{font:900 72px/1 var(--body);color:var(--white);margin:8px 0 2px}
+.score .num small{font-size:22px;color:var(--muted);font-weight:700}
+.score .band{font:800 19px/1.3 var(--body);color:var(--white);margin:0 0 16px}
+.gauge{position:relative;height:12px;border-radius:12px;background:linear-gradient(90deg,#5C7A4A 0 30%,#C9A23A 30% 60%,#D9774A 60%)}
+.gauge i{position:absolute;top:-6px;width:4px;height:24px;border-radius:3px;background:var(--white);box-shadow:0 0 0 3px #000;transform:translateX(-2px);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.gk{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.score p.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+.lock{margin:22px 0 0;border:2px solid var(--gold);border-radius:22px;padding:24px;background:radial-gradient(120% 80% at 50% 0%,rgba(226,178,74,.16),transparent 60%),#0A0908;text-align:center}
+.lock .lab{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin:0 0 6px}
+.blur{font:900 64px/1 var(--body);color:var(--white);filter:blur(14px);user-select:none;margin:10px 0 6px}
+.lock .padlock{font-size:28px;margin-top:-62px;position:relative;margin-bottom:30px}
+.lock p{color:var(--cream)}
+.price{margin:12px 0 14px;font:900 40px/1 var(--body);color:var(--white)}
+.price s{font-size:24px;color:var(--muted);text-decoration-color:var(--red);text-decoration-thickness:3px;margin-right:10px;font-weight:700}
+.lock .pay{justify-content:center}
+.lock .pay .refund{text-align:center}
+
+.reveal{margin:22px 0 0;border:2px solid var(--gold);border-radius:22px;padding:24px;background:#0A0908;text-align:center;animation:pop .5s ease-out both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.reveal .big{font:900 64px/1 var(--body);margin:10px 0 4px}
+.reveal .big small{display:block;font-size:20px;color:var(--muted);font-weight:700;margin-top:8px}
+.wait{color:var(--muted);text-align:center;margin:20px 0}
+
+.ladder{margin:26px 0 0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.lad{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:18px 20px;border-top:1px solid var(--line);align-items:center}
+.lad:first-child{border-top:0}
+.lad h3{font-size:17px}
+.lad p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.lad b.pr{font:900 20px/1 var(--body);color:var(--white);white-space:nowrap}
+.lad.hl{background:rgba(226,178,74,.08)}
+.lad .btn{grid-column:1/-1;min-height:50px;font-size:16px}
+.revs{margin:26px 0 0}
+.rev{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px 6px 16px 16px;padding:18px;background:var(--card);margin:0 0 12px}
+.rev .rs{color:var(--gold);letter-spacing:2px}
+.rev p{margin:6px 0 8px;font-size:15px}
+.rev small{color:var(--muted)}
+.foot{max-width:620px;margin:0 auto;padding:30px 20px 60px;font-size:12px;color:#6E675B;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Growth <b>Window</b></a>
+  <span class="step" id="stepno" aria-live="polite"></span>
+</header>
+
+<main>
+  <!-- Intro -->
+  <section id="s-intro">
+    <p class="hand">For parents and coaches of young athletes aged 6–16</p>
+    <h1>What’s your child’s <span class="gold-text">Growth Score?</span></h1>
+    <p>Ten quick questions about this season. Find out how much of what you’re seeing is growth and timing, not ability.</p>
+    <ul class="ticks">
+      <li>A free Growth Score out of 100</li>
+      <li>What the score means for your child</li>
+      <li>Their predicted adult height, from both parents’ heights</li>
+    </ul>
+    <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span>Rated 5 stars by parents</p>
+    <button class="btn" id="start" type="button">Start the quiz</button>
+    <p class="small" style="text-align:center;margin-top:10px">2 minutes · Any sport · Free</p>
+  </section>
+
+  <!-- Questions -->
+  <section id="s-q" hidden>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="lead" id="q-lead"></p>
+    <p class="q" id="q-text" tabindex="-1"></p>
+    <div class="opts" id="q-opts" role="group" aria-labelledby="q-text"></div>
+    <div id="q-last" hidden>
+      <div class="err" id="q-err" hidden role="alert"></div>
+      <label for="cname">Their first name</label>
+      <input type="text" id="cname" autocomplete="off" autocapitalize="words" maxlength="30" placeholder="e.g. Jamie">
+      <label id="age-lab">Their age</label>
+      <div class="opts ages" id="age-opts" role="group" aria-labelledby="age-lab"></div>
+      <button class="btn" id="q-next" type="button" style="margin-top:20px">Next</button>
+    </div>
+    <button class="back" id="q-back" type="button" hidden>← Back</button>
+  </section>
+
+  <!-- Email and parents' heights -->
+  <section id="s-gate" hidden>
+    <p class="lead">Last step</p>
+    <h2 id="gate-h" tabindex="-1">Your Growth Score is ready</h2>
+    <p class="muted">Add both parents’ heights so we can work out <span id="g-who">their</span> predicted adult height too, then tell us where to send the result.</p>
+    <form id="f" novalidate>
+      <div class="err" id="err" hidden role="alert"></div>
+      <div class="seg" role="group" aria-label="Units"><button type="button" data-u="cm" aria-pressed="true">cm</button><button type="button" data-u="ft" aria-pressed="false">ft + in</button></div>
+      <div class="row2" id="cm-in">
+        <div><label for="mum">Mum’s height <span>cm</span></label><input type="number" id="mum" inputmode="decimal" min="120" max="220" placeholder="e.g. 165"></div>
+        <div><label for="dad">Dad’s height <span>cm</span></label><input type="number" id="dad" inputmode="decimal" min="120" max="230" placeholder="e.g. 180"></div>
+      </div>
+      <div id="ft-in" hidden>
+        <label>Mum’s height</label>
+        <div class="ftin"><input type="number" id="mum-ft" inputmode="numeric" min="4" max="7" placeholder="ft" aria-label="Mum’s height, feet"><input type="number" id="mum-in" inputmode="numeric" min="0" max="11" placeholder="in" aria-label="Mum’s height, inches"></div>
+        <label>Dad’s height</label>
+        <div class="ftin"><input type="number" id="dad-ft" inputmode="numeric" min="4" max="7" placeholder="ft" aria-label="Dad’s height, feet"><input type="number" id="dad-in" inputmode="numeric" min="0" max="11" placeholder="in" aria-label="Dad’s height, inches"></div>
+      </div>
+      <p class="small" style="margin-top:6px">Use the child’s biological parents’ heights.</p>
+      <label for="email">Your email</label>
+      <input type="email" id="email" autocomplete="email" inputmode="email" required>
+      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="go" type="submit" style="margin-top:18px">See my child’s Growth Score</button>
+      <p class="small" id="consent" style="margin-top:10px">By sending, you agree to receive your result, plus growth tips and offers from Growth Window (Rest &amp; Growth) by email. Unsubscribe any time. We never share your details.</p>
+    </form>
+  </section>
+
+  <!-- Result -->
+  <section id="s-res" hidden>
+    <p class="hand" id="r-hi"></p>
+    <div class="score">
+      <div class="lab">GROWTH SCORE</div>
+      <div class="num"><span id="r-score">0</span><small> / 100</small></div>
+      <div class="band" id="r-band"></div>
+      <div class="gauge" aria-hidden="true"><i id="r-needle" style="left:0"></i></div>
+      <div class="gk"><span>0–29 Few signs</span><span>30–59 Starting to show</span><span>60–100 Big effect</span></div>
+      <p class="note">The higher the score, the more of what you’re seeing is down to growth and timing, not ability. It isn’t a talent score or a medical test.</p>
+    </div>
+
+    <div class="lock" id="lock" hidden>
+      <p class="lab" id="lk-lab">PREDICTED ADULT HEIGHT</p>
+      <div class="blur" aria-hidden="true">1•• cm</div>
+      <div class="padlock" aria-hidden="true">🔒</div>
+      <p id="lk-text">We’ve worked out their predicted adult height from both parents’ heights.</p>
+      <div class="price" id="lk-price"><s>£9</s>£4</div>
+      <a class="btn" id="unlock" href="#">Find out my child’s predicted adult height</a>
+      <div class="pay">
+        <span class="refund">✓ 14-day full refund</span>
+        <span class="chip">Apple Pay</span><span class="chip">Google Pay</span><span class="chip">Klarna</span><span class="chip">Card</span>
+      </div>
+      <p class="small" style="margin:10px 0 0">Shown on screen straight after payment, and emailed to you. Secure checkout by Stripe.</p>
+    </div>
+
+    <p class="wait" id="waiting" hidden>Payment received. Unlocking the height… this takes a few seconds.</p>
+    <div class="reveal" id="reveal" hidden>
+      <p class="lab" style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin:0" id="rv-lab">PREDICTED ADULT HEIGHT</p>
+      <div class="big gold-text" id="rv-big"></div>
+      <p id="rv-range" style="margin:10px 0 4px"></p>
+      <p class="small" id="rv-err" style="margin:0"></p>
+    </div>
+
+    <div class="ladder" id="ladder">
+      <div class="lad"><div><h3>Height estimate</h3><p id="ld-1">From both parents’ heights, ±8.5 cm</p></div><b class="pr" id="ld-1p">£4</b></div>
+      <div class="lad hl"><div><h3>Bronze Height Snapshot</h3><p id="ld-2">Adds the child’s own height, weight and age: within about 5 cm for 9 in 10 children, plus growth left and early or late developer</p></div><b class="pr" id="ld-2p">£19</b>
+        <a class="btn" id="bronze" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W">Get Bronze</a></div>
+      <div class="lad"><div><h3>Silver Report</h3><p>Everything in Bronze, plus a training, sleep and food plan, a coach summary and a 12-month measuring plan</p></div><b class="pr" id="ld-3p">£40.50</b>
+        <a class="btn btn-line" id="silver" href="/">See Silver</a></div>
+    </div>
+
+    <div class="revs">
+      <div class="rev"><div class="rs" aria-label="5 out of 5 stars">★★★★★</div><p>“My daughter had knee pain, and the report helped me understand it could be linked to her growth spurt. I shared it with her coach, and they're putting together an adapted training plan.”</p><small><b style="color:#fff">Susan</b> · mum of a 12-year-old elite player</small></div>
+      <div class="rev"><div class="rs" aria-label="5 out of 5 stars">★★★★★</div><p>“My son is one of the most technical players in his grassroots team, but scouts keep picking bigger players. Really happy with this report. It predicted he'll grow to around 6 ft 1.”</p><small><b style="color:#fff">Dan</b> · dad of a 9½-year-old</small></div>
+    </div>
+  </section>
+</main>
+
+<p class="foot">A guide for parents, not a medical assessment. Height estimates are statistical, not guarantees. If you’re worried about your child’s growth or pain, speak to your GP.<br>Growth Window · Rest &amp; Growth · <a href="privacy.html">Privacy</a></p>
+
+<script>
+(function(){
+  var API = 'https://phbmhbuwgifrzoluuvfp.supabase.co/functions/v1/gw-quiz';
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search), camp = qs.get('utm_campaign') || qs.get('utm_source') || 'quiz2';
+  var US = (function(){
+    var m = (qs.get('m') || '').toLowerCase(); if (m === 'us' || m === 'uk') return m === 'us';
+    try { return /^America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Yakutat|Nome|Metlakatla|Adak)|^Pacific\/Honolulu$|^US\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch(e){ return false; }
+  })();
+  var MK = US ? 'us' : 'uk';
+  var H4 = US ? { price: '$5', was: '', link: 'https://buy.stripe.com/dRm4gzeEa9x43Jl8TH7ss0Z' } : { price: '£4', was: '£9', link: 'https://buy.stripe.com/dRm6oH9jQeRodjVc5T7ss0Y' };
+  var BRONZE = US ? { price: '$29', link: 'https://buy.stripe.com/cNidR9gMi6kSfs3gm97ss0X' } : { price: '£19', link: 'https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W' };
+  var SILVER_PRICE = US ? '$45' : (Date.now() >= Date.parse('2027-01-01T00:00:00Z') ? '£69' : '£40.50');
+
+  // Meta pixel
+  var PIXEL = '1146818871328119';
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL); fbq('track', 'PageView');
+  var track = function(){ try { fbq.apply(null, arguments); } catch(e){} };
+
+  // US wording and prices
+  if (US) {
+    var sw = [[/Mum’s/g,'Mom’s'],[/±8\.5 cm/g,'±3 in'],[/within about 5 cm/g,'within about 2 inches'],[/speak to your GP/g,'speak to your pediatrician']];
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var t = n.nodeValue, t2 = t; sw.forEach(function(s){ t2 = t2.replace(s[0], s[1]); }); if (t2 !== t) n.nodeValue = t2; }
+  }
+  $('lk-price').innerHTML = H4.was ? '<s>' + H4.was + '</s>' + H4.price : H4.price;
+  $('ld-1p').textContent = H4.price; $('ld-2p').textContent = BRONZE.price; $('ld-3p').textContent = SILVER_PRICE;
+  $('silver').href = US ? '/us#plans' : '/#plans';
+
+  // Questions (any sport)
+  var STEPS = [{ k: 'sex', lead: 'About your child', q: 'Is your child a boy or a girl?', o: [['boy','Boy'],['girl','Girl']] }];
+  [
+    'They look noticeably smaller or bigger than teammates their age',
+    'They’ve been overlooked or left out, and I wonder if size plays a part',
+    'A coach has changed their position or role because of their size or speed',
+    'They’ve had sore knees, heels or back after training',
+    'They’ve seemed clumsier, or lost a bit of speed or coordination',
+    'They’ve shot up quickly, outgrowing shoes or clothes sooner than expected',
+    'Their confidence in their sport has dipped',
+    'I wonder if I’m doing enough to support their development'
+  ].forEach(function(t, n){ STEPS.push({ k: n, lead: 'This season…', q: t, o: [[0,'Not at all'],[1,'A little'],[2,'Quite a bit'],[3,'A lot']] }); });
+  STEPS.push({ k: 'age', last: true, lead: 'Almost done', q: 'What’s their first name, and how old are they?' });
+  var AGES = [['u9','6 to 8'],['9-10','9 to 10'],['11-12','11 to 12'],['13-14','13 to 14'],['15+','15 to 16']];
+  var N = STEPS.length, ans = {}, i = 0, unit = 'cm', name = '';
+
+  function show(id){ ['s-intro','s-q','s-gate','s-res'].forEach(function(s){ $(s).hidden = s !== id; }); window.scrollTo(0,0); }
+  function render(){
+    var s = STEPS[i];
+    $('stepno').textContent = 'Question ' + (i + 1) + ' of ' + (N + 1);
+    $('bar').style.width = (i / (N + 1) * 100) + '%';
+    $('q-lead').textContent = s.lead; $('q-text').textContent = s.q;
+    $('q-back').hidden = i === 0;
+    var box = $('q-opts'); box.innerHTML = ''; box.hidden = !!s.last; $('q-last').hidden = !s.last;
+    if (s.last) {
+      var ab = $('age-opts'); ab.innerHTML = '';
+      AGES.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = a[1]; b.setAttribute('aria-pressed', ans.age === a[0]);
+        b.onclick = function(){ ans.age = a[0]; [].forEach.call(ab.children, function(c){ c.setAttribute('aria-pressed', c === b); }); }; ab.appendChild(b); });
+      $('cname').value = ans.name || '';
+    } else {
+      s.o.forEach(function(o){ var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[1]; b.setAttribute('aria-pressed', ans[s.k] === o[0]);
+        b.onclick = function(){ ans[s.k] = o[0]; track('trackCustom', 'Quiz2Answer', { q: String(s.k) }); i++; render(); }; box.appendChild(b); });
+    }
+    $('q-text').focus({ preventScroll: true });
+  }
+  $('start').onclick = function(){ track('trackCustom', 'Quiz2Start'); show('s-q'); render(); };
+  $('q-back').onclick = function(){ if (i > 0) { i--; render(); } };
+  $('q-next').onclick = function(){
+    var nm = $('cname').value.trim();
+    if (!nm) return err('q-err', 'Please add their first name.');
+    if (!ans.age) return err('q-err', 'Please choose their age.');
+    $('q-err').hidden = true; ans.name = nm; name = nm;
+    $('g-who').textContent = possessive(nm);
+    $('stepno').textContent = 'Question ' + (N + 1) + ' of ' + (N + 1); $('bar').style.width = '100%';
+    show('s-gate'); $('gate-h').focus();
+  };
+  function possessive(n){ return n + (/s$/i.test(n) ? '’' : '’s'); }
+  function err(id, msg){ var e = $(id); e.textContent = msg; e.hidden = false; return false; }
+
+  function setUnit(u){ unit = u; [].forEach.call(document.querySelectorAll('.seg button'), function(b){ b.setAttribute('aria-pressed', b.dataset.u === u); }); $('cm-in').hidden = u !== 'cm'; $('ft-in').hidden = u !== 'ft'; }
+  [].forEach.call(document.querySelectorAll('.seg button'), function(b){ b.onclick = function(){ setUnit(b.dataset.u); }; });
+  if (US) setUnit('ft');
+  function cmOf(who){
+    if (unit === 'cm') return parseFloat($(who).value);
+    var f = parseFloat($(who + '-ft').value), inch = parseFloat($(who + '-in').value || '0');
+    return f ? Math.round((f * 12 + inch) * 2.54 * 10) / 10 : NaN;
+  }
+
+  var RID = null;
+  $('f').onsubmit = function(e){
+    e.preventDefault();
+    var email = $('email').value.trim(), mum = cmOf('mum'), dad = cmOf('dad');
+    if (!(mum >= 120 && mum <= 220) || !(dad >= 120 && dad <= 230)) return err('err', 'Please add both parents’ heights.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('err', 'Please check your email address.');
+    $('err').hidden = true; $('go').disabled = true; $('go').textContent = 'Working it out…';
+    var answers = [0,1,2,3,4,5,6,7].map(function(k){ return ans[k]; });
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      variant: 'quiz2', answers: answers, child_sex: ans.sex, age_band: ans.age, child_name: ans.name, market: MK,
+      email: email, mum_cm: mum, dad_cm: dad, consent_text: $('consent').textContent, utm_campaign: camp, website: $('web').value }) })
+      .then(function(r){ return r.json().then(function(d){ return [r.ok, d]; }); })
+      .then(function(x){
+        var ok = x[0], d = x[1];
+        if (!ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+        track('track', 'Lead', { content_name: 'quiz2' });
+        RID = d.rid || null; try { if (RID) localStorage.setItem('gw_q2_rid', RID); localStorage.setItem('gw_q2_email', email); } catch(e){}
+        showResult({ score: d.score, bandName: d.bandName, name: d.name || ans.name, locked: !!d.heightLocked });
+      })
+      .catch(function(ex){ err('err', ex.message); $('go').disabled = false; $('go').textContent = 'See my child’s Growth Score'; });
+  };
+
+  var SHOWN = false;
+  function showResult(r){
+    SHOWN = true; show('s-res'); $('stepno').textContent = '';
+    name = r.name || '';
+    $('r-hi').textContent = name ? possessive(name) + ' result' : 'Your result';
+    $('r-band').textContent = (r.bandName || '').replace('their game', 'how they play');
+    var sc = Math.max(0, Math.min(100, r.score | 0)), k = 0;
+    var tick = setInterval(function(){ k = Math.min(sc, k + 3); $('r-score').textContent = k; if (k >= sc) clearInterval(tick); }, 18);
+    setTimeout(function(){ $('r-needle').style.left = sc + '%'; }, 60);
+    var whose = name ? possessive(name) : 'Your child’s';
+    $('lk-lab').textContent = whose.toUpperCase() + ' PREDICTED ADULT HEIGHT';
+    $('rv-lab').textContent = whose.toUpperCase() + ' PREDICTED ADULT HEIGHT';
+    $('lk-text').textContent = 'We’ve worked out ' + (name ? possessive(name) : 'their') + ' predicted adult height from both parents’ heights.';
+    $('unlock').textContent = 'Find out ' + (name ? possessive(name) : 'my child’s') + ' predicted adult height';
+    $('lock').hidden = !r.locked;
+    var em = ''; try { em = localStorage.getItem('gw_q2_email') || ''; } catch(e){}
+    $('unlock').href = H4.link + '?client_reference_id=' + encodeURIComponent(RID || '') + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
+    $('bronze').href = BRONZE.link + '?client_reference_id=quiz2_bronze' + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
+  }
+  $('unlock').addEventListener('click', function(e){
+    if (!RID) { e.preventDefault(); return; }
+    track('track', 'InitiateCheckout', { currency: US ? 'USD' : 'GBP', value: US ? 5 : 4, content_name: 'height4' });
+  });
+
+  function showHeight(h){
+    $('lock').hidden = true; $('waiting').hidden = true; $('reveal').hidden = false;
+    $('rv-big').innerHTML = h.big + '<small>' + h.small + '</small>';
+    $('rv-range').textContent = h.range;
+    $('rv-err').textContent = 'Worked out from both parents’ heights, so it can be out by ' + h.err + ' either way. Bronze narrows it to ' + (US ? 'about 2 inches' : 'about 5 cm') + '.';
+    $('ld-1').textContent = 'Unlocked ✓';
+  }
+
+  // Coming back from Stripe (?paid=1) or from the result email (?r=...)
+  function status(rid, poll){
+    var tries = 0;
+    (function go(){
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'unlock', rid: rid }) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (!d.ok) throw 0;
+          if (!SHOWN) showResult({ score: d.score, bandName: d.bandName, name: d.name, locked: !d.paid });
+          if (d.paid && d.height) { if (poll) track('track', 'Purchase', { currency: US ? 'USD' : 'GBP', value: US ? 5 : 4, content_name: 'height4' }); showHeight(d.height); return; }
+          if (poll && ++tries < 20) { $('lock').hidden = true; $('waiting').hidden = false; setTimeout(go, 2000); }
+          else if (poll) { $('waiting').textContent = 'Payment received. Your height estimate is on its way to your inbox (it can take a minute).'; }
+        })
+        .catch(function(){ if (poll && ++tries < 20) setTimeout(go, 2000); });
+    })();
+  }
+  var rid = qs.get('r'); if (!rid) { try { rid = localStorage.getItem('gw_q2_rid'); } catch(e){} }
+  if (qs.get('paid') && rid) { RID = rid; show('s-res'); $('waiting').hidden = false; status(rid, true); }
+  else if (qs.get('r')) { RID = qs.get('r'); status(RID, false); }
+})();
+</script>
+</body>
+</html>
