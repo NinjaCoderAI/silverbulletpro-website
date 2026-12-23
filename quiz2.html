@@ -47,6 +47,20 @@ p{margin:0 0 14px}
 .pay .refund{color:var(--gold);font-weight:800;font-size:15px;flex-basis:100%}
 .pay .chip{border:1px solid #4A4436;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:800;color:var(--white);background:#0B0A08}
 
+/* hero: the character against a gold measuring tape, as on the main page */
+.stage{position:relative;height:340px;margin:0 -10px 10px}
+.stage::before{content:"";position:absolute;left:50%;top:46%;width:380px;height:380px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(226,178,74,.32),rgba(226,178,74,.08) 60%,transparent);pointer-events:none}
+.tape{position:absolute;top:8px;bottom:12px;left:8%;width:42px;border-radius:6px;background:linear-gradient(90deg,#B98422,#F1CC77 40%,#D9A541 70%,#A97A22);box-shadow:0 0 0 1px rgba(0,0,0,.35) inset,0 20px 40px -12px rgba(0,0,0,.8)}
+.tape i{position:absolute;left:0;height:2px;background:#2B1D05;opacity:.8}
+.tape i.m{width:46%}.tape i.s{width:24%;height:1px}
+.tape em{position:absolute;left:52%;font:800 10px/1 var(--body);font-style:normal;color:#2B1D05;transform:translateY(-50%)}
+.boy{position:absolute;bottom:0;left:50%;transform:translateX(-40%);height:86%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.marker{position:absolute;left:calc(8% + 42px);right:4%;top:4%;display:flex;align-items:center;gap:8px;animation:mark 1.2s .3s ease-out both}
+.marker::before{content:"";flex:1;border-top:2px dashed var(--gold-hi)}
+.marker span{background:var(--black);border:1.5px solid var(--gold);color:var(--gold-hi);border-radius:999px;padding:5px 10px;font:800 12px/1 var(--body);white-space:nowrap}
+@keyframes mark{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.ai{position:absolute;right:6px;bottom:2px;font-size:10px;color:#6E675B}
+@media (min-width:700px){.stage{height:420px}}
 /* question screens */
 .bar{height:6px;border-radius:6px;background:#1C1914;overflow:hidden;margin:0 0 26px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));width:0;transition:width .3s ease}
@@ -87,6 +101,9 @@ input:focus{border-color:var(--gold);outline:none}
 .blur{font:900 64px/1 var(--body);color:var(--white);filter:blur(14px);user-select:none;margin:10px 0 6px}
 .lock .padlock{font-size:28px;margin-top:-62px;position:relative;margin-bottom:30px}
 .lock p{color:var(--cream)}
+.btn-huge{min-height:76px;font-size:21px;padding:18px 16px;margin-top:16px;flex-wrap:wrap;gap:4px 10px;border-radius:16px}
+.btn-huge .was{font-size:17px;font-weight:700}
+.btn-huge s{font-weight:700;opacity:.7;text-decoration-color:#B0261B;text-decoration-thickness:3px}
 .price{margin:12px 0 14px;font:900 40px/1 var(--body);color:var(--white)}
 .price s{font-size:24px;color:var(--muted);text-decoration-color:var(--red);text-decoration-thickness:3px;margin-right:10px;font-weight:700}
 .lock .pay{justify-content:center}
@@ -123,6 +140,12 @@ input:focus{border-color:var(--gold);outline:none}
 <main>
   <!-- Intro -->
   <section id="s-intro">
+    <div class="stage" aria-hidden="true">
+      <div class="tape" id="tape"></div>
+      <div class="marker"><span>Predicted adult height · ?</span></div>
+      <img class="boy" src="gw-media/gw-sales-boy.webp?v=3" alt="" width="670" height="1100" fetchpriority="high">
+      <span class="ai">Illustration made with AI</span>
+    </div>
     <p class="hand">For parents and coaches of young athletes aged 6–16</p>
     <h1>What’s your child’s <span class="gold-text">Growth Score?</span></h1>
     <p>Ten quick questions about this season. Find out how much of what you’re seeing is growth and timing, not ability.</p>
@@ -197,8 +220,7 @@ input:focus{border-color:var(--gold);outline:none}
       <div class="blur" aria-hidden="true">1•• cm</div>
       <div class="padlock" aria-hidden="true">🔒</div>
       <p id="lk-text">We’ve worked out their predicted adult height from both parents’ heights.</p>
-      <div class="price" id="lk-price"><s>£9</s>£4</div>
-      <a class="btn" id="unlock" href="#">Find out my child’s predicted adult height</a>
+      <a class="btn btn-huge" id="unlock" href="#">Unlock my child’s height for £4 <s>£9</s></a>
       <div class="pay">
         <span class="refund">✓ 14-day full refund</span>
         <span class="chip">Apple Pay</span><span class="chip">Google Pay</span><span class="chip">Klarna</span><span class="chip">Card</span>
@@ -257,9 +279,15 @@ input:focus{border-color:var(--gold);outline:none}
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var t = n.nodeValue, t2 = t; sw.forEach(function(s){ t2 = t2.replace(s[0], s[1]); }); if (t2 !== t) n.nodeValue = t2; }
   }
-  $('lk-price').innerHTML = H4.was ? '<s>' + H4.was + '</s>' + H4.price : H4.price;
   $('ld-1p').textContent = H4.price; $('ld-2p').textContent = BRONZE.price; $('ld-3p').textContent = SILVER_PRICE;
   $('silver').href = US ? '/us#plans' : '/#plans';
+
+  // The measuring tape: a tick every cm, a number every 10 (US: inches).
+  (function(){ var tape = $('tape'); if (!tape) return; var html = '', n = US ? 30 : 60;
+    for (var k = 0; k <= n; k++) { var top = (k / n * 100).toFixed(2) + '%';
+      html += '<i class="' + (k % (US ? 3 : 5) === 0 ? 'm' : 's') + '" style="top:' + top + '"></i>';
+      if (k % (US ? 6 : 10) === 0 && k > 0 && k < n) html += '<em style="top:' + top + '">' + (US ? Math.floor((74 - k) / 12) + "'" + ((74 - k) % 12) + '"' : (190 - k)) + '</em>'; }
+    tape.innerHTML = html; })();
 
   // Questions (any sport)
   var STEPS = [{ k: 'sex', lead: 'About your child', q: 'Is your child a boy or a girl?', o: [['boy','Boy'],['girl','Girl']] }];
@@ -307,6 +335,7 @@ input:focus{border-color:var(--gold);outline:none}
     $('stepno').textContent = 'Question ' + (N + 1) + ' of ' + (N + 1); $('bar').style.width = '100%';
     show('s-gate'); $('gate-h').focus();
   };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function possessive(n){ return n + (/s$/i.test(n) ? '’' : '’s'); }
   function err(id, msg){ var e = $(id); e.textContent = msg; e.hidden = false; return false; }
 
@@ -354,7 +383,7 @@ input:focus{border-color:var(--gold);outline:none}
     $('lk-lab').textContent = whose.toUpperCase() + ' PREDICTED ADULT HEIGHT';
     $('rv-lab').textContent = whose.toUpperCase() + ' PREDICTED ADULT HEIGHT';
     $('lk-text').textContent = 'We’ve worked out ' + (name ? possessive(name) : 'their') + ' predicted adult height from both parents’ heights.';
-    $('unlock').textContent = 'Find out ' + (name ? possessive(name) : 'my child’s') + ' predicted adult height';
+    $('unlock').innerHTML = 'Unlock ' + esc(name ? possessive(name) : 'my child’s') + ' height for ' + H4.price + (H4.was ? ' <span class="was">(was <s>' + H4.was + '</s>)</span>' : '');
     $('lock').hidden = !r.locked;
     var em = ''; try { em = localStorage.getItem('gw_q2_email') || ''; } catch(e){}
     $('unlock').href = H4.link + '?client_reference_id=' + encodeURIComponent(RID || '') + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
