@@ -98,14 +98,22 @@ input:focus{background:#fff;border-color:var(--lav)}
 .plan{display:flex;gap:16px;align-items:center;background:var(--linen);border-radius:18px;padding:16px;margin:18px 0 16px}
 .plan img{width:76px;border-radius:5px;box-shadow:0 10px 20px -8px #1F2A4477;flex:none}
 .plan p{margin:0;font-size:1.02rem}
-.pp{background:var(--indigo);color:#F5F3FA;border-radius:20px;padding:20px 20px 16px;margin:20px 0 6px}
+.pp{background:var(--indigo);color:#F5F3FA;border-radius:20px;padding:24px 22px 20px;margin:18px 0 6px}
 .pp-k{font:600 .72rem/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--lav-2);margin:0 0 10px}
-.pp h3{font:500 2rem/1.08 var(--serif);margin:0 0 6px;color:#fff}
+.pp h3{font:500 2.5rem/1.05 var(--serif);margin:0 0 8px;color:#fff}
 .pp-done{color:#B9D08A}.pp-arr{color:#7B85AB;margin:0 4px}.pp-now{color:#fff}
-.pp-promise{font:italic 400 1.1rem/1.3 var(--serif);color:var(--linen);margin:0 0 12px}
-.pp-body{font-size:1.05rem;line-height:1.6;color:#DADCEB;margin:0 0 16px}.pp-body b{color:#fff}
-.pp .btn{background:var(--linen);color:var(--indigo);box-shadow:none}.pp .btn:hover{background:#fff}
-.pp-trust{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:.95rem;color:#E8E5DC}
+.pp-promise{font:italic 400 1.35rem/1.3 var(--serif);color:var(--linen);margin:0 0 14px}
+.pp-body{font-size:1.2rem;line-height:1.6;color:#E1E3EF;margin:0 0 20px}.pp-body b{color:#fff}
+.buy{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;text-decoration:none;background:linear-gradient(#FFE065,#FFD21F);color:#111;border:1px solid #E2AE00;border-radius:999px;padding:18px 20px 14px;box-shadow:0 6px 0 #C99600,0 10px 24px rgba(255,210,31,.45);position:relative;overflow:hidden;animation:buyPulse 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.buy-main{font:800 1.45rem/1.1 var(--sans);letter-spacing:.01em}
+.buy-sub{font:600 .92rem/1.2 var(--sans);color:#4A3B00}
+.buy::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:buyShine 2.8s ease-in-out infinite}
+.buy:hover{background:linear-gradient(#FFE77F,#FFD84A)}.buy:active{transform:translateY(4px);box-shadow:0 2px 0 #C99600}
+.buy:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes buyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes buyShine{0%{left:-60%}55%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.buy,.buy::after{animation:none}}
+.pp-trust{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:1.08rem;color:#EDEBF3}
 .pp-trust li{padding-left:26px;position:relative}.pp-trust li::before{content:"\2713";position:absolute;left:4px;color:#B9D08A;font-weight:700}
 .rv{margin:16px 0 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .rv .st{color:#E2AE3D;font-size:1.35rem;letter-spacing:3px;line-height:1;margin:0 0 8px}
@@ -203,17 +211,14 @@ input:focus{background:#fff;border-color:var(--lav)}
         <div class="scale-l" aria-hidden="true"><span>0–39<br>Running on empty</span><span>40–74<br>Unsettled</span><span>75–100<br>Sleeping well</span></div>
         <p class="key">Higher is better. 75 or above means you're sleeping well. Retake the quiz in 30 days and watch the number climb.</p>
       </div>
-      <p id="r-line"></p>
-      <p id="done-sub" class="muted">Your two personal tips are in your inbox at <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
-      <div id="r-tips" hidden></div>
       <div class="pp" id="pp" hidden>
         <p class="pp-k"><span class="pp-done">&#10003; Your score</span> <span class="pp-arr" aria-hidden="true">&rarr;</span> <span class="pp-now">Your plan</span></p>
         <h3>Get your sleep back</h3>
         <p class="pp-promise">with <span id="pp-name"></span>: <span id="pp-promise"></span></p>
-        <p class="pp-body">Your answers show that <b id="pp-issue"></b> is costing you the most sleep. <span id="pp-name2"></span> tackles exactly that: one small step each evening for 7 nights, on a single page you keep by the bed.</p>
-        <a class="btn" id="pp-cta" href="#">Start tonight · <span id="pp-price">£9</span> <span aria-hidden="true">&rarr;</span></a>
+        <p class="pp-body">Your answers show that <b id="pp-issue"></b> is costing you the most sleep. <span id="pp-name2"></span> tackles exactly that: one small step each evening for 7 nights, in a printable plan you keep by the bed.</p>
+        <a class="buy" id="pp-cta" href="#"><span class="buy-main">Buy now · <span id="pp-price">£9</span> <span aria-hidden="true">&rarr;</span></span><span class="buy-sub">Instant download · start tonight</span></a>
         <ul class="pp-trust">
-          <li>Instant download, read it on your phone tonight</li>
+          <li>Read it on your phone or print it out</li>
           <li>30-day money-back guarantee: just email us</li>
           <li>Secure payment by Stripe</li>
         </ul>
@@ -223,6 +228,9 @@ input:focus{background:#fff;border-color:var(--lav)}
         <blockquote>&ldquo;I'd lay there for hours staring at the ceiling just thinking about anything and everything. I'm on Day 20 and already sleeping much better at night.&rdquo;</blockquote>
         <figcaption class="who">Mary, 62 <span>· reader of the full Rest Restored guide</span></figcaption>
       </figure>
+      <p id="r-line"></p>
+      <p id="done-sub" class="muted">Your two personal tips are in your inbox at <b id="done-email"></b>. If you can't see it in a few minutes, check your spam or promotions folder.</p>
+      <div id="r-tips" hidden></div>
       <p class="or" id="or" hidden>Or go further with the full 30 days</p>
       <div class="plan">
         <img src="rr-media/cover.webp" width="700" height="937" alt="Rest Restored guide cover">
