@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>How tall will your child be? | Growth Window</title>
-<meta name="description" content="Find out your young footballer's predicted adult height to within about 5 cm, how much growing is left, and whether they're an early, on-time or late developer. Report in minutes. 14-day full refund.">
-<meta property="og:title" content="How tall will your child be? Find out to within about 5 cm.">
-<meta property="og:description" content="Predicted adult height, growth left, and early or late developer. For parents of young footballers.">
-<meta property="og:image" content="https://growthwindow.org/gw-media/gw-sales-video-poster.jpg">
+<title>How tall will my child be? Find out at home in 5 minutes | Growth Window</title>
+<meta name="description" content="For parents and coaches of young athletes aged 6 to 16. Find out a child's predicted adult height to within about 5 cm, how much growing is left, and whether they're an early, on-time or late developer. Report in minutes. 14-day full refund.">
+<meta property="og:title" content="How tall will my child be? Find out at home in 5 minutes. No X-ray.">
+<meta property="og:description" content="Predicted adult height within about 5 cm, growth left, and early or late developer. For parents and coaches of young athletes aged 6 to 16.">
+<meta property="og:image" content="https://growthwindow.org/gw-media/gw-sales-video-poster.jpg?v=2">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,7 @@ section{padding:72px 0}
 .vid-grid{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center}
 .vid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/16;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 6px rgba(226,178,74,.08)}
 .vid video{width:100%;height:100%;object-fit:cover}
+.playbig{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.6);color:var(--gold-hi);font-size:28px;cursor:pointer}
 .sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(0,0,0,.7);color:var(--gold-hi);font:700 13px/1 var(--body);padding:10px 14px;cursor:pointer;backdrop-filter:blur(6px)}
 .steps-plain{list-style:none;padding:0;margin:22px 0 0}
 .steps-plain li{padding:14px 0 14px 34px;border-top:1px solid var(--line);position:relative}
@@ -179,7 +180,8 @@ footer a{color:#8E8574}
   section{padding:56px 0}
   .hero-grid,.vid-grid,.know-grid{grid-template-columns:1fr}
   .hero-grid{gap:0}
-  .stage{height:330px;order:-1;margin:0 -10px 8px}
+  .stage{height:380px;order:-1;margin:0 -10px 8px}
+  .boy{height:88%}
   .stage::before{width:380px;height:380px}
   .hero h1{font-size:38px;margin-top:6px}
   .marker span{font-size:11px;padding:5px 9px}
@@ -204,16 +206,16 @@ footer a{color:#8E8574}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="hand">For parents of young footballers</p>
-      <h1>How tall will your child be? <span class="gold-text">Find out to within about&nbsp;5&nbsp;cm.</span></h1>
-      <p class="lede">Plus how much growing they have left, and whether they’re an <b>early, on-time or late developer</b>. Know before a coach decides on size alone.</p>
+      <p class="hand">For parents and coaches of young athletes aged 6–16</p>
+      <h1>How tall will my child be? <span class="gold-text">Find out at home in 5&nbsp;minutes. No&nbsp;X‑ray.</span></h1>
+      <p class="lede">A predicted adult height <b>within about 5&nbsp;cm for 9 in 10 children</b>, how much growing is left, and whether they’re an <b>early, on-time or late developer</b>. Know before anyone judges them on size alone.</p>
       <a class="btn btn-gold" href="#plans" data-ev="hero">Get your child’s report</a>
-      <div class="trust"><span>Report in minutes</span><span>No X-ray, no doctor</span><span>14-day full refund</span></div>
+      <div class="trust"><span>Ages 6–16</span><span>Report in minutes</span><span>14-day full refund</span></div>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="tape" id="tape"></div>
       <div class="marker"><span>Predicted adult height · about ±5 cm</span></div>
-      <img class="boy" src="gw-media/gw-sales-boy.webp" alt="" width="720" height="1032" fetchpriority="high">
+      <img class="boy" src="gw-media/gw-sales-boy.webp?v=2" alt="" width="720" height="1032" fetchpriority="high">
       <span class="ai">Illustration made with AI</span>
     </div>
   </div>
@@ -230,11 +232,12 @@ footer a{color:#8E8574}
 <section id="why">
   <div class="wrap vid-grid">
     <div class="vid">
-      <video id="v" src="gw-media/gw-sales-video.mp4" poster="gw-media/gw-sales-video-poster.jpg" muted playsinline loop autoplay preload="metadata"></video>
+      <video id="v" poster="gw-media/gw-sales-video-poster.jpg?v=2" muted playsinline webkit-playsinline loop autoplay preload="auto"><source src="gw-media/gw-sales-video.mp4?v=2" type="video/mp4"></video>
+      <button class="playbig" id="playbig" type="button" hidden aria-label="Play video">▶</button>
       <button class="sound" id="sound" type="button" aria-pressed="false">Tap for sound</button>
     </div>
     <div>
-      <p class="hand">20 seconds that explain everything</p>
+      <p class="hand">20 seconds that explain it all</p>
       <h2>Height is decided at the growth plates. Timing decides who gets picked.</h2>
       <p>Every child grows from the soft plates near the ends of their bones. When the spurt comes, it comes fast, and then the plates close for good.</p>
       <p>The catch: two players born the same month can hit their spurt <b style="color:#fff">years apart</b>. One looks bigger, faster and stronger at 12. The other looks behind, and often isn’t.</p>
@@ -249,9 +252,9 @@ footer a{color:#8E8574}
 
 <section class="problem">
   <div class="narrow">
-    <h2>In youth football, size gets mistaken for talent.</h2>
-    <p>Bigger players win more headers, more sprints and more selections. Studies of youth academies keep finding the same thing: early developers are picked more often, and late developers are let go before they’ve grown.</p>
-    <p>From the touchline, you can’t tell which one your child is. A tape measure on its own can’t either.</p>
+    <h2>In youth sport, size gets mistaken for talent.</h2>
+    <p>Bigger players win more contests, more sprints and more selections. Studies of youth academies keep finding the same thing: early developers are picked more often, and late developers are let go before they’ve grown.</p>
+    <p>From the sideline, you can’t tell which one a child is. A tape measure on its own can’t either.</p>
   </div>
   <div class="wrap two">
     <div class="card"><h3>Guessing</h3><p>“He’s small, but his dad was a late bloomer.” “She’s tall for her age, she’ll be tall.” Maybe. The parents’ heights alone can be out by about 8.5 cm either way.</p></div>
@@ -263,7 +266,7 @@ footer a{color:#8E8574}
   <div class="wrap know-grid">
     <div>
       <p class="hand">What you’ll know</p>
-      <h2>Four answers every football parent wants.</h2>
+      <h2>Four answers every sports parent and coach wants.</h2>
       <p>The report uses the Khamis-Roche method, published in the journal <i>Pediatrics</i>. It’s still an estimate, and the report says so, with the range shown honestly.</p>
       <a class="btn btn-gold" href="#plans" data-ev="know">Get the answers</a>
     </div>
@@ -369,7 +372,7 @@ footer a{color:#8E8574}
 <section class="note">
   <div class="narrow">
     <p class="hand">Why I built this</p>
-    <p>My son plays too. I built Growth Window to give football parents a simple, honest way to see where their child is in their growth.</p>
+    <p>My son plays too. I built Growth Window to give parents and coaches a simple, honest way to see where their child is in their growth.</p>
     <p>It uses the same published method that academies use to group players by growth rather than birthday, without an X-ray or a waiting list.</p>
     <p class="sig">David</p>
     <p style="font-size:14px;color:var(--muted)">Founder, Growth Window</p>
@@ -381,7 +384,8 @@ footer a{color:#8E8574}
     <h2>Questions parents ask</h2>
     <details><summary>How accurate is it?</summary><p>It uses the Khamis-Roche method, published in the journal <i>Pediatrics</i> in 1994. For 9 in 10 children it predicts adult height to within about 5 cm. Predictions based on the parents’ heights alone can be out by about 8.5 cm either way. It’s an estimate, not a promise, and the report shows the range.</p></details>
     <details><summary>Do I need to measure before I buy?</summary><p>No. Pay now and we’ll email you a private link. Add the numbers whenever you’re ready, and we’ll tell you exactly what to measure and how.</p></details>
-    <details><summary>What ages does it work for?</summary><p>The method works for children aged 4 to 17, boys and girls.</p></details>
+    <details><summary>What ages is it for?</summary><p>Young athletes aged 6 to 16, boys and girls, in any sport.</p></details>
+    <details><summary>I’m a coach. Can I use it for my players?</summary><p>Yes. Each report covers one player and needs their height, weight and age plus both parents’ heights, so do it with the parents’ agreement. For a whole squad, email <a href="mailto:david@growthwindow.org">david@growthwindow.org</a>.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. It’s a guide for parents, not a medical assessment. If you’re worried about your child’s growth or pain, speak to your GP.</p></details>
     <details><summary>What if I have more than one child?</summary><p>One report covers one child. Buy one for each.</p></details>
     <details><summary>What happens to my child’s data?</summary><p>We use it only to make the report. We never sell it. Ask and we’ll delete it.</p></details>
@@ -391,7 +395,7 @@ footer a{color:#8E8574}
 <section class="final">
   <div class="narrow">
     <h2>Stop guessing. <span class="gold-text">Know where they are.</span></h2>
-    <p style="color:var(--muted)">Predicted adult height, growth left, and early or late, in minutes.</p>
+    <p style="color:var(--muted)">Predicted adult height, growth left, and early or late. At home, in minutes.</p>
     <div class="btns">
       <a class="btn btn-gold js-silver" href="https://buy.stripe.com/eVq3cvcw2dNk93F0nb7ss0y" data-ev="final_silver">Get Silver · <span class="js-silver-now">£40.50</span></a>
       <a class="btn btn-line js-bronze" href="https://buy.stripe.com/6oU7sLbrY24Cgw78TH7ss0W" data-ev="final_bronze">Get Bronze · £19</a>
@@ -409,7 +413,7 @@ footer a{color:#8E8574}
 </footer>
 
 <div class="sticky" id="sticky"><div class="in">
-  <p><b>Know how tall they’ll be</b>Within about 5 cm · 14-day refund</p>
+  <p><b>How tall will they be?</b>Find out at home · 14-day refund</p>
   <a class="btn btn-gold" href="#plans" data-ev="sticky">See reports</a>
 </div></div>
 
@@ -467,12 +471,16 @@ footer a{color:#8E8574}
   // Video: muted autoplay; tap to hear it.
   var v = document.getElementById('v'), b = document.getElementById('sound');
   if (v && b) {
+    var pb = document.getElementById('playbig');
+    var tryPlay = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){ if (pb) pb.hidden = false; }); };
+    if (pb) pb.addEventListener('click', function(){ pb.hidden = true; v.muted = false; b.textContent = 'Sound on'; v.play(); });
+    v.addEventListener('playing', function(){ if (pb) pb.hidden = true; });
     b.addEventListener('click', function(){
       v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
       b.textContent = v.muted ? 'Tap for sound' : 'Sound on';
       b.setAttribute('aria-pressed', String(!v.muted));
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { threshold: .35 }).observe(v);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) tryPlay(); else v.pause(); }); }, { threshold: .35 }).observe(v);
   }
 
   // Sticky bar once the hero button scrolls away, hidden over the price cards.
