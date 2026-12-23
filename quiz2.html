@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .ticks{list-style:none;padding:0;margin:0 0 22px}
 .ticks li{padding:7px 0 7px 28px;position:relative}
 .ticks li::before{content:"✓";position:absolute;left:2px;color:var(--gold);font-weight:900}
+.ticks li.locked::before{content:"🔒";font-size:14px;top:9px}
+.ticks li.locked span{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;color:#1B1305;background:var(--gold);border-radius:6px;padding:2px 7px;vertical-align:2px}
 .pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .pay .refund{color:var(--gold);font-weight:800;font-size:15px;flex-basis:100%}
 .pay .chip{border:1px solid #4A4436;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:800;color:var(--white);background:#0B0A08}
@@ -152,7 +154,7 @@ input:focus{border-color:var(--gold);outline:none}
     <ul class="ticks">
       <li>A free Growth Score out of 100</li>
       <li>What the score means for your child</li>
-      <li>Their predicted adult height, from both parents’ heights</li>
+      <li class="locked">Their predicted adult height, from both parents’ heights <span>£4 to unlock</span></li>
     </ul>
     <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span>Rated 5 stars by parents</p>
     <button class="btn" id="start" type="button">Start the quiz</button>
@@ -220,6 +222,7 @@ input:focus{border-color:var(--gold);outline:none}
       <div class="blur" aria-hidden="true">1•• cm</div>
       <div class="padlock" aria-hidden="true">🔒</div>
       <p id="lk-text">We’ve worked out their predicted adult height from both parents’ heights.</p>
+      <p class="proof" style="justify-content:center;margin:14px 0 0"><span class="stars" aria-hidden="true">★★★★★</span>Rated 5 stars by parents</p>
       <a class="btn btn-huge" id="unlock" href="#">Unlock my child’s height for £4 <s>£9</s></a>
       <div class="pay">
         <span class="refund">✓ 14-day full refund</span>
@@ -279,6 +282,7 @@ input:focus{border-color:var(--gold);outline:none}
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var t = n.nodeValue, t2 = t; sw.forEach(function(s){ t2 = t2.replace(s[0], s[1]); }); if (t2 !== t) n.nodeValue = t2; }
   }
+  [].forEach.call(document.querySelectorAll('.ticks li.locked span'), function(el){ el.textContent = H4.price + ' to unlock'; });
   $('ld-1p').textContent = H4.price; $('ld-2p').textContent = BRONZE.price; $('ld-3p').textContent = SILVER_PRICE;
   $('silver').href = US ? '/us#plans' : '/#plans';
 
