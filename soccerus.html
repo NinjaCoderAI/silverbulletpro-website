@@ -361,5 +361,6 @@ const upd = () => sticky.classList.toggle('on', heroGone && !offerIn);
 new IntersectionObserver(e => { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(heroBtn);
 new IntersectionObserver(e => { offerIn = e[0].isIntersecting; upd(); }, { threshold: .15 }).observe(offerEl);
 </script>
+<script src="/gw-pay.js" defer></script>
 </body>
 </html>
