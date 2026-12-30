@@ -129,6 +129,8 @@ input:focus{background:#fff;border-color:var(--lav)}
 .insta svg{flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
+#gb-cta .buy-main{white-space:nowrap;font-size:clamp(1.15rem,5.2vw,1.45rem)}
+#gb-alt a{color:var(--indigo);font-weight:600}
 .foot{max-width:560px;margin:0 auto;padding:0 20px 36px;text-align:center}
 .foot a{color:inherit}
 </style>
@@ -211,6 +213,20 @@ input:focus{background:#fff;border-color:var(--lav)}
         <div class="scale-l" aria-hidden="true"><span>0–39<br>Running on empty</span><span>40–74<br>Unsettled</span><span>75–100<br>Sleeping well</span></div>
         <p class="key">Higher is better. 75 or above means you're sleeping well. Retake the quiz in 30 days and watch the number climb.</p>
       </div>
+      <div class="pp" id="gb" hidden>
+        <p class="pp-k"><span class="pp-done">&#10003; Your score</span> <span class="pp-arr" aria-hidden="true">&rarr;</span> <span class="pp-now">Your plan</span></p>
+        <h3>Get your sleep back</h3>
+        <p class="pp-promise">with the full 30-day Rest Restored plan</p>
+        <p class="pp-body">Your answers show <b><span id="gb-n"></span> of 8 sleep problems</b> happening often or most nights. A 7-night plan can only tackle one. <i>Rest Restored</i> works through them all in order: the 3am wake-ups, the early waking, the racing mind, one small step each evening for 30 nights.</p>
+        <p class="pp-body" id="gb-sale" hidden><b id="gb-sale-t">Boxing Day sale: 40% off, ends 2 January.</b></p>
+        <a class="buy" id="gb-cta" href="restrestored.html"><span class="buy-main">Buy now · <span id="gb-price">£27</span> <span aria-hidden="true">&rarr;</span></span><span class="buy-sub">Instant download · start tonight</span></a>
+        <ul class="pp-trust">
+          <li>Read it on your phone or print it out</li>
+          <li>30-day money-back guarantee: just email us</li>
+          <li>Secure payment by Stripe</li>
+        </ul>
+      </div>
+      <p class="muted" id="gb-alt" hidden style="text-align:center;margin:14px 0 4px">Rather start with just your biggest problem? <a id="gb-alt-link" href="#"><span id="gb-alt-name"></span>, 7 nights, <span id="gb-alt-price">£9</span></a></p>
       <div class="pp" id="pp" hidden>
         <p class="pp-k"><span class="pp-done">&#10003; Your score</span> <span class="pp-arr" aria-hidden="true">&rarr;</span> <span class="pp-now">Your plan</span></p>
         <h3>Get your sleep back</h3>
@@ -351,7 +367,28 @@ input:focus{background:#fff;border-color:var(--lav)}
         document.querySelector('.score').classList.add('b-' + (d.band || 'unsettled'));
         $('r-dot').style.left = Math.min(97, Math.max(3, s100)) + '%';
         var top = (d.top && d.top[0]) ? d.top[0].q : 0, pl = PLANS[top];
-        if (pl) {
+        var nProb = ans.filter(function(x){ return x >= 2; }).length;
+        if (nProb >= 4) {
+          // Most women report several problems: lead with the full guide, keep the 7-night plan as a quiet option.
+          var nowMs = Date.now(), bdOn = nowMs >= Date.parse('2026-12-26T00:00:00Z') && nowMs < Date.parse('2027-01-03T00:00:00Z');
+          var cur = window.RR_US ? '$' : '£', gPrice = bdOn ? 16.2 : 27;
+          var gLink = bdOn ? 'https://buy.stripe.com/cNi28rgMieRodjV4Dr7ss10' : 'https://buy.stripe.com/5kQ9ATbrY5gO5Rtfi57ss0I';
+          $('gb-n').textContent = nProb;
+          $('gb-price').textContent = cur + gPrice.toFixed(2).replace(/\.00$/, '');
+          $('gb-sale').hidden = !bdOn;
+          if (window.RR_US) $('gb-sale-t').textContent = 'Boxing Day sale: 40% off, ends January 2.';
+          $('gb-cta').href = gLink + '?client_reference_id=rr_quiz_guide';
+          $('gb-cta').onclick = function(){ track('track', 'InitiateCheckout', { content_name: 'guide-from-quiz', value: gPrice, currency: window.RR_US ? 'USD' : 'GBP' }); };
+          if (pl) {
+            $('gb-alt-name').textContent = pl.name; $('gb-alt-price').textContent = window.RR_US ? '$12' : '£9';
+            $('gb-alt-link').href = pl.link + '?client_reference_id=rr_quiz_plan';
+            $('gb-alt-link').onclick = function(){ track('track', 'InitiateCheckout', { content_name: '7night-plan', value: window.RR_US ? 12 : 9, currency: window.RR_US ? 'USD' : 'GBP' }); };
+            $('gb-alt').hidden = false;
+          }
+          $('gb').hidden = false; $('rv1').hidden = false;
+          // the full-guide section lower down would repeat the box above
+          Array.prototype.forEach.call(document.querySelectorAll('#s-done .plan, #s-done .why, #cta'), function(el){ el.hidden = true; });
+        } else if (pl) {
           $('pp-name').textContent = pl.name; $('pp-name2').textContent = pl.name; $('pp-promise').textContent = pl.promise;
           $('pp-issue').textContent = pl.issue; $('pp-price').textContent = window.RR_US ? '$12' : '£9';
           $('pp-cta').href = pl.link + '?client_reference_id=rr_quiz_plan';
