@@ -92,6 +92,14 @@ select{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.
 .hp{position:absolute;left:-9999px}
 
 /* result */
+.focus{border:2px solid var(--gold);border-radius:22px;padding:24px;margin:0 0 22px;background:radial-gradient(120% 80% at 50% 0%,rgba(226,178,74,.14),transparent 60%),#0A0908}
+.focus .lab{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin:0 0 8px}
+.focus h2{font:900 26px/1.2 var(--body);color:var(--white);margin:0 0 12px}
+.focus p{color:var(--cream);margin:0 0 12px}
+.focus .q{font:800 20px/1.3 var(--body);color:var(--gold-hi);margin:16px 0 8px}
+.focus .also{font-size:14px;color:var(--muted);margin:12px 0 0}
+.focus .safe{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.focus .btn{margin-top:14px}
 .score{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(180deg,#14110A,#0A0908)}
 .score .lab{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
 .score .num{font:900 72px/1 var(--body);color:var(--white);margin:8px 0 2px}
@@ -221,6 +229,16 @@ select{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.
   <!-- Result -->
   <section id="s-res" hidden>
     <p class="hand" id="r-hi"></p>
+    <div class="focus" id="focus" hidden>
+      <p class="lab" id="fc-lab">WHAT YOU TOLD US</p>
+      <h2 id="fc-h"></h2>
+      <p id="fc-p"></p>
+      <p class="safe" id="fc-safe" hidden></p>
+      <p class="q" id="fc-q"></p>
+      <p id="fc-a"></p>
+      <a class="btn" id="fc-btn" href="#">Get the Bronze Height Snapshot</a>
+      <p class="also" id="fc-also" hidden></p>
+    </div>
     <div class="score">
       <div class="lab">GROWTH SCORE</div>
       <div class="num"><span id="r-score">0</span><small> / 100</small></div>
@@ -396,17 +414,71 @@ select{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.
         if (!ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
         track('track', 'Lead', { content_name: 'quiz2' });
         RID = d.rid || null; try { if (RID) localStorage.setItem('gw_q2_rid', RID); localStorage.setItem('gw_q2_email', email); } catch(e){}
-        showResult({ score: d.score, bandName: d.bandName, name: d.name || ans.name, locked: !!d.heightLocked });
+        var F = focusFor(answers, ans.sex, ans.ageMonths || 0, d.name || ans.name);
+        try { localStorage.setItem('gw_q2_focus', JSON.stringify({ rid: RID, a: answers, sex: ans.sex, m: ans.ageMonths || 0 })); } catch(e){}
+        showResult({ score: d.score, bandName: d.bandName, name: d.name || ans.name, locked: !!d.heightLocked, focus: F });
+        track('trackCustom', 'Quiz2Focus', { issue: String(F.issue) });
       })
       .catch(function(ex){ err('err', ex.message); $('go').disabled = false; $('go').textContent = 'See my child’s Growth Score'; });
   };
 
+
+  // Lead the result with the parent's own biggest worry (their answers, not the average).
+  function focusFor(a, sex, months, nm){
+    var he = sex === 'girl' ? 'she' : sex === 'boy' ? 'he' : 'they', him = sex === 'girl' ? 'her' : sex === 'boy' ? 'him' : 'them', his = sex === 'girl' ? 'her' : sex === 'boy' ? 'his' : 'their';
+    var N = nm || 'your child', Ns = nm ? possessive(nm) : 'your child’s', isAre = he === 'they' ? 'are' : 'is';
+    var cap = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
+        var LABEL = ['a size gap with teammates','being overlooked','a position change for size','sore knees, heels or back','a clumsy or slower spell','shooting up quickly','a dip in confidence','wondering if you’re doing enough'];
+    var late = { q: 'Is ' + N + ' an early, on-time or late developer?',
+      a: 'That one answer decides whether the gap is likely to close, and roughly when. The Growth Score can’t show that. Bronze can: from ' + Ns + ' own height, weight and age it shows how far through growing ' + he + ' ' + isAre + ', how much growing is left, and whether ' + he + ' ' + isAre + ' an early, on-time or late developer.',
+      btn: 'Find out if ' + N + ' ' + isAre + ' early or late' };
+    var T = {
+      0: { h: 'You told us ' + N + ' looks ' + (a[0] >= 2 ? 'noticeably' : 'a little') + ' smaller or bigger than ' + his + ' teammates.', p: 'Players born in the same year can be two years or more apart physically. Coaches see the size today, not the size ' + he + '’ll be in three years.' },
+      1: { h: 'You wonder if size is why ' + N + ' gets overlooked.', p: 'Bigger, earlier-maturing players get picked more at this age. It’s timing, not talent, but it only helps ' + N + ' if you know which side of the timing ' + he + ' ' + isAre + ' on.' },
+      2: { h: 'A coach has moved ' + Ns + ' position because of size or speed.', p: 'Moves made for size are usually about where a player is in growing, not about what they could become. Late developers often catch up, and keep the skills bigger players never had to learn.' },
+      3: { h: 'You told us ' + N + (a[3] >= 2 ? ' often gets' : ' sometimes gets') + ' sore knees, heels or back after training.', p: (months >= 156 ? 'At ' + Math.floor(months / 12) + ', this often lines up with the fastest phase of growth, when bones grow faster than muscles and tendons can keep up.' : 'Aches like these are common when a child is growing fast, because bones grow faster than muscles and tendons can keep up.'),
+           safe: 'See your GP if there’s pain at night or at rest, a limp, swelling, or pain lasting more than two weeks.',
+           q: 'Is this growing pains, or something to watch?',
+           a: 'The answer depends on whether ' + N + ' ' + isAre + ' in ' + his + ' growth spurt right now. Bronze shows exactly that from ' + Ns + ' height, weight and age: how far through the spurt ' + he + ' ' + isAre + ' and how much growing is left, so you and the coach know when to ease off and when it should settle.',
+           btn: 'See where ' + N + ' ' + isAre + ' in the growth spurt' },
+      4: { h: 'You’ve noticed ' + N + ' seems clumsier or a bit slower.', p: 'A sudden clumsy spell is a classic sign of fast growth: bones lengthen faster than the brain’s sense of where the limbs are. In our quiz it often comes with shooting up.',
+           q: 'Is ' + N + ' in ' + his + ' growth spurt right now?', a: 'Bronze shows how far through the spurt ' + he + ' ' + isAre + ' and how much growing is left, so you know whether the clumsy spell is likely to pass soon.', btn: 'See where ' + N + ' ' + isAre + ' in the growth spurt' },
+      5: { h: 'You’ve noticed ' + N + ' shooting up quickly.', p: 'Fast growth is when players change most: speed, coordination, aches and even position can all shift in a few months.',
+           q: 'How much more growing does ' + N + ' have left?', a: 'Bronze shows how far through growing ' + he + ' ' + isAre + ', how much is left, and whether ' + he + ' ' + isAre + ' an early, on-time or late developer.', btn: 'See how much growing ' + N + ' has left' },
+      6: { h: 'You’ve seen ' + Ns + ' confidence dip on the pitch.', p: 'Confidence often drops when a player’s body is changing faster than their skills, or when bigger players get picked first. Knowing the reason lets you explain it to ' + him + ', and to the coach.' },
+      8: { h: 'Few signs of growth yet. That makes now the best time to look ahead.', p: 'Every player goes through a growth spurt. The ones whose parents know when it’s coming are ready before the aches, the clumsy spell and the selection wobbles arrive.',
+           q: 'When is ' + Ns + ' growth spurt likely to start?', a: 'Bronze shows how far through growing ' + he + ' ' + isAre + ', how much is left, and whether ' + he + ' ' + isAre + ' likely to be early, on time or late.', btn: 'See where ' + N + ' ' + isAre + ' in ' + his + ' growth' },
+      7: { h: 'You wonder if you’re doing enough for ' + N + '.', p: 'You’re already doing more than most parents by asking. The one thing that helps most at this age is knowing where ' + N + ' ' + isAre + ' in ' + his + ' growth, so you can read what you see calmly and back ' + him + ' at the right time.',
+           q: 'Where is ' + N + ' in ' + his + ' growth?', a: 'Bronze shows how far through growing ' + he + ' ' + isAre + ', how much is left, and whether ' + he + ' ' + isAre + ' early, on time or late, with what it means for training.', btn: 'See where ' + N + ' ' + isAre + ' in ' + his + ' growth' }
+    };
+    var ORDER = [0, 1, 2, 3, 5, 4, 6, 7];
+    var pick = null, best = -1;
+    if (months >= 156 && a[3] >= 2) pick = 3; // 13+: soreness is the reason to act now
+    else ORDER.forEach(function(k){ if (a[k] > best) { best = a[k]; pick = k; } });
+    if (pick === null || a[pick] < 1) pick = 8;
+    var t = T[pick], q = t.q ? t : late;
+    var also = ORDER.filter(function(k){ return k !== pick && a[k] >= 2; }).slice(0, 3).map(function(k){ return LABEL[k]; });
+    return { h: t.h, p: t.p, safe: t.safe || '', q: q.q, a: q.a, btn: q.btn, also: also, issue: pick };
+  }
+  function showFocus(F){
+    if (!F) return;
+    $('fc-h').textContent = F.h; $('fc-p').textContent = F.p;
+    $('fc-safe').textContent = F.safe; $('fc-safe').hidden = !F.safe;
+    $('fc-q').textContent = F.q; $('fc-a').textContent = F.a;
+    $('fc-btn').textContent = F.btn + ': ' + BRONZE.price;
+    $('fc-also').textContent = F.also.length ? 'You also flagged: ' + F.also.join(', ') + '. Bronze covers these too.' : '';
+    $('fc-also').hidden = !F.also.length;
+    $('focus').hidden = false;
+  }
   var SHOWN = false;
   function showResult(r){
     SHOWN = true; show('s-res'); $('stepno').textContent = '';
     name = r.name || '';
     $('r-hi').textContent = name ? possessive(name) + ' result' : 'Your result';
-    $('r-band').textContent = (r.bandName || '').replace('their game', 'how they play');
+    var F = r.focus;
+    if (!F) { try { var st = JSON.parse(localStorage.getItem('gw_q2_focus') || 'null'); if (st && st.rid && st.rid === RID) F = focusFor(st.a, st.sex, st.m, name); } catch(e){} }
+    showFocus(F);
+    $('r-band').textContent = (r.bandName || '').replace('their game', 'how they play').replace('Few signs of growth right now', 'The growth spurt is still to come: the best time to find out when it’s due');
     var sc = Math.max(0, Math.min(100, r.score | 0)), k = 0;
     var tick = setInterval(function(){ k = Math.min(sc, k + 3); $('r-score').textContent = k; if (k >= sc) clearInterval(tick); }, 18);
     setTimeout(function(){ $('r-needle').style.left = sc + '%'; }, 60);
@@ -419,7 +491,9 @@ select{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.
     var em = ''; try { em = localStorage.getItem('gw_q2_email') || ''; } catch(e){}
     $('unlock').href = H4.link + '?client_reference_id=' + encodeURIComponent(RID || '') + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
     $('bronze').href = BRONZE.link + '?client_reference_id=quiz2_bronze' + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
+    $('fc-btn').href = BRONZE.link + '?client_reference_id=quiz2_bronze_focus' + (em ? '&prefilled_email=' + encodeURIComponent(em) : '');
   }
+  ['fc-btn', 'bronze'].forEach(function(id){ $(id).addEventListener('click', function(){ track('track', 'InitiateCheckout', { currency: US ? 'USD' : 'GBP', value: US ? 29 : 19, content_name: id === 'fc-btn' ? 'bronze_focus' : 'bronze' }); }); });
   $('unlock').addEventListener('click', function(e){
     if (!RID) { e.preventDefault(); return; }
     track('track', 'InitiateCheckout', { currency: US ? 'USD' : 'GBP', value: US ? 5 : 4, content_name: 'height4' });
